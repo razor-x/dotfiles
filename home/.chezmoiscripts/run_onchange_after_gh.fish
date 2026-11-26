@@ -1,9 +1,6 @@
 #!/usr/bin/env fish
 
 if type --query gh
-    # Install dashboard extension.
-    gh extension install --pin v4.24.1 dlvhdr/gh-dash
-
     # Prefer SSH for git operations.
     gh config set git_protocol ssh
 
@@ -30,7 +27,8 @@ if type --query gh
     gh alias set --clobber diff 'pr diff'
     gh alias set --clobber close '!gh pr close "$(git branch --show-current)" "$@"'
 
-    gh alias set --clobber d dash
+    gh alias set --clobber dash '!gh-dash "$@"'
+    gh alias set --clobber d '!gh-dash "$@"'
 
     # Clone repo.
     gh alias set --clobber clone 'repo clone'

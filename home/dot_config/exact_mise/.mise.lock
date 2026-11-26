@@ -13,6 +13,151 @@ url = "https://github.com/DopplerHQ/cli/releases/download/3.77.1/doppler_3.77.1_
 url_api = "https://api.github.com/repos/DopplerHQ/cli/releases/assets/666340974"
 provenance = "github-attestations"
 
+[[tools.flyctl]]
+version = "0.5.17"
+backend = "aqua:superfly/flyctl"
+specifiers = ["0"]
+
+[tools.flyctl."platforms.linux-x64"]
+checksum = "sha256:bccf8c989295a11d968fc9032fd385530ab1b024a2177aba8bbaf46ae544deb6"
+checksum_source = "mise-versions"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.17/flyctl_0.5.17_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/788495894"
+
+[[tools."github:affromero/gitpane"]]
+version = "0.20.0"
+backend = "github:affromero/gitpane"
+specifiers = ["0"]
+
+[tools."github:affromero/gitpane".options]
+asset_pattern = "gitpane-x86_64-unknown-linux-gnu.tar.gz"
+
+[tools."github:affromero/gitpane"."platforms.linux-x64"]
+checksum = "sha256:de70acd204b42589a96f7faf9240f160f256be396527ef772bb612d3f07aac10"
+checksum_source = "mise-versions"
+url = "https://github.com/affromero/gitpane/releases/download/v0.20.0/gitpane-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/affromero/gitpane/releases/assets/788878349"
+
+[[tools."github:charmbracelet/freeze"]]
+version = "0.2.2"
+backend = "github:charmbracelet/freeze"
+specifiers = ["0"]
+
+[tools."github:charmbracelet/freeze".options]
+asset_pattern = "freeze_*_Linux_x86_64.tar.gz"
+
+[tools."github:charmbracelet/freeze"."platforms.linux-x64"]
+checksum = "sha256:012fdbdd16c0c19570f9052aac34d16d93d7d0d3b565b05374cc59492f53539b"
+checksum_source = "mise-versions"
+url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0.2.2_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
+
+[[tools."github:dlvhdr/gh-dash"]]
+version = "4.26.3"
+backend = "github:dlvhdr/gh-dash"
+specifiers = ["4"]
+
+[tools."github:dlvhdr/gh-dash".options]
+asset_pattern = "gh-dash_*_linux-amd64"
+
+[tools."github:dlvhdr/gh-dash"."platforms.linux-x64"]
+checksum = "sha256:9178abe35621ebe0d03978db0601c1f1aa9e7d42437bf71a07b6f6e43a7e7b40"
+checksum_source = "mise-versions"
+url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.26.3/gh-dash_v4.26.3_linux-amd64"
+url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/744392932"
+
+[[tools."github:kunchenguid/no-mistakes"]]
+version = "1.111.0"
+backend = "github:kunchenguid/no-mistakes"
+specifiers = ["1.111.0"]
+
+[tools."github:kunchenguid/no-mistakes"."platforms.linux-x64"]
+checksum = "sha256:61022147dece3ceb3936a6ef5538e6ac841b0be4a7080c039627238ae92da7ac"
+checksum_source = "mise-versions"
+url = "https://github.com/kunchenguid/no-mistakes/releases/download/v1.111.0/no-mistakes-v1.111.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/kunchenguid/no-mistakes/releases/assets/713699771"
+
+[[tools."github:kunchenguid/treehouse"]]
+version = "3.1.8"
+backend = "github:kunchenguid/treehouse"
+specifiers = ["3"]
+
+[tools."github:kunchenguid/treehouse"."platforms.linux-x64"]
+checksum = "sha256:bd6227d909ba8046263ae5d4e072ccbcf43010cac9d7289b1262126510edfeed"
+checksum_source = "mise-versions"
+url = "https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/kunchenguid/treehouse/releases/assets/692191858"
+
+[[tools."github:sassman/t-rec-rs"]]
+version = "0.8.2"
+backend = "github:sassman/t-rec-rs"
+specifiers = ["0"]
+
+[tools."github:sassman/t-rec-rs"."platforms.linux-x64"]
+checksum = "sha256:94db8c41402b2ece4eb807b8673d9f3a7365cceaba83501ceb9e60bc7bc0308b"
+checksum_source = "mise-versions"
+url = "https://github.com/sassman/t-rec-rs/releases/download/v0.8.2/t-rec-v0.8.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sassman/t-rec-rs/releases/assets/330820229"
+
+[[tools."github:schpet/linear-cli"]]
+version = "3.1.0"
+backend = "github:schpet/linear-cli"
+specifiers = ["3"]
+
+[tools."github:schpet/linear-cli".options]
+asset_pattern = "linear-x86_64-unknown-linux-gnu.tar.xz"
+
+[tools."github:schpet/linear-cli"."platforms.linux-x64"]
+checksum = "sha256:bf7712097ce6a01e8a379de8357eca66d5748050201d336ba787b6ad3687f3e7"
+checksum_source = "mise-versions"
+url = "https://github.com/schpet/linear-cli/releases/download/v3.1.0/linear-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/666891463"
+
+[[tools."github:seamapi/cli"]]
+version = "0.60.0"
+backend = "github:seamapi/cli"
+specifiers = ["0"]
+
+[tools."github:seamapi/cli".options]
+asset_pattern = "seam-*-linux-x64"
+
+[tools."github:seamapi/cli"."platforms.linux-x64"]
+checksum = "sha256:06b7f3aa9835efba18ebb48d025fb3f16b67495980bdf436b84c2c74bd138469"
+checksum_source = "mise-versions"
+url = "https://github.com/seamapi/cli/releases/download/v0.60.0/seam-v0.60.0-linux-x64"
+url_api = "https://api.github.com/repos/seamapi/cli/releases/assets/741508555"
+
+[[tools."github:zshamrock/dynocsv"]]
+version = "1.1.4"
+backend = "github:zshamrock/dynocsv"
+specifiers = ["1"]
+
+[tools."github:zshamrock/dynocsv".options]
+asset_pattern = "dynocsv"
+
+[tools."github:zshamrock/dynocsv"."platforms.linux-x64"]
+checksum = "sha256:85f26284eb3ec0dffe089639449eec8ada893b95c6150bfdfd183b9ad00b0e62"
+url = "https://github.com/zshamrock/dynocsv/releases/download/v1.1.4/dynocsv"
+url_api = "https://api.github.com/repos/zshamrock/dynocsv/releases/assets/20789851"
+
+[[tools."http:ntn"]]
+version = "0.23.31"
+backend = "http:ntn"
+specifiers = ["0.23.31"]
+
+[tools."http:ntn"."platforms.linux-x64"]
+checksum = "sha256:05158fa909a5f442df158f2a24c12ce4b1abb9f99046c3aedfb471b305d18c68"
+url = "https://ntn.dev/releases/v0.23.31/ntn-x86_64-unknown-linux-musl.tar.gz"
+
+[[tools."http:sprite"]]
+version = "2026-11-03"
+backend = "http:sprite"
+specifiers = ["2026-11-03"]
+
+[tools."http:sprite"."platforms.linux-x64"]
+checksum = "sha256:731af477ecf7328fd188c67b3649874c9107b6f0097c25888d0dd17aad823527"
+url = "https://sprites.dev/dl/client/2026-11-03/sprite-linux-x86_64"
+
 [[tools."npm:@metabase/cli"]]
 version = "0.5.18"
 aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.5.18", digest = "sha256:bddda4f10e35364afa5ff7e577d444166d06a207eedc3bc7b2ed6c662309f26a" }

@@ -28,3 +28,55 @@ version = "0"
 [tools.doppler]
 version = "3"
 postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" doppler --no-check-version --no-read-env completion fish', when = "always" }
+
+[tools.flyctl]
+version = "0"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" flyctl completion fish', when = "always" }
+
+[tools."github:affromero/gitpane"]
+version = "0"
+asset_pattern = "gitpane-x86_64-unknown-linux-gnu.tar.gz"
+
+[tools."github:charmbracelet/freeze"]
+version = "0"
+asset_pattern = "freeze_*_Linux_x86_64.tar.gz"
+
+[tools."github:dlvhdr/gh-dash"]
+version = "4"
+asset_pattern = "gh-dash_*_linux-amd64"
+
+[tools."github:kunchenguid/no-mistakes"]
+# Keep the installed pre-release; the latest stable release is older.
+version = "1.111.0"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" no-mistakes completion fish', when = "always" }
+
+[tools."github:kunchenguid/treehouse"]
+version = "3"
+
+[tools."github:sassman/t-rec-rs"]
+version = "0"
+
+[tools."github:schpet/linear-cli"]
+version = "3"
+asset_pattern = "linear-x86_64-unknown-linux-gnu.tar.xz"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" linear completions fish', when = "always" }
+
+[tools."github:seamapi/cli"]
+version = "0"
+asset_pattern = "seam-*-linux-x64"
+bin = "seam"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" seam completion --loader fish', when = "always" }
+
+[tools."github:zshamrock/dynocsv"]
+version = "1"
+asset_pattern = "dynocsv"
+
+[tools."http:ntn"]
+version = "0.23.31"
+url = "https://ntn.dev/releases/v{{ version }}/ntn-x86_64-unknown-linux-musl.tar.gz"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" ntn completions fish', when = "always" }
+
+[tools."http:sprite"]
+version = "2026-11-03"
+url = "https://sprites.dev/dl/client/{{ version }}/sprite-linux-x86_64"
+postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" sprite completion fish', when = "always" }
