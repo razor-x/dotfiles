@@ -64,7 +64,7 @@
 
 .config/git/delta_themes:
   type: file
-  url: https://raw.githubusercontent.com/dandavison/delta/refs/tags/0.22.0/themes.gitconfig
+  url: https://raw.githubusercontent.com/dandavison/delta/refs/tags/0.23.0/themes.gitconfig
   checksum:
     sha256: "d200d8d6e0345a95b4dad199a99164fd69ddd5a8e9bb756b34465b9f0926fd86"
 
@@ -92,7 +92,7 @@
 # https://github.com/smart-splits-nvim/backend-kitty#kitty-configuration
 .config/kitty/relative_resize.py:
   type: file
-  url: https://raw.githubusercontent.com/smart-splits-nvim/backend-kitty/07b528c5c52054cc995d013abae18ef77d3f6217/kitten/relative_resize.py
+  url: https://raw.githubusercontent.com/smart-splits-nvim/backend-kitty/9982392a89f0e5416a5776a6f33a8581ba5b9e69/kitten/relative_resize.py
   checksum:
     sha256: "4042432d2fe247fbb79315e975f2f5df5be31e5499e9a810322cb918021ae997"
 
