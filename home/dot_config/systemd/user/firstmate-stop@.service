@@ -1,6 +1,7 @@
 [Unit]
 Description=Stop Firstmate vessel %i on user shutdown
 ConditionFileIsExecutable=%D/firstmate/bin/fm-anchor.sh
+ConditionPathExists=%E/firstmate/vessels/%i.env
 
 [Service]
 Type=oneshot
