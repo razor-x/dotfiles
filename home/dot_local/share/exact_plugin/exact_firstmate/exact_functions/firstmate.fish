@@ -48,6 +48,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         printf '\n%s\n' \
             'Without an anchor, Firstmate uses the nearest directory containing .firstmate.' \
             'If none is found, launch uses the current directory; other commands require a .firstmate directory or an explicit anchor.' \
+            'A bare name selects a registered vessel (NAME.env, then NAME-flagship.env). Use ./NAME to select a directory instead.' \
+            'Registry files live in $XDG_CONFIG_HOME/firstmate/vessels (default ~/.config/firstmate/vessels).' \
             'The default vessel is flagship. Use -- to pass arguments directly to Pi.' \
             'aheadfull recovers workers without opening Pi; launch recovers a stopped vessel before opening Pi.'
         return 0
@@ -59,9 +61,34 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     set --local selected_anchor
+    set --local vessel_name $_flag_vessel
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set selected_anchor "$argv[1]"
         set --erase argv[1]
+        if string match --quiet --regex '^[a-z0-9][a-z0-9_-]*$' -- "$selected_anchor"
+            set --local config_home "$HOME/.config"
+            if test -n "$XDG_CONFIG_HOME"
+                set config_home "$XDG_CONFIG_HOME"
+            end
+            for name in "$selected_anchor" "$selected_anchor-flagship"
+                set --local entry "$config_home/firstmate/vessels/$name.env"
+                if not test -e "$entry"; and not test -L "$entry"
+                    continue
+                end
+                set --local registered (__firstmate_registry_read "$entry")
+                if test $status -ne 0
+                    printf 'firstmate: invalid vessel registry file: %s\n' "$entry" >&2
+                    return 2
+                end
+                if set --query vessel_name[1]; and test "$vessel_name" != "$registered[2]"
+                    printf 'firstmate: --vessel conflicts with %s; use an explicit anchor path to select a different vessel\n' "$entry" >&2
+                    return 2
+                end
+                set selected_anchor "$registered[1]"
+                set vessel_name "$registered[2]"
+                break
+            end
+        end
     else if test "$subcommand" = spyglass
         set selected_anchor "$PWD"
     else
@@ -80,12 +107,12 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         return 2
     end
     set --local target --anchor "$selected_anchor"
-    if set --query --function _flag_vessel
-        set --append target --vessel "$_flag_vessel"
+    if set --query vessel_name[1]
+        set --append target --vessel "$vessel_name"
     end
 
     if test "$subcommand" = spyglass
-        __firstmate_spyglass "$target[2]" "$_flag_vessel"
+        __firstmate_spyglass "$target[2]" "$vessel_name"
         return $status
     end
 
@@ -131,9 +158,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     set --local anchor (path resolve -- "$target[2]")
-    set --local vessel_name flagship
-    if set --query --function _flag_vessel
-        set vessel_name "$_flag_vessel"
+    if not set --query vessel_name[1]
+        set vessel_name flagship
     end
     set --local vessel "$anchor/.firstmate/$vessel_name"
     set --local sandbox nono run \

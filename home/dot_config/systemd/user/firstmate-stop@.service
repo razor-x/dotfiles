@@ -1,0 +1,14 @@
+[Unit]
+Description=Stop Firstmate vessel %i on user shutdown
+ConditionFileIsExecutable=%D/firstmate/bin/fm-anchor.sh
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PATH=%D/firstmate/.tools/node_modules/.bin:%h/.local/bin:%D/mise/shims:/usr/local/bin:/usr/bin
+EnvironmentFile=%E/firstmate/vessels/%i.env
+ExecStop=%D/firstmate/bin/fm-anchor.sh allstop --anchor ${FM_STOP_ANCHOR} --vessel ${FM_STOP_VESSEL}
+TimeoutStopSec=90s
+
+[Install]
+WantedBy=default.target
