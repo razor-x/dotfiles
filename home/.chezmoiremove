@@ -11,4 +11,5 @@
 # Migrations
 .config/opencode
 .config/pi/extensions/nono-sandbox.ts
+.config/systemd/user/firstmate-stop@.service
 .local/bin/pi-extension-sync

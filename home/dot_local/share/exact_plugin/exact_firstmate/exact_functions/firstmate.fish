@@ -48,7 +48,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         printf '\n%s\n' \
             'Without an anchor, Firstmate uses the nearest directory containing .firstmate.' \
             'If none is found, launch uses the current directory; other commands require a .firstmate directory or an explicit anchor.' \
-            'A bare name selects a registered vessel (NAME.env, then NAME-flagship.env). Use ./NAME to select a directory instead.' \
+            'A bare name checks NAME.env, NAME-flagship.env, then the same names with a private- prefix.' \
+            'Use ./NAME to select a directory instead.' \
             'Registry files live in $XDG_CONFIG_HOME/firstmate/vessels (default ~/.config/firstmate/vessels).' \
             'The default vessel is flagship. Use -- to pass arguments directly to Pi.' \
             'aheadfull recovers workers without opening Pi; launch recovers a stopped vessel before opening Pi.'
@@ -70,7 +71,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
             if test -n "$XDG_CONFIG_HOME"
                 set config_home "$XDG_CONFIG_HOME"
             end
-            for name in "$selected_anchor" "$selected_anchor-flagship"
+            for name in "$selected_anchor" "$selected_anchor-flagship" \
+                "private-$selected_anchor" "private-$selected_anchor-flagship"
                 set --local entry "$config_home/firstmate/vessels/$name.env"
                 if not test -e "$entry"; and not test -L "$entry"
                     continue

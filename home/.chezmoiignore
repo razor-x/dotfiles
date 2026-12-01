@@ -5,6 +5,9 @@
 .config/git/registry
 .config/git/config.d
 
+# Ignore private firstmate vessels.
+.config/firstmate/vessels/private-*
+
 # Ignore generated kitty config backup file.
 .config/kitty/kitty.conf.bak
 
