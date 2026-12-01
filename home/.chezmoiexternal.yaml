@@ -63,11 +63,11 @@
 
 .local/share/firstmate:
   type: archive
-  url: https://github.com/rxfork/firstmate/archive/refs/tags/2026-12-01.4.tar.gz
+  url: https://github.com/rxfork/firstmate/archive/refs/tags/2026-12-01.5.tar.gz
   exact: true
   stripComponents: 1
   checksum:
-    sha256: "7d8a3dbc35ebbda4250635386f21773e4d8e06025ea71ac7c084adee2be72ac7"
+    sha256: "8fab066fe53d1b1fb3b338e2116e74679a03ad0095a436d97da45885ef9cadc2"
 
 # GitUI
 
