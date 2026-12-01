@@ -1,0 +1,6 @@
+#!/bin/sh
+
+exec yq --input-format=toml --output-format=toml '
+  .root_dirs = (["~/config", "~/dev"] + (.root_dirs // []) | unique) |
+  .open.command = "kitten @ launch --type=tab {path}"
+' -
