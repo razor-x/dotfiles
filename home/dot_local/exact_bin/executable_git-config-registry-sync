@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -eu
+
+git_dir=${XDG_CONFIG_HOME:-$HOME/.config}/git
+
+condition=$1
+fragment=$2
+
+exec git config \
+  --file "$git_dir/registry" \
+  --fixed-value \
+  --replace-all \
+  "includeIf.$condition.path" "$fragment" "$fragment"

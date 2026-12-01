@@ -1,6 +1,10 @@
 # Ignore gh-dash config used as the base for its modify script.
 .config/gh-dash/_config.yml
 
+# Ignore the generated Git registry and private config fragments.
+.config/git/registry
+.config/git/config.d
+
 # Ignore generated kitty config backup file.
 .config/kitty/kitty.conf.bak
 
