@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# {{ $script := joinPath .chezmoi.sourceDir "dot_local" "exact_bin" "executable_repository-sync.tmpl" }}
+# {{ $script := joinPath .chezmoi.sourceDir "dot_local" "exact_bin" "executable_repository-sync" }}
 # {{ $hash := list .chezmoi.homeDir .repoRoot .repoGroupPrefixes .repos (include $script) | toJson }}
 # hash: {{ sha256sum $hash }}
 exec "$HOME/.local/bin/repository-sync"

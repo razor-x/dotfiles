@@ -1,0 +1,156 @@
+#!/usr/bin/env fish
+
+function sync_repo --argument-names repo origin base
+    mkdir --parents (path dirname "$repo")
+    or return $status
+
+    git -C "$repo" rev-parse --git-dir >/dev/null 2>&1; or git clone "$origin" "$repo"
+    or return $status
+
+    set --erase argv[1..3]
+    set --prepend argv origin "$origin"
+    set --function remotes
+    while set --query argv[1]
+        set --function remote "$argv[1]"
+        set --append remotes "$remote"
+
+        git -C "$repo" config --local --replace-all "remote.$remote.url" "$argv[2]"
+        or return $status
+        git -C "$repo" config --local --replace-all "remote.$remote.fetch" \
+            "+refs/heads/*:refs/remotes/$remote/*"
+        or return $status
+        set --erase argv[1..2]
+    end
+
+    for remote in $remotes
+        git -C "$repo" config --local --unset-all "remote.$remote.gh-resolved" >/dev/null 2>&1
+    end
+
+    if string match --quiet -- '*/*' "$base"
+        git -C "$repo" config --local --replace-all remote.origin.gh-resolved "$base"
+    else
+        git -C "$repo" config --local --replace-all "remote.$base.gh-resolved" base
+    end
+end
+
+function json_field --argument-names document filter
+    printf '%s\n' "$document" | jq --compact-output --raw-output "$filter"
+end
+
+function owns_group --argument-names group
+    for prefix in $argv[2..-1]
+        if test (string sub --length (string length -- "$prefix") -- "$group") = "$prefix"
+            return 0
+        end
+    end
+    return 1
+end
+
+function sync_gita --argument-names manifest
+    set --erase argv[1]
+    set --function paths $argv
+    set --function prefixes (json_field "$manifest" '(.repoGroupPrefixes // [])[] | strings | select(length > 0)')
+    or return $status
+    set --query prefixes[1]; or return 0
+
+    set --function owned_groups
+    set --function owned_repos
+    set --function other_repos
+    set --function groups (gita group ls); or return $status
+    for group in (string split --no-empty ' ' -- "$groups")
+        set --function members (gita group ll "$group"); or return $status
+        if owns_group "$group" $prefixes
+            set --append owned_groups "$group"
+            set --append owned_repos (string split --no-empty ' ' -- "$members")
+        else
+            set --append other_repos (string split --no-empty ' ' -- "$members")
+        end
+    end
+
+    if set --query owned_groups[1]
+        gita group rm $owned_groups; or return $status
+    end
+    # Unregister only repos that aren't also members of someone else's groups.
+    set --function registered (gita ls); or return $status
+    for name in (string split --no-empty ' ' -- "$registered")
+        if contains -- "$name" $owned_repos; and not contains -- "$name" $other_repos
+            gita rm "$name"; or return $status
+        end
+    end
+    if set --query paths[1]
+        gita add $paths; or return $status
+    end
+
+    set registered (gita ls); or return $status
+    set --function names (string split --no-empty ' ' -- "$registered")
+    set --function registered_paths
+    for name in $names
+        set --function repo (gita ls "$name"); or return $status
+        set --append registered_paths "$repo"
+    end
+
+    set --function repos (json_field "$manifest" '.repos[]')
+    set --function group_names
+    set --function group_paths
+    for i in (seq (count $paths))
+        for group in (json_field "$repos[$i]" '(.groups // [])[]')
+            owns_group "$group" $prefixes; or continue
+            set --function name_index (contains --index -- "$paths[$i]" $registered_paths)
+            if not set --query name_index[1]
+                printf 'repository-sync: gita did not register %s\n' "$paths[$i]" >&2
+                return 1
+            end
+            if not contains -- "$group" $group_names
+                set --append group_names "$group"
+                set --append group_paths (path dirname "$paths[$i]")
+            end
+            set --function group_index (contains --index -- "$group" $group_names)
+            gita group add --name "$group" --path "$group_paths[$group_index]" "$names[$name_index]"
+            or return $status
+        end
+    end
+    gita context auto
+end
+
+function sync_manifest --argument-names file
+    set --function manifest (jq --compact-output --exit-status '
+        select((.repoRoot | type == "string" and length > 0) and (.repos | type == "array"))
+    ' "$file")
+    or return $status
+
+    set --function root (json_field "$manifest" '.repoRoot')
+    if not string match --quiet -- '/*' "$root"
+        set root "$HOME/$root"
+    end
+
+    set --function paths
+    for entry in (json_field "$manifest" '.repos[]')
+        set --function relative (json_field "$entry" '.path // empty')
+        set --function origin (json_field "$entry" '.url // empty')
+        if test -z "$relative"; or test -z "$origin"; or string match --quiet -- '/*' "$relative"; or contains -- .. (string split / -- "$relative")
+            printf 'repository-sync: invalid repo path or URL in %s\n' "$file" >&2
+            return 1
+        end
+        set --function repo (path normalize -- "$root/$relative")
+        set --function base (json_field "$entry" '.base // "origin"')
+        set --function remotes (json_field "$entry" '(.remotes // [])[] | .name, .url'); or return $status
+        sync_repo "$repo" "$origin" "$base" $remotes
+        or return $status
+        set --append paths "$repo"
+    end
+
+    if type --query gita
+        sync_gita "$manifest" $paths
+    end
+end
+
+set --local config_home "$HOME/.config"
+if test -n "$XDG_CONFIG_HOME"
+    set config_home "$XDG_CONFIG_HOME"
+end
+for manifest in "$config_home"/repository.d/*.json
+    if not sync_manifest "$manifest"
+        printf 'repository-sync: could not sync %s\n' "$manifest" >&2
+        exit 1
+    end
+end
