@@ -144,13 +144,42 @@ function sync_manifest --argument-names file
     end
 end
 
+function sync_gh_dash --argument-names config_home
+    set --function base "$config_home/gh-dash/_config.yml"
+    test -f "$base"; or return 0
+
+    set --function repo_paths (jq --compact-output --slurp --arg home "$HOME" '
+        [ .[] as $manifest
+          | ($manifest.repoRoot | if startswith("/") then . else $home + "/" + . end
+             | rtrimstr("/.") | rtrimstr("/")) as $root
+          | $manifest.repos[]
+          | (.url | capture("^(?:git@github[.]com:|(?:https://|ssh://git@)github[.]com/)(?<slug>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$")
+             | .slug | sub("[.]git$"; "")) as $slug
+          | {key: $slug, value: ($root + "/" + .path)}
+        ] | from_entries
+    ' $argv[2..-1] </dev/null)
+    or return $status
+
+    set --function output (mktemp "$config_home/.gh-dash.XXXXXX")
+    or return $status
+    GH_DASH_REPO_PATHS="$repo_paths" yq '
+        .repoPaths = ((.repoPaths // {}) * env(GH_DASH_REPO_PATHS))
+    ' "$base" >"$output"
+    and mv --no-target-directory -- "$output" "$config_home/gh-dash/config.yml"
+    set --function result $status
+    rm --force -- "$output"
+    return $result
+end
+
 set --local config_home "$HOME/.config"
 if test -n "$XDG_CONFIG_HOME"
     set config_home "$XDG_CONFIG_HOME"
 end
-for manifest in "$config_home"/repository.d/*.json
+set --local manifests "$config_home"/repository.d/*.json
+for manifest in $manifests
     if not sync_manifest "$manifest"
         printf 'repository-sync: could not sync %s\n' "$manifest" >&2
         exit 1
     end
 end
+sync_gh_dash "$config_home" $manifests
