@@ -83,22 +83,34 @@ check-tools:
 format:
   cljfmt fix $(git ls-files '*.clj')
   biome check --write --unsafe .
-  fish_indent --write $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl')
+  fish_indent --write \
+    $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
+    $(rg --files-with-matches --multiline \
+      '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
   stylua $(git ls-files '*.lua')
   mdformat --exclude '**/skills/**' $(git ls-files '*.md')
   ruff format $(git ls-files '*.py' '*.pyi' '*.ipynb')
   ruff check --fix $(git ls-files '*.py' '*.pyi' '*.ipynb')
-  shfmt --write $(git ls-files '*.sh') home/dot_local/exact_bin
+  shfmt --write \
+    $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
+    home/dot_local/exact_bin
 
 check:
   cljfmt check $(git ls-files '*.clj')
   biome check .
-  fish_indent --check $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl')
+  fish_indent --check \
+    $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
+    $(rg --files-with-matches --multiline \
+      '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
   stylua --check $(git ls-files '*.lua')
   mdformat --exclude '**/skills/**' --check $(git ls-files '*.md')
   ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
-  shfmt --diff $(git ls-files '*.sh') home/dot_local/exact_bin
-  shellcheck $(shfmt --find home/dot_local/exact_bin)
+  shfmt --diff \
+    $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
+    home/dot_local/exact_bin
+  shellcheck \
+    $(shfmt --find home/dot_local/exact_bin) \
+    $(git ls-files 'home/dot_local/exact_bin/*.sh.tmpl')
   fd --type f --extension lua . home/dot_config/exact_nvim/tests \
     --exec nvim --clean --headless -l {}
   npm --prefix home/dot_config/pi/extensions/exact_local run check
