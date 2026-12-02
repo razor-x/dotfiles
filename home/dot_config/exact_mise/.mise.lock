@@ -158,6 +158,15 @@ specifiers = ["2026-11-03"]
 checksum = "sha256:731af477ecf7328fd188c67b3649874c9107b6f0097c25888d0dd17aad823527"
 url = "https://sprites.dev/dl/client/2026-11-03/sprite-linux-x86_64"
 
+[[tools.node]]
+version = "24.22.1"
+backend = "core:node"
+specifiers = ["24.22.1"]
+
+[tools.node."platforms.linux-x64"]
+checksum = "sha256:eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c"
+url = "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.gz"
+
 [[tools."npm:@metabase/cli"]]
 version = "0.5.18"
 aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.5.18", digest = "sha256:bddda4f10e35364afa5ff7e577d444166d06a207eedc3bc7b2ed6c662309f26a" }
