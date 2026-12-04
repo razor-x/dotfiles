@@ -8,10 +8,10 @@ if status is-interactive
 
     # edit
     if set --query EDITOR
-        abbr e $EDITOR
+        abbr e "$EDITOR"
     end
     if set --query VISUAL
-        abbr e $VISUAL
+        abbr e "$VISUAL"
     end
 
     # list
@@ -130,7 +130,7 @@ if status is-interactive
         abbr mirrorupg systemctl restart reflector.service
     end
 
-    abbr unfaillock faillock --user $USER --reset
+    abbr unfaillock faillock --user "$USER" --reset
 
     abbr chmodx chmod u+x
 
@@ -141,6 +141,6 @@ if status is-interactive
 
     # Set fifc editor.
     if set --query VISUAL; and test -n "$VISUAL"
-        set --export fifc_editor $VISUAL
+        set --export fifc_editor "$VISUAL"
     end
 end

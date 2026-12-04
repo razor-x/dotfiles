@@ -11,6 +11,6 @@ function pipe_to_filter \
     if string match --regex --quiet -- ' \n\.$' "(commandline --current-job; echo .)"
         set --function pipe "| $cmd "
     end
-    fish_commandline_append $pipe
+    fish_commandline_append "$pipe"
     commandline --function end-of-line
 end

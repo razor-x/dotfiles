@@ -1,22 +1,22 @@
 function copy_file_to_clipboard \
     --description 'Copy a file, or fuzzy-select one below the path at the cursor'
 
-    set --function target $argv[1]
+    set --function target "$argv[1]"
     if not set --query argv[1]
         set target (commandline --current-token | string unescape)
     end
-    set target (string replace --regex '^~(?=/|$)' $HOME -- $target)
+    set target (string replace --regex '^~(?=/|$)' "$HOME" -- "$target")
     if test -z "$target"
         set target .
     end
-    set target (path resolve $target)
+    set target (path resolve "$target")
 
-    if path is -d $target
+    if path is -d "$target"
         set --function files \
-            (fd --type file --hidden --exclude .git . $target | fzf --multi --preview 'bat --color=always --style=plain {}')
+            (fd --type file --hidden --exclude .git . "$target" | fzf --multi --preview 'bat --color=always --style=plain {}')
         or return
-    else if path is -f $target
-        set --function files $target
+    else if path is -f "$target"
+        set --function files "$target"
     else
         return
     end

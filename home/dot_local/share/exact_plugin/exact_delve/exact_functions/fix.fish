@@ -5,10 +5,10 @@ function fix \
     or return
 
     if set --query --function _flag_extension
-        if not string match --quiet '.*' $_flag_extension
-            set --function extension .$_flag_extension
+        if not string match --quiet '.*' "$_flag_extension"
+            set --function extension ".$_flag_extension"
         else
-            set --function extension $_flag_extension
+            set --function extension "$_flag_extension"
         end
     end
 
@@ -17,7 +17,7 @@ function fix \
         return 1
     end
 
-    set --function file $argv[1]
+    set --function file "$argv[1]"
 
     if not test -f "$file"
         echo "fix: no file exists named $file"
@@ -25,7 +25,7 @@ function fix \
     end
 
     if not set --query --function extension
-        set --function extension (path extension $file)
+        set --function extension (path extension "$file")
     end
 
     if test -z "$extension"
@@ -37,17 +37,17 @@ function fix \
     # TODO: Update usage and allow stdin support
     # TODO: if $read_from_file but not $write_to_file don't --write
 
-    switch $extension
+    switch "$extension"
         case .go
-            set --function cmd golangci-lint run --fix $file
+            set --function cmd golangci-lint run --fix "$file"
         case .js .jsx .ts .tsx .css
-            set --function cmd biome lint --write $file
+            set --function cmd biome lint --write "$file"
         case .php
-            set --function cmd mago lint --fix $file
+            set --function cmd mago lint --fix "$file"
         case .py
-            set --function cmd ruff check --fix $file
+            set --function cmd ruff check --fix "$file"
         case .rb
-            set --function cmd rubocop --enable-pending-cops --lint --autocorrect $file
+            set --function cmd rubocop --enable-pending-cops --lint --autocorrect "$file"
         case '*'
             echo "fix: no fixer available for $extension files"
             return 2

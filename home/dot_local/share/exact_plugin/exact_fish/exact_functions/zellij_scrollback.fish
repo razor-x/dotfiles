@@ -10,11 +10,11 @@ function zellij_scrollback \
 
     set --function now (date +"%Y-%m-%dT%H:%M:%S.%3N%:z")
     set --function zellij_scrollback "$HOME/scrollback.$now.txt"
-    mv $zellij_dump $zellij_scrollback
+    mv "$zellij_dump" "$zellij_scrollback"
 
     # Set the scrollback pager to use less -r to render Nerd Font symbols.
     # The -r option cannot be set in a LESS environment variable.
-    less -r +G --chop-long-lines $zellij_scrollback
+    less -r +G --chop-long-lines "$zellij_scrollback"
 
-    echo $zellij_scrollback
+    echo "$zellij_scrollback"
 end

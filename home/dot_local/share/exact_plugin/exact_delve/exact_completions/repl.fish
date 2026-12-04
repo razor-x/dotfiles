@@ -3,17 +3,17 @@ function __fish_complete_repl_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
-        $token*.fish \
-        $token*.clj \
-        $token*.js \
-        $token*.ts \
-        $token*.lua \
-        $token*.php \
-        $token*.py \
-        $token*.rb \
-        $token*/
-        if test -e $file
-            echo $file
+        "$token"*.fish \
+        "$token"*.clj \
+        "$token"*.js \
+        "$token"*.ts \
+        "$token"*.lua \
+        "$token"*.php \
+        "$token"*.py \
+        "$token"*.rb \
+        "$token"*/
+        if test -e "$file"
+            echo "$file"
         end
     end
 end

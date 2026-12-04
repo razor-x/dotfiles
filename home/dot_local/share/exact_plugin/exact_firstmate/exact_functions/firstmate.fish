@@ -14,7 +14,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
             return 0
         end
         __firstmate_station $argv
-        return $status
+        return "$status"
     end
 
     set --local usage \
@@ -30,8 +30,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     if test "$subcommand" = launch
         set --local separator (contains --index -- -- $argv)
         if set --query separator[1]
-            set pi_arguments $argv[(math $separator + 1)..-1]
-            set --erase argv[$separator..-1]
+            set pi_arguments $argv[(math "$separator" + 1)..-1]
+            set --erase argv["$separator"..-1]
         end
     end
 
@@ -41,7 +41,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         h/help \
         'vessel=+' \
         -- $argv
-    or return $status
+    or return "$status"
 
     if set --query --function _flag_help
         printf '%s\n' $usage
@@ -62,7 +62,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     set --local selected_anchor
-    set --local vessel_name $_flag_vessel
+    set --local vessel_name "$_flag_vessel"
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set selected_anchor "$argv[1]"
         set --erase argv[1]
@@ -78,7 +78,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
                     continue
                 end
                 set --local registered (__firstmate_registry_read "$entry")
-                if test $status -ne 0
+                if test "$status" -ne 0
                     printf 'firstmate: invalid vessel registry file: %s\n' "$entry" >&2
                     return 2
                 end
@@ -115,7 +115,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
 
     if test "$subcommand" = spyglass
         __firstmate_spyglass "$target[2]" "$vessel_name"
-        return $status
+        return "$status"
     end
 
     set --local core (__firstmate_core)
@@ -130,18 +130,18 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     if test "$subcommand" = allstop
-        command "$core/bin/fm-anchor.sh" allstop $target >/dev/null
-        return $status
+        command "$core/bin/fm-anchor.sh" allstop "$target" >/dev/null
+        return "$status"
     end
 
     if test "$subcommand" = sail
-        command "$core/bin/fm-anchor.sh" "$subcommand" $target $argv >/dev/null
-        return $status
+        command "$core/bin/fm-anchor.sh" "$subcommand" "$target" $argv >/dev/null
+        return "$status"
     end
 
     if test "$subcommand" = scuttle
-        command "$core/bin/fm-anchor.sh" scuttle $target --interactive $argv >/dev/null
-        or return $status
+        command "$core/bin/fm-anchor.sh" scuttle "$target" --interactive $argv >/dev/null
+        or return "$status"
         printf '%s%s\n' \
             'Local vessel scuttled; other vessels, outside repositories ' \
             'and other harbors were not removed.'
@@ -177,11 +177,11 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         --
 
     if test "$subcommand" = aheadfull
-        command $sandbox "$core/bin/fm-anchor.sh" aheadfull $target
-        return $status
+        command $sandbox "$core/bin/fm-anchor.sh" aheadfull "$target"
+        return "$status"
     end
 
-    command "$core/bin/fm-anchor.sh" open $target --agent pi -- \
-        $sandbox "$core/bin/fm-anchor.sh" aheadfull $target --if-pending -- \
+    command "$core/bin/fm-anchor.sh" open "$target" --agent pi -- \
+        $sandbox "$core/bin/fm-anchor.sh" aheadfull "$target" --if-pending -- \
         pi --approve --session-dir "$vessel/pi/primary" --continue --name captain $argv $pi_arguments
 end

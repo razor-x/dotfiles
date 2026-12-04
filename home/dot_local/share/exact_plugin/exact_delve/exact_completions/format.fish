@@ -3,32 +3,32 @@ function __fish_complete_format_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
-        $token*.bash \
-        $token*.sh \
-        $token*.zsh \
-        $token*.c \
-        $token*.clj \
-        $token*.fish \
-        $token*.go \
-        $token*.js \
-        $token*.jsx \
-        $token*.ts \
-        $token*.tsx \
-        $token*.json \
-        $token*.jsonc \
-        $token*.html \
-        $token*.css \
-        $token*.graphql \
-        $token*.md \
-        $token*.yml \
-        $token*.yaml \
-        $token*.lua \
-        $token*.php \
-        $token*.py \
-        $token*.rb \
-        $token*/
-        if test -e $file
-            echo $file
+        "$token"*.bash \
+        "$token"*.sh \
+        "$token"*.zsh \
+        "$token"*.c \
+        "$token"*.clj \
+        "$token"*.fish \
+        "$token"*.go \
+        "$token"*.js \
+        "$token"*.jsx \
+        "$token"*.ts \
+        "$token"*.tsx \
+        "$token"*.json \
+        "$token"*.jsonc \
+        "$token"*.html \
+        "$token"*.css \
+        "$token"*.graphql \
+        "$token"*.md \
+        "$token"*.yml \
+        "$token"*.yaml \
+        "$token"*.lua \
+        "$token"*.php \
+        "$token"*.py \
+        "$token"*.rb \
+        "$token"*/
+        if test -e "$file"
+            echo "$file"
         end
     end
 end

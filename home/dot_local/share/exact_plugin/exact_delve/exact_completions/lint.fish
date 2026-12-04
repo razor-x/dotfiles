@@ -3,27 +3,27 @@ function __fish_complete_lint_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
-        $token*.bash \
-        $token*.sh \
-        $token*.zsh \
-        $token*.clj \
-        $token*.fish \
-        $token*.go \
-        $token*.js \
-        $token*.jsx \
-        $token*.ts \
-        $token*.tsx \
-        $token*.json \
-        $token*.jsonc \
-        $token*.css \
-        $token*.graphql \
-        $token*.lua \
-        $token*.php \
-        $token*.py \
-        $token*.rb \
-        $token*/
-        if test -e $file
-            echo $file
+        "$token"*.bash \
+        "$token"*.sh \
+        "$token"*.zsh \
+        "$token"*.clj \
+        "$token"*.fish \
+        "$token"*.go \
+        "$token"*.js \
+        "$token"*.jsx \
+        "$token"*.ts \
+        "$token"*.tsx \
+        "$token"*.json \
+        "$token"*.jsonc \
+        "$token"*.css \
+        "$token"*.graphql \
+        "$token"*.lua \
+        "$token"*.php \
+        "$token"*.py \
+        "$token"*.rb \
+        "$token"*/
+        if test -e "$file"
+            echo "$file"
         end
     end
 end

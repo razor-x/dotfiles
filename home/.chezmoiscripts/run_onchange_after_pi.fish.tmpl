@@ -8,10 +8,10 @@
 set --local XDG_CONFIG_HOME "$HOME/.config"
 
 if type --query pi
-    cd $XDG_CONFIG_HOME/pi/extensions/local
+    cd "$XDG_CONFIG_HOME/pi/extensions/local"
     npm ci
 
-    cd $XDG_CONFIG_HOME/pi/npm
+    cd "$XDG_CONFIG_HOME/pi/npm"
     npm ci
 else
     echo 'Cannot install Pi packages: pi not installed.'

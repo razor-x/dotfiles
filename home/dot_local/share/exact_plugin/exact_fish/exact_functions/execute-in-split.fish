@@ -5,7 +5,7 @@ function execute-in-split \
     or return
 
     commandline --function expand-abbr
-    set --function cmd (commandline)
+    set --function cmd (commandline | string collect)
 
     set --function location after
     if set --query _flag_before
@@ -16,8 +16,8 @@ function execute-in-split \
         type --query kitty; and test -n "$cmd"
         commandline --replace ''
 
-        kitty @ launch --cwd=current --location=$location \
-            fish --interactive --command $cmd
+        kitty @ launch --cwd=current --location="$location" \
+            fish --interactive --command "$cmd"
     else
         commandline --replace " $cmd"
         commandline --function execute

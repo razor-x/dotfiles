@@ -7,5 +7,5 @@ function pipe_to_clipboard \
     if string match --regex --quiet -- ' \n\.$' "(commandline --current-job; echo .)"
         set --function pipe "| $cmd"
     end
-    fish_commandline_append $pipe
+    fish_commandline_append "$pipe"
 end

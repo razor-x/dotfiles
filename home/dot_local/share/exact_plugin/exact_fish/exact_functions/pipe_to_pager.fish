@@ -23,5 +23,5 @@ function pipe_to_pager \
     if string match --regex --quiet -- ' \n\.$' "(commandline --current-job; echo .)"
         set --function pipe "&| $cmd"
     end
-    fish_commandline_append $pipe
+    fish_commandline_append "$pipe"
 end

@@ -5,7 +5,7 @@ set --local download (mktemp)
 or exit
 set --local entries (mktemp)
 or exit
-trap "rm --force $download $entries" EXIT
+trap (string join ' ' 'rm --force' (string escape -- "$download" "$entries")) EXIT
 
 function update_external \
     --argument-names externals target old_url new_url old_sha256 new_sha256
@@ -16,54 +16,54 @@ function update_external \
     set --function line_count (count $lines)
     set --function start 0
 
-    for index in (seq $line_count)
+    for index in (seq "$line_count")
         if test (string trim --right --chars \r -- "$lines[$index]") = "$target:"
-            set --function start $index
+            set --function start "$index"
             break
         end
     end
 
-    if test $start -eq 0
+    if test "$start" -eq 0
         printf 'external not found: %s\n' "$target" >&2
         return 1
     end
 
-    set --function block_end $line_count
-    for index in (seq (math $start + 1) $line_count)
+    set --function block_end "$line_count"
+    for index in (seq (math "$start" + 1) "$line_count")
         if string match --quiet --regex '^[^[:space:]#]' -- "$lines[$index]"
-            set --function block_end (math $index - 1)
+            set --function block_end (math "$index" - 1)
             break
         end
     end
 
     set --function url_count 0
     set --function sha256_count 0
-    for index in (seq $start $block_end)
+    for index in (seq "$start" "$block_end")
         set --function url_parts (string split -- "$old_url" "$lines[$index]")
         set --function sha256_parts (string split -- "$old_sha256" "$lines[$index]")
-        set --function url_count (math $url_count + (count $url_parts) - 1)
-        set --function sha256_count (math $sha256_count + (count $sha256_parts) - 1)
+        set --function url_count (math "$url_count" + (count $url_parts) - 1)
+        set --function sha256_count (math "$sha256_count" + (count $sha256_parts) - 1)
     end
 
-    if test $url_count -ne 1
+    if test "$url_count" -ne 1
         printf 'URL not found exactly once for external: %s\n' "$target" >&2
         return 1
     end
 
-    if test $sha256_count -ne 1
+    if test "$sha256_count" -ne 1
         printf 'checksum not found exactly once for external: %s\n' "$target" >&2
         return 1
     end
 
-    for index in (seq $start $block_end)
-        set --function lines[$index] (string replace -- "$old_url" "$new_url" "$lines[$index]")
-        set --function lines[$index] (string replace -- "$old_sha256" "$new_sha256" "$lines[$index]")
+    for index in (seq "$start" "$block_end")
+        set --function lines["$index"] (string replace -- "$old_url" "$new_url" "$lines[$index]")
+        set --function lines["$index"] (string replace -- "$old_sha256" "$new_sha256" "$lines[$index]")
     end
 
     begin
-        for index in (seq $line_count)
+        for index in (seq "$line_count")
             printf %s "$lines[$index]"
-            if test $index -lt $line_count
+            if test "$index" -lt "$line_count"
                 printf '\n'
             end
         end

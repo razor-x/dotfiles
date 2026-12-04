@@ -3,15 +3,15 @@ function __fish_complete_check_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
-        $token*.c \
-        $token*.go \
-        $token*.ts \
-        $token*.tsx \
-        $token*.php \
-        $token*.py \
-        $token*/
-        if test -e $file
-            echo $file
+        "$token"*.c \
+        "$token"*.go \
+        "$token"*.ts \
+        "$token"*.tsx \
+        "$token"*.php \
+        "$token"*.py \
+        "$token"*/
+        if test -e "$file"
+            echo "$file"
         end
     end
 end

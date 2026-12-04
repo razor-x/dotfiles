@@ -13,9 +13,9 @@ function confirm_action \
     read --prompt-str "$message $prompt " --nchars 1 confirm
     echo
 
-    switch $confirm
+    switch "$confirm"
         case ''
-            return $default_result
+            return "$default_result"
         case Y y
             return 0
         case N n

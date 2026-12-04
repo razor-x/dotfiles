@@ -6,7 +6,7 @@ function serve \
     or return
 
     if set --query --function _flag_listen
-        set --function port (string split ':' $_flag_listen)[-1]
+        set --function port (string split ':' "$_flag_listen")[-1]
     else
         set --function port 8080
         set --function _flag_listen ":$port"
@@ -16,5 +16,5 @@ function serve \
     echo "> http://localhost:$port"
     echo ''
 
-    caddy file-server --listen $_flag_listen $argv
+    caddy file-server --listen "$_flag_listen" $argv
 end

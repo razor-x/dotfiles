@@ -6,22 +6,22 @@ function compile \
         return 1
     end
 
-    set --function file $argv[1]
+    set --function file "$argv[1]"
 
     if not test -f "$file"
         echo "compile: no file exists named $file"
         return 1
     end
 
-    set --function extension (path extension $file)
+    set --function extension (path extension "$file")
 
     if test -z "$extension"
         echo "compile: cannot compile files missing a file extension: $file"
         return 1
     end
 
-    set --function output (path change-extension '' $file)
-    set --function basename (path basename $output)
+    set --function output (path change-extension '' "$file")
+    set --function basename (path basename "$output")
 
     set --function html_document \
         '<!doctype html>
@@ -59,19 +59,19 @@ function compile \
 </html>
 '
 
-    switch $extension
+    switch "$extension"
         case .c
-            set --function cmd clang -o $output $file
+            set --function cmd clang -o "$output" "$file"
         case .go
-            set --function cmd go build -o $output $file
+            set --function cmd go build -o "$output" "$file"
         case .js .ts
             bun build \
                 --target browser \
                 --outfile "$output.dist.js" \
-                $file
+                "$file"
             or return
-            string replace --all __basename__ $basename \
-                $html_document >"$output.html"
+            string replace --all __basename__ "$basename" \
+                "$html_document" >"$output.html"
             return
         case .jsx .tsx
             bun build \
@@ -81,10 +81,10 @@ function compile \
                 --external react/jsx-dev-runtime \
                 --external react-dom \
                 --outfile "$output.dist.js" \
-                $file
+                "$file"
             or return
-            string replace --all __basename__ $basename \
-                $html_document_with_react >"$output.html"
+            string replace --all __basename__ "$basename" \
+                "$html_document_with_react" >"$output.html"
             return
         case '*'
             echo "compile: no compiler available for $extension files"

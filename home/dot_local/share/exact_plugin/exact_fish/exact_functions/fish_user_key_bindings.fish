@@ -20,8 +20,8 @@ function fish_user_key_bindings \
 
     # Erase arrow key bindings.
     for mode in default insert visual
-        bind --erase --preset --mode $mode left
-        bind --erase --preset --mode $mode right
+        bind --erase --preset --mode "$mode" left
+        bind --erase --preset --mode "$mode" right
     end
 
     # Configure fzf bindings.
@@ -76,7 +76,7 @@ function fish_user_key_bindings \
 
     # Clear prompt.
     for mode in default insert visual
-        bind --mode $mode ctrl-c cancel-commandline
+        bind --mode "$mode" ctrl-c cancel-commandline
     end
 
     # Access clipboard.
@@ -99,9 +99,9 @@ function fish_user_key_bindings \
 
     # Execute.
     for mode in default insert visual
-        bind --mode $mode shift-enter execute-in-stack
-        bind --mode $mode ctrl-enter execute-in-split
-        bind --mode $mode ctrl-shift-enter execute-in-tab
+        bind --mode "$mode" shift-enter execute-in-stack
+        bind --mode "$mode" ctrl-enter execute-in-split
+        bind --mode "$mode" ctrl-shift-enter execute-in-tab
     end
 
     # Vi default (normal) mode bindings.
@@ -116,8 +116,8 @@ function fish_user_key_bindings \
     # UPSTREAM: Setting fifc_keybinding does not preserve tab default behavior.
     # https://github.com/gazorby/fifc/issues/57
     for mode in default insert visual
-        bind --mode $mode tab complete
-        bind --mode $mode shift-tab complete-and-search
+        bind --mode "$mode" tab complete
+        bind --mode "$mode" shift-tab complete-and-search
     end
 
     # Show Git status.

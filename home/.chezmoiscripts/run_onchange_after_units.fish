@@ -14,13 +14,13 @@ if type --query systemctl
     systemctl --user daemon-reload
 
     for unit in $units_to_enable
-        systemctl --user enable $unit
-        systemctl --user restart $unit
+        systemctl --user enable "$unit"
+        systemctl --user restart "$unit"
     end
 
     for unit in $units_to_disable
-        systemctl --user stop $unit
-        systemctl --user disable $unit
+        systemctl --user stop "$unit"
+        systemctl --user disable "$unit"
     end
 else
     echo 'Cannot setup systemd user units: systemctl not found.'

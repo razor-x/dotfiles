@@ -2,10 +2,10 @@
 
 function sync_repo --argument-names repo origin base
     mkdir --parents (path dirname "$repo")
-    or return $status
+    or return "$status"
 
     git -C "$repo" rev-parse --git-dir >/dev/null 2>&1; or git clone "$origin" "$repo"
-    or return $status
+    or return "$status"
 
     set --erase argv[1..3]
     set --prepend argv origin "$origin"
@@ -15,10 +15,10 @@ function sync_repo --argument-names repo origin base
         set --append remotes "$remote"
 
         git -C "$repo" config --local --replace-all "remote.$remote.url" "$argv[2]"
-        or return $status
+        or return "$status"
         git -C "$repo" config --local --replace-all "remote.$remote.fetch" \
             "+refs/heads/*:refs/remotes/$remote/*"
-        or return $status
+        or return "$status"
         set --erase argv[1..2]
     end
 
@@ -50,15 +50,15 @@ function sync_gita --argument-names manifest
     set --erase argv[1]
     set --function paths $argv
     set --function prefixes (json_field "$manifest" '(.repoGroupPrefixes // [])[] | strings | select(length > 0)')
-    or return $status
+    or return "$status"
     set --query prefixes[1]; or return 0
 
     set --function owned_groups
     set --function owned_repos
     set --function other_repos
-    set --function groups (gita group ls); or return $status
+    set --function groups (gita group ls); or return "$status"
     for group in (string split --no-empty ' ' -- "$groups")
-        set --function members (gita group ll "$group"); or return $status
+        set --function members (gita group ll "$group"); or return "$status"
         if owns_group "$group" $prefixes
             set --append owned_groups "$group"
             set --append owned_repos (string split --no-empty ' ' -- "$members")
@@ -68,24 +68,24 @@ function sync_gita --argument-names manifest
     end
 
     if set --query owned_groups[1]
-        gita group rm $owned_groups; or return $status
+        gita group rm $owned_groups; or return "$status"
     end
     # Unregister only repos that aren't also members of someone else's groups.
-    set --function registered (gita ls); or return $status
+    set --function registered (gita ls); or return "$status"
     for name in (string split --no-empty ' ' -- "$registered")
         if contains -- "$name" $owned_repos; and not contains -- "$name" $other_repos
-            gita rm "$name"; or return $status
+            gita rm "$name"; or return "$status"
         end
     end
     if set --query paths[1]
-        gita add $paths; or return $status
+        gita add $paths; or return "$status"
     end
 
-    set registered (gita ls); or return $status
+    set registered (gita ls); or return "$status"
     set --function names (string split --no-empty ' ' -- "$registered")
     set --function registered_paths
     for name in $names
-        set --function repo (gita ls "$name"); or return $status
+        set --function repo (gita ls "$name"); or return "$status"
         set --append registered_paths "$repo"
     end
 
@@ -106,7 +106,7 @@ function sync_gita --argument-names manifest
             end
             set --function group_index (contains --index -- "$group" $group_names)
             gita group add --name "$group" --path "$group_paths[$group_index]" "$names[$name_index]"
-            or return $status
+            or return "$status"
         end
     end
     gita context auto
@@ -116,7 +116,7 @@ function sync_manifest --argument-names file
     set --function manifest (jq --compact-output --exit-status '
         select((.repoRoot | type == "string" and length > 0) and (.repos | type == "array"))
     ' "$file")
-    or return $status
+    or return "$status"
 
     set --function root (json_field "$manifest" '.repoRoot')
     if not string match --quiet -- '/*' "$root"
@@ -133,9 +133,9 @@ function sync_manifest --argument-names file
         end
         set --function repo (path normalize -- "$root/$relative")
         set --function base (json_field "$entry" '.base // "origin"')
-        set --function remotes (json_field "$entry" '(.remotes // [])[] | .name, .url'); or return $status
+        set --function remotes (json_field "$entry" '(.remotes // [])[] | .name, .url'); or return "$status"
         sync_repo "$repo" "$origin" "$base" $remotes
-        or return $status
+        or return "$status"
         set --append paths "$repo"
     end
 
@@ -158,17 +158,17 @@ function sync_gh_dash --argument-names config_home
           | {key: $slug, value: ($root + "/" + .path)}
         ] | from_entries
     ' $argv[2..-1] </dev/null)
-    or return $status
+    or return "$status"
 
     set --function output (mktemp "$config_home/.gh-dash.XXXXXX")
-    or return $status
+    or return "$status"
     GH_DASH_REPO_PATHS="$repo_paths" yq '
         .repoPaths = ((.repoPaths // {}) * env(GH_DASH_REPO_PATHS))
     ' "$base" >"$output"
     and mv --no-target-directory -- "$output" "$config_home/gh-dash/config.yml"
-    set --function result $status
+    set --function result "$status"
     rm --force -- "$output"
-    return $result
+    return "$result"
 end
 
 set --local config_home "$HOME/.config"

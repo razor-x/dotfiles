@@ -4,5 +4,5 @@ function pipe_from_clipboard \
     set --function cmd fish_clipboard_paste
 
     set --function prefix "$cmd |"
-    fish_commandline_prepend $prefix
+    fish_commandline_prepend "$prefix"
 end

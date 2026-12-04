@@ -13,7 +13,7 @@ function __firstmate_spyglass --argument-names anchor vessel --description 'Atta
     set --local candidates (command tmux -S "$socket" list-panes -a \
         -f '#{!=:#{pane_dead},1}' \
         -F '#{pane_id}	#{session_name}:#{window_name}.#{pane_index}  │  #{pane_current_command}  │  #{pane_current_path}')
-    or return $status
+    or return "$status"
     if not set --query candidates[1]
         printf 'firstmate spyglass: no live panes for %s\n' "$vessel" >&2
         return 1

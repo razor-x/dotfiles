@@ -5,16 +5,16 @@ if test (count $argv) -eq 0
     return 1
 end
 
-set --local input (cat $argv[1] | string collect)
-set --local input (string split --fields 1 --max 1 '<!-- end man page -->' $input)
-set --local input (string split --fields 2 --max 1 '<!-- begin man page -->' $input)
+set --local input (cat "$argv[1]" | string collect)
+set --local input (string split --fields 1 --max 1 '<!-- end man page -->' "$input")
+set --local input (string split --fields 2 --max 1 '<!-- begin man page -->' "$input")
 
-string replace --all '### ' '# ' $input \
+string replace --all '### ' '# ' "$input" \
     | while read -l line
-    if string match --quiet '# *' -- $line
-        string upper $line
+    if string match --quiet '# *' -- "$line"
+        string upper "$line"
     else
-        echo $line
+        echo "$line"
     end
 end \
     | pandoc --from markdown --to man

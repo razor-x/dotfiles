@@ -5,12 +5,12 @@ function _tide_item_term \
     set --function kitty_icon '󰄛'
 
     if set --query TERM; and test "$TERM" = linux
-        _tide_print_item term $linux_icon
+        _tide_print_item term "$linux_icon"
         return
     end
 
     if set --query TERM; and test "$TERM" = xterm-kitty
-        _tide_print_item term $kitty_icon
+        _tide_print_item term "$kitty_icon"
         return
     end
 end

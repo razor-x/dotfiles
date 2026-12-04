@@ -15,13 +15,13 @@ function cleanup --on-event fish_exit
     rm --force "$input"
 end
 
-cat >$input
+cat >"$input"
 
-if not test -s $input
-    printf '{}\n' >$input
+if not test -s "$input"
+    printf '{}\n' >"$input"
 end
 
-jq --argjson settings $settings --arg theme $theme --argjson packages $packages '
+jq --argjson settings "$settings" --arg theme "$theme" --argjson packages "$packages" '
   . * $settings * { theme: $theme }
   | .packages = (
     [ .packages[]?
@@ -33,4 +33,4 @@ jq --argjson settings $settings --arg theme $theme --argjson packages $packages 
         )
     ] + $packages
   )
-' $input
+' "$input"

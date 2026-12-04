@@ -4,5 +4,5 @@ function git_find_replace \
 
     set --function root (git rev-parse --show-toplevel)
     set --function files (git grep --full-name --files-with-matches '.')
-    sd $argv $root/$files
+    sd $argv "$root"/$files
 end

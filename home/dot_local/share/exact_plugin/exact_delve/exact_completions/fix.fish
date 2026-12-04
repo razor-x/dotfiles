@@ -3,18 +3,18 @@ function __fish_complete_fix_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
-        $token*.go \
-        $token*.js \
-        $token*.jsx \
-        $token*.ts \
-        $token*.tsx \
-        $token*.css \
-        $token*.php \
-        $token*.py \
-        $token*.rb \
-        $token*/
-        if test -e $file
-            echo $file
+        "$token"*.go \
+        "$token"*.js \
+        "$token"*.jsx \
+        "$token"*.ts \
+        "$token"*.tsx \
+        "$token"*.css \
+        "$token"*.php \
+        "$token"*.py \
+        "$token"*.rb \
+        "$token"*/
+        if test -e "$file"
+            echo "$file"
         end
     end
 end
