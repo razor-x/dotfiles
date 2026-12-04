@@ -1,5 +1,7 @@
 #!/usr/bin/env fish
 
+# version: {{ output "bat" "--version" }}
+
 # {{ $hash := include (joinPath .chezmoi.homeDir ".config" "bat" "config") | sha256sum -}}
 #
 # {{- range (glob (printf "%s/.config/bat/themes/*.tmTheme" .chezmoi.homeDir)) -}}
