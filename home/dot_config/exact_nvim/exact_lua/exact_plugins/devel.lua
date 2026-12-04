@@ -193,13 +193,20 @@ M.spec = {
     ---@module "conform"
     ---@type conform.setupOpts
     opts = {
+      default_format_opts = { lsp_format = "fallback" },
+      formatters_by_ft = {
+        ["_"] = { "delve", lsp_format = "prefer" },
+      },
+      formatters = {
+        delve = require("config.delve").formatter,
+      },
       format_on_save = function(bufnr)
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
           vim.b[bufnr].conform_format_tick_before = nil
           return
         end
         vim.b[bufnr].conform_format_tick_before = vim.api.nvim_buf_get_changedtick(bufnr)
-        return { timeout_ms = 500, lsp_format = "fallback" }
+        return { timeout_ms = 500 }
       end,
     },
     init = function()
