@@ -193,12 +193,51 @@ M.spec = {
     ---@module "conform"
     ---@type conform.setupOpts
     opts = {
-      default_format_opts = { lsp_format = "fallback" },
+      default_format_opts = { lsp_format = "prefer" },
       formatters_by_ft = {
-        ["_"] = { "delve", lsp_format = "prefer" },
+        bash = { "shfmt" },
+        c = { "clang-format" },
+        clojure = { "cljfmt" },
+        css = { "biome" },
+        fish = { "fish_indent" },
+        go = { "gofmt" },
+        graphql = { "biome" },
+        html = { "biome" },
+        javascript = { "biome" },
+        javascriptreact = { "biome" },
+        json = { "biome" },
+        jsonc = { "biome" },
+        lua = { "stylua" },
+        markdown = { "mdformat" },
+        php = { "mago" },
+        python = { "ruff_format" },
+        ruby = { "rubocop" },
+        sh = { "shfmt" },
+        typescript = { "biome" },
+        typescriptreact = { "biome" },
+        yaml = { "yq" },
+        zsh = { "shfmt" },
       },
       formatters = {
-        delve = require("config.delve").formatter,
+        biome = {
+          append_args = function(self, ctx)
+            if vim.bo[ctx.buf].filetype == "html" and not (self.cwd and self:cwd(ctx)) then
+              return { "--html-formatter-enabled=true" }
+            end
+            return {}
+          end,
+        },
+        mago = {
+          command = "mago",
+          args = { "format", "--stdin-input" },
+          cwd = function(_, ctx)
+            return vim.fs.root(ctx.dirname, "mago.toml")
+          end,
+        },
+        rubocop = {
+          args = { "--enable-pending-cops", "--fix-layout", "--autocorrect", "--stderr", "--stdin", "$FILENAME" },
+          exit_codes = { 0 },
+        },
       },
       format_on_save = function(bufnr)
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
