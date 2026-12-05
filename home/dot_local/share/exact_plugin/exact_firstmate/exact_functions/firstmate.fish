@@ -62,7 +62,10 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     set --local selected_anchor
-    set --local vessel_name "$_flag_vessel"
+    set --local vessel_name
+    if set --query --function _flag_vessel
+        set vessel_name "$_flag_vessel"
+    end
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set selected_anchor "$argv[1]"
         set --erase argv[1]
@@ -130,17 +133,17 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     end
 
     if test "$subcommand" = allstop
-        command "$core/bin/fm-anchor.sh" allstop "$target" >/dev/null
+        command "$core/bin/fm-anchor.sh" allstop $target >/dev/null
         return "$status"
     end
 
     if test "$subcommand" = sail
-        command "$core/bin/fm-anchor.sh" "$subcommand" "$target" $argv >/dev/null
+        command "$core/bin/fm-anchor.sh" "$subcommand" $target $argv >/dev/null
         return "$status"
     end
 
     if test "$subcommand" = scuttle
-        command "$core/bin/fm-anchor.sh" scuttle "$target" --interactive $argv >/dev/null
+        command "$core/bin/fm-anchor.sh" scuttle $target --interactive $argv >/dev/null
         or return "$status"
         printf '%s%s\n' \
             'Local vessel scuttled; other vessels, outside repositories ' \
@@ -177,11 +180,11 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         --
 
     if test "$subcommand" = aheadfull
-        command $sandbox "$core/bin/fm-anchor.sh" aheadfull "$target"
+        command $sandbox "$core/bin/fm-anchor.sh" aheadfull $target
         return "$status"
     end
 
-    command "$core/bin/fm-anchor.sh" open "$target" --agent pi -- \
-        $sandbox "$core/bin/fm-anchor.sh" aheadfull "$target" --if-pending -- \
+    command "$core/bin/fm-anchor.sh" open $target --agent pi -- \
+        $sandbox "$core/bin/fm-anchor.sh" aheadfull $target --if-pending -- \
         pi --approve --session-dir "$vessel/pi/primary" --continue --name captain $argv $pi_arguments
 end

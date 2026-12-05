@@ -141,6 +141,6 @@ if status is-interactive
 
     # Set fifc editor.
     if set --query VISUAL; and test -n "$VISUAL"
-        set --export fifc_editor "$VISUAL"
+        set --export fifc_editor $VISUAL
     end
 end
