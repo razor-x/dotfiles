@@ -27,19 +27,19 @@ function lint \
     end
 
     if test "$arg_count" -gt 1
-        echo 'usage: lint [(-e | --extension) EXT] FILE'
-        echo '       COMMAND | lint (-e | --extension) EXT'
+        echo 'usage: lint [(-e | --extension) EXT] FILE' >&2
+        echo '       COMMAND | lint (-e | --extension) EXT' >&2
         return 1
     end
 
     if "$use_stdin"; and isatty stdin
-        echo 'usage: lint [(-e | --extension) EXT] FILE'
-        echo '       COMMAND | lint (-e | --extension) EXT'
+        echo 'usage: lint [(-e | --extension) EXT] FILE' >&2
+        echo '       COMMAND | lint (-e | --extension) EXT' >&2
         return 1
     end
 
     if "$use_stdin"; and not set --query --function extension
-        echo 'usage: COMMAND | lint (-e | --extension) EXT'
+        echo 'usage: COMMAND | lint (-e | --extension) EXT' >&2
         return 1
     end
 
@@ -47,7 +47,7 @@ function lint \
         set --function file "$argv[1]"
 
         if not test -f "$file"
-            echo "lint: no file exists named $file"
+            echo "lint: no file exists named $file" >&2
             return 1
         end
 
@@ -57,8 +57,8 @@ function lint \
     end
 
     if test -z "$extension"
-        echo "lint: cannot lint files missing a file extension: $file"
-        echo "use 'lint -e EXT FILE' to lint this file"
+        echo "lint: cannot lint files missing a file extension: $file" >&2
+        echo "use 'lint -e EXT FILE' to lint this file" >&2
         return 1
     end
 
@@ -121,7 +121,7 @@ function lint \
                 set --append cmd --stdin tmp.rb
             end
         case '*'
-            echo "lint: no linter available for $extension files"
+            echo "lint: no linter available for $extension files" >&2
             return 2
     end
 

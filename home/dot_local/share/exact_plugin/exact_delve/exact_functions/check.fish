@@ -13,14 +13,14 @@ function check \
     end
 
     if test (count $argv) -ne 1
-        echo 'usage: check [(-e | --extension) EXT] FILE'
+        echo 'usage: check [(-e | --extension) EXT] FILE' >&2
         return 1
     end
 
     set --function file "$argv[1]"
 
     if not test -f "$file"
-        echo "check: no file exists named $file"
+        echo "check: no file exists named $file" >&2
         return 1
     end
 
@@ -29,8 +29,8 @@ function check \
     end
 
     if test -z "$extension"
-        echo "check: cannot check files missing a file extension: $file"
-        echo "use 'check -e EXT FILE' to check this file"
+        echo "check: cannot check files missing a file extension: $file" >&2
+        echo "use 'check -e EXT FILE' to check this file" >&2
         return 1
     end
 
@@ -52,7 +52,7 @@ function check \
             end
             set --append cmd "$file"
         case '*'
-            echo "check: no checker available for $extension files"
+            echo "check: no checker available for $extension files" >&2
             return 2
     end
 

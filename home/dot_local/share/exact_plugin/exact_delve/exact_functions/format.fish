@@ -29,19 +29,19 @@ function format \
     end
 
     if test "$arg_count" -gt 1
-        echo 'usage: format [(-e | --extension) EXT] FILE'
-        echo '       COMMAND | format (-e | --extension) EXT'
+        echo 'usage: format [(-e | --extension) EXT] FILE' >&2
+        echo '       COMMAND | format (-e | --extension) EXT' >&2
         return 1
     end
 
     if "$use_stdin"; and isatty stdin
-        echo 'usage: format [(-e | --extension) EXT] FILE'
-        echo '       COMMAND | format (-e | --extension) EXT'
+        echo 'usage: format [(-e | --extension) EXT] FILE' >&2
+        echo '       COMMAND | format (-e | --extension) EXT' >&2
         return 1
     end
 
     if "$use_stdin"; and not set --query --function extension
-        echo 'usage: COMMAND | format (-e | --extension) EXT'
+        echo 'usage: COMMAND | format (-e | --extension) EXT' >&2
         return 1
     end
 
@@ -49,7 +49,7 @@ function format \
         set --function file "$argv[1]"
 
         if not test -f "$file"
-            echo "format: no file exists named $file"
+            echo "format: no file exists named $file" >&2
             return 1
         end
 
@@ -59,8 +59,8 @@ function format \
     end
 
     if test -z "$extension"
-        echo "format: cannot format files missing a file extension: $file"
-        echo "use 'format -e EXT FILE' to format this file"
+        echo "format: cannot format files missing a file extension: $file" >&2
+        echo "use 'format -e EXT FILE' to format this file" >&2
         return 1
     end
 
@@ -176,7 +176,7 @@ function format \
                 set --append cmd --stdin tmp.rb
             end
         case '*'
-            echo "format: no formatter available for $extension files"
+            echo "format: no formatter available for $extension files" >&2
             return 2
     end
 

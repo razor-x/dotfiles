@@ -13,14 +13,14 @@ function fix \
     end
 
     if test (count $argv) -ne 1
-        echo 'usage: fix [(-e | --extension) EXT] FILE'
+        echo 'usage: fix [(-e | --extension) EXT] FILE' >&2
         return 1
     end
 
     set --function file "$argv[1]"
 
     if not test -f "$file"
-        echo "fix: no file exists named $file"
+        echo "fix: no file exists named $file" >&2
         return 1
     end
 
@@ -29,8 +29,8 @@ function fix \
     end
 
     if test -z "$extension"
-        echo "fix: cannot fix files missing a file extension: $file"
-        echo "use 'fix -e EXT FILE' to fix this file"
+        echo "fix: cannot fix files missing a file extension: $file" >&2
+        echo "use 'fix -e EXT FILE' to fix this file" >&2
         return 1
     end
 
@@ -49,7 +49,7 @@ function fix \
         case .rb
             set --function cmd rubocop --enable-pending-cops --lint --autocorrect "$file"
         case '*'
-            echo "fix: no fixer available for $extension files"
+            echo "fix: no fixer available for $extension files" >&2
             return 2
     end
 

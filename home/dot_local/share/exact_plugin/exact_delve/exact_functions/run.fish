@@ -34,19 +34,19 @@ function run \
     end
 
     if "$use_stdin"; and isatty stdin
-        echo 'usage: run [(-e | --extension) EXT] FILE'
-        echo '       COMMAND | run (-e | --extension) EXT'
+        echo 'usage: run [(-e | --extension) EXT] FILE' >&2
+        echo '       COMMAND | run (-e | --extension) EXT' >&2
         return 1
     end
 
     if "$use_stdin"; and not set --query --function extension
-        echo 'usage: COMMAND | run (-e | --extension) EXT'
+        echo 'usage: COMMAND | run (-e | --extension) EXT' >&2
         return 1
     end
 
     if test "$arg_count" -ge 1
         if not test -f "$file"
-            echo "run: no file exists named $file"
+            echo "run: no file exists named $file" >&2
             return 1
         end
 
@@ -56,8 +56,8 @@ function run \
     end
 
     if test -z "$extension"
-        echo "run: cannot run files missing a file extension: $file"
-        echo "use 'run -e EXT FILE' to run this file"
+        echo "run: cannot run files missing a file extension: $file" >&2
+        echo "use 'run -e EXT FILE' to run this file" >&2
         return 1
     end
 
@@ -128,7 +128,7 @@ function run \
                 set --append cmd "$file"
             end
         case '*'
-            echo "run: no runner available for $extension files"
+            echo "run: no runner available for $extension files" >&2
             return 2
     end
 

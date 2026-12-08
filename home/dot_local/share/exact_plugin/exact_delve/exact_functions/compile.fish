@@ -2,21 +2,21 @@ function compile \
     --description 'Compile a file with an appropriate compiler; output has same name without extension'
 
     if test (count $argv) -ne 1
-        echo 'usage: compile FILE'
+        echo 'usage: compile FILE' >&2
         return 1
     end
 
     set --function file "$argv[1]"
 
     if not test -f "$file"
-        echo "compile: no file exists named $file"
+        echo "compile: no file exists named $file" >&2
         return 1
     end
 
     set --function extension (path extension "$file")
 
     if test -z "$extension"
-        echo "compile: cannot compile files missing a file extension: $file"
+        echo "compile: cannot compile files missing a file extension: $file" >&2
         return 1
     end
 
@@ -87,7 +87,7 @@ function compile \
                 "$html_document_with_react" >"$output.html"
             return
         case '*'
-            echo "compile: no compiler available for $extension files"
+            echo "compile: no compiler available for $extension files" >&2
             return 2
     end
 

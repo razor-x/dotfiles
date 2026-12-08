@@ -2,7 +2,7 @@ function repl \
     --description 'Open an interactive REPL for the given language; loads the specified file before starting if provided'
 
     if test (count $argv) -ne 1
-        echo 'usage: repl [EXT | FILE]'
+        echo 'usage: repl [EXT | FILE]' >&2
         return 1
     end
 
@@ -13,7 +13,7 @@ function repl \
         set --function read_from_file true
 
         if not test -f "$file"
-            echo "repl: no file exists named $file"
+            echo "repl: no file exists named $file" >&2
             return 1
         end
     else
@@ -32,13 +32,13 @@ function repl \
         case .bash .sh .zsh
             set --function cmd (string sub --start 2 "$extension") -i
             if "$read_from_file"
-                echo "$file_unsupported_message"
+                echo "$file_unsupported_message" >&2
                 return 2
             end
         case .clj
             set --function cmd lein repl
             if "$read_from_file"
-                echo "$file_unsupported_message"
+                echo "$file_unsupported_message" >&2
                 return 2
             end
         case .fish
@@ -59,7 +59,7 @@ function repl \
         case .php
             set --function cmd php --interactive
             if "$read_from_file"
-                echo "$file_unsupported_message"
+                echo "$file_unsupported_message" >&2
                 return 2
             end
         case .py
@@ -77,7 +77,7 @@ function repl \
                 set --append cmd --require "$file"
             end
         case '*'
-            echo "repl: no REPL available for $extension files"
+            echo "repl: no REPL available for $extension files" >&2
             return 2
     end
 
