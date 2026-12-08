@@ -65,11 +65,14 @@ function run \
         .c \
         .go
 
+    set --function tmp_dir
     if not "$read_from_file"; and contains "$extension" $tmp_extensions
-        set --function file (mktemp --suffix "$extension")
-        cat >"$file"
+        set tmp_dir (mktemp --directory)
+        or return
+        set --function file "$tmp_dir/stdin$extension"
     end
 
+    set --function compile_cmd true
     switch "$extension"
         case .bash .sh
             set --function cmd bash
@@ -82,8 +85,12 @@ function run \
                 set --append cmd "$file"
             end
         case .c
-            set --function cmd (path change-extension '' "$file")
-            clang -o "$cmd" "$file"
+            set --function output (path change-extension '' "$file")
+            if not string match --quiet '*/*' "$output"
+                set output "./$output"
+            end
+            set compile_cmd clang -o "$output" "$file"
+            set --function cmd "$output"
         case .fish
             set --function cmd fish
             if "$read_from_file"
@@ -125,5 +132,12 @@ function run \
             return 2
     end
 
-    $cmd $script_args
+    if set --query tmp_dir[1]
+        cat >"$file"; and $compile_cmd; and $cmd $script_args
+        set --function result "$status"
+        rm --recursive -- "$tmp_dir"
+        return "$result"
+    end
+
+    $compile_cmd; and $cmd $script_args
 end
