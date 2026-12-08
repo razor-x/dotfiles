@@ -64,14 +64,6 @@ function format \
         return 1
     end
 
-    set --function tmp_extensions \
-        .php
-
-    if not "$read_from_file"; and contains "$extension" $tmp_extensions
-        set --function file (mktemp --suffix "$extension")
-        cat >"$file"
-    end
-
     # TODO: if $read_from_file but not $write_to_file don't --write
 
     switch "$extension"
@@ -153,10 +145,11 @@ function format \
                 set --append cmd --stdin-filepath tmp.lua -
             end
         case .php
-            set --function cmd mago format "$file"
-            if not "$read_from_file"
-                $cmd
-                set --function cmd cat "$file"
+            set --function cmd mago format
+            if "$read_from_file"
+                set --append cmd "$file"
+            else
+                set --append cmd --stdin-input
             end
         case .py
             set --function cmd ruff format
@@ -173,7 +166,7 @@ function format \
             if "$read_from_file"
                 set --append cmd "$file"
             else
-                set --append cmd --stdin tmp.rb
+                set --append cmd --stderr --stdin tmp.rb
             end
         case '*'
             echo "format: no formatter available for $extension files" >&2
