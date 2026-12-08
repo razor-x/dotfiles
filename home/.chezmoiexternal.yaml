@@ -83,7 +83,7 @@
 # https://github.com/smart-splits-nvim/backend-kitty#kitty-configuration
 .config/kitty/relative_resize.py:
   type: file
-  url: https://raw.githubusercontent.com/smart-splits-nvim/backend-kitty/9982392a89f0e5416a5776a6f33a8581ba5b9e69/kitten/relative_resize.py
+  url: https://raw.githubusercontent.com/smart-splits-nvim/backend-kitty/163ad6d0ad92716935239bd153f2f4211e811f43/kitten/relative_resize.py
   checksum:
     sha256: "4042432d2fe247fbb79315e975f2f5df5be31e5499e9a810322cb918021ae997"
 
