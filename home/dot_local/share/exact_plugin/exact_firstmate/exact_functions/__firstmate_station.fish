@@ -1,4 +1,9 @@
-function __firstmate_station --description 'Pick a Firstmate worktree at the current anchor'
+function __firstmate_station --argument-names selected_vessel --description 'Pick a Firstmate worktree at the current anchor'
+    set --erase argv[1]
+    if test -n "$selected_vessel"; and not string match --quiet --regex '^[a-z0-9][a-z0-9_-]*$' -- "$selected_vessel"
+        printf 'firstmate station: invalid vessel name\n' >&2
+        return 2
+    end
     set --local anchor "$PWD"
     if set --query argv[1]; and test -d "$argv[1]"
         set anchor "$argv[1]"
@@ -13,6 +18,10 @@ function __firstmate_station --description 'Pick a Firstmate worktree at the cur
     set --local repo_width 0
     set --local station_width 0
     for meta in "$anchor"/.firstmate/*/state/*.meta
+        set --local vessel (path basename -- (path dirname -- (path dirname -- "$meta")))
+        if test -n "$selected_vessel"; and test "$vessel" != "$selected_vessel"
+            continue
+        end
         set --local worktree
         set --local branch
         set --local remote
@@ -29,7 +38,6 @@ function __firstmate_station --description 'Pick a Firstmate worktree at the cur
         test -z "$remote"; or continue
         test -d "$worktree"; or continue
         command git -C "$worktree" rev-parse --is-inside-work-tree >/dev/null 2>&1; or continue
-        set --local vessel (path basename -- (path dirname -- (path dirname -- "$meta")))
         set --local task (path change-extension '' -- (path basename -- "$meta"))
         set --local git_common_dir (command git -C "$worktree" rev-parse \
             --path-format=absolute --git-common-dir)

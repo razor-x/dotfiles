@@ -10,11 +10,10 @@ complete \
 
 complete \
     --command firstmate \
-    --condition 'not __fish_seen_subcommand_from station' \
     --long-option vessel \
     --exclusive \
     --arguments '(__firstmate_vessels)' \
-    --description 'Select vessel (default: flagship)'
+    --description 'Select vessel (station defaults to all; otherwise flagship)'
 
 complete \
     --command firstmate \

@@ -8,18 +8,9 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         end
     end
 
-    if test "$subcommand" = station
-        if contains -- --help $argv; or contains -- -h $argv
-            printf 'Usage: firstmate station [DIRECTORY] [QUERY ...]\n'
-            return 0
-        end
-        __firstmate_station $argv
-        return "$status"
-    end
-
     set --local usage \
         'Usage: firstmate [launch] [ANCHOR] [--vessel NAME] [--] [Pi arguments...]' \
-        '       firstmate station [DIRECTORY] [QUERY ...]' \
+        '       firstmate station [DIRECTORY] [--vessel NAME] [QUERY ...]' \
         '       firstmate spyglass [ANCHOR] [--vessel NAME]' \
         '       firstmate helm [ANCHOR] [--vessel NAME]' \
         '       firstmate sail [ANCHOR] [--vessel NAME] [--to HARBOR | --from HARBOR | --cancel]' \
@@ -45,6 +36,10 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     or return "$status"
 
     if set --query --function _flag_help
+        if test "$subcommand" = station
+            printf 'Usage: firstmate station [DIRECTORY] [--vessel NAME] [QUERY ...]\n'
+            return 0
+        end
         printf '%s\n' $usage
         if test "$subcommand" = helm
             printf '\n%s\n' 'Pick a local Pi worker to open its saved session in this terminal using the vessel nono profile.'
@@ -72,6 +67,10 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     set --local vessel_name
     if set --query --function _flag_vessel
         set vessel_name "$_flag_vessel"
+    end
+    if test "$subcommand" = station
+        __firstmate_station "$vessel_name" $argv
+        return "$status"
     end
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set selected_anchor "$argv[1]"
