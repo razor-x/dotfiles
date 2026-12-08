@@ -32,5 +32,5 @@ function __firstmate_spyglass --argument-names anchor vessel --description 'Atta
     contains -- "$selected" $candidates; or return 1
     set --local pane (string split --max 1 \t -- "$selected")[1]
     # Clear the caller's tmux context so this is a separate read-only client.
-    command env -u TMUX tmux -S "$socket" attach-session -r -t "$pane"
+    command env --unset=TMUX tmux -S "$socket" attach-session -r -t "$pane"
 end
