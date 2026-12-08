@@ -12,7 +12,7 @@ function format \
         set --function use_stdin false
     end
 
-    if "$use_stdin"
+    if $use_stdin
         set --function read_from_file false
         set --function write_to_file false
     else
@@ -34,13 +34,13 @@ function format \
         return 1
     end
 
-    if "$use_stdin"; and isatty stdin
+    if $use_stdin; and isatty stdin
         echo 'usage: format [(-e | --extension) EXT] FILE' >&2
         echo '       COMMAND | format (-e | --extension) EXT' >&2
         return 1
     end
 
-    if "$use_stdin"; and not set --query --function extension
+    if $use_stdin; and not set --query --function extension
         echo 'usage: COMMAND | format (-e | --extension) EXT' >&2
         return 1
     end
@@ -69,41 +69,41 @@ function format \
     switch "$extension"
         case .bash .sh .zsh
             set --function cmd shfmt
-            if "$write_to_file"
+            if $write_to_file
                 set --append cmd --write
             end
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .c
             set --function cmd clang-format
-            if "$write_to_file"
+            if $write_to_file
                 set --append cmd -i
             end
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .clj
             set --function cmd cljfmt fix
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -
             end
         case .fish
             set --function cmd fish_indent
-            if "$write_to_file"
+            if $write_to_file
                 set --append cmd --write
             end
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .go
             set --function cmd gofmt
-            if "$write_to_file"
+            if $write_to_file
                 set --append cmd -w
             end
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .js .jsx .ts .tsx .json .jsonc .html .css .graphql
@@ -117,45 +117,45 @@ function format \
                     --javascript-formatter-quote-style=single \
                     --html-formatter-enabled=true
             end
-            if "$write_to_file"
+            if $write_to_file
                 set --append cmd --write
             end
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .md
             set --function cmd mdformat
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -
             end
         case .yaml .yml
             set --function cmd yq --prettyPrint
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd --inplace "$file"
             end
         case .lua
             set --function cmd stylua
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd --stdin-filepath tmp.lua -
             end
         case .php
             set --function cmd mago format
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd --stdin-input
             end
         case .py
             set --function cmd ruff format
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
-                if not "$write_to_file"
+                if not $write_to_file
                     set --append cmd -
                 end
             else
@@ -163,7 +163,7 @@ function format \
             end
         case .rb
             set --function cmd rubocop --enable-pending-cops --fix-layout --autocorrect
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd --stderr --stdin tmp.rb

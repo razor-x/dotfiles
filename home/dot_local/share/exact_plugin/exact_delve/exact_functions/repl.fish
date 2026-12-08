@@ -31,45 +31,45 @@ function repl \
     switch "$extension"
         case .bash .sh .zsh
             set --function cmd (string sub --start 2 "$extension") -i
-            if "$read_from_file"
+            if $read_from_file
                 echo "$file_unsupported_message" >&2
                 return 2
             end
         case .clj
             set --function cmd lein repl
-            if "$read_from_file"
+            if $read_from_file
                 echo "$file_unsupported_message" >&2
                 return 2
             end
         case .fish
             set --function cmd fish --interactive
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd --init-command "source "(string escape -- "$file")
             end
         case .js .ts
             set --function cmd deno repl
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd --eval-file "$file"
             end
         case .lua
             set --function cmd lua
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd -i "$file"
             end
         case .php
             set --function cmd php --interactive
-            if "$read_from_file"
+            if $read_from_file
                 echo "$file_unsupported_message" >&2
                 return 2
             end
         case .py
             set --function cmd bpython --interactive
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .rb
             set --function cmd pry
-            if "$read_from_file"
+            if $read_from_file
                 if not string match --quiet '.*' "$file";
                     or not string match --quiet '/*' "$file"
                     set --function file "./$file"

@@ -12,7 +12,7 @@ function run \
         set --function use_stdin false
     end
 
-    if "$use_stdin"
+    if $use_stdin
         set --function read_from_file false
     else
         set --function read_from_file true
@@ -33,13 +33,13 @@ function run \
         set --function script_args $argv[2..-1]
     end
 
-    if "$use_stdin"; and isatty stdin
+    if $use_stdin; and isatty stdin
         echo 'usage: run [(-e | --extension) EXT] FILE' >&2
         echo '       COMMAND | run (-e | --extension) EXT' >&2
         return 1
     end
 
-    if "$use_stdin"; and not set --query --function extension
+    if $use_stdin; and not set --query --function extension
         echo 'usage: COMMAND | run (-e | --extension) EXT' >&2
         return 1
     end
@@ -65,13 +65,13 @@ function run \
         .c \
         .go
 
-    if "$use_stdin"; and contains "$extension" $tmp_extensions
+    if $use_stdin; and contains "$extension" $tmp_extensions
         set --function use_tmp_file true
     else
         set --function use_tmp_file false
     end
 
-    if "$use_tmp_file"
+    if $use_tmp_file
         set --function tmp_dir (mktemp --directory)
         or return
         set --function file "$tmp_dir/stdin$extension"
@@ -81,12 +81,12 @@ function run \
     switch "$extension"
         case .bash .sh
             set --function cmd bash
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .zsh
             set --function cmd zsh
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .c
@@ -98,38 +98,38 @@ function run \
             set --function cmd "$output"
         case .fish
             set --function cmd fish
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .go
             set --function cmd go run "$file"
         case .js .jsx .ts .tsx
             set --function cmd bun run
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -
             end
         case .lua
             set --function cmd lua
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .php
             set --function cmd php
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case .py
             set --function cmd python
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -
             end
         case .rb
             set --function cmd ruby
-            if "$read_from_file"
+            if $read_from_file
                 set --append cmd "$file"
             end
         case '*'
@@ -137,7 +137,7 @@ function run \
             return 2
     end
 
-    if "$use_tmp_file"
+    if $use_tmp_file
         cat >"$file"; and $compile_cmd; and $cmd $script_args
         set --function result "$status"
         rm --recursive -- "$tmp_dir"

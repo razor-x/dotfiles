@@ -22,6 +22,10 @@ managed home directory.
 
 ## Workflow
 
+1. Inspect comparable code before editing and follow its established patterns.
+   When introducing or replacing a convention, search the repository for all
+   applicable sites and migrate them together. If that exceeds the requested
+   scope, propose a separate migration instead of introducing a local variant.
 1. Make the smallest source change that covers the request.
 1. Use full `--long` CLI flags whenever the command supports them.
 1. Keep ad hoc verification scripts and tests in a temporary directory outside
@@ -89,6 +93,8 @@ managed home directory.
   only when chezmoi must render data or command output.
 - Quote runtime scalars as `"$var"` to pass one argument even when unset.
   Leave lists such as `$argv` unquoted when each element is a separate argument.
+  Use `if $flag` for flags explicitly set to `true` or `false` on every path
+  before use. Fish runs the flag as a command; still quote it as an argument.
 - For chezmoi values in Fish strings, put single quotes at the call site:
   `'{{ $value | includeTemplate "fish-quote" }}'`. The helper escapes
   backslashes and apostrophes inside the string.
