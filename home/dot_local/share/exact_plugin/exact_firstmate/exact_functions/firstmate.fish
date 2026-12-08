@@ -206,5 +206,5 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
 
     command "$core/bin/fm-anchor.sh" open $target --agent pi -- \
         $sandbox "$core/bin/fm-anchor.sh" aheadfull $target --if-pending -- \
-        pi --approve --session-dir "$vessel/pi/primary" --continue --name captain $argv $pi_arguments
+        pi --approve --session-dir "$vessel/pi/primary" --continue --name "captain - $(path basename -- "$anchor")/$vessel_name" $argv $pi_arguments
 end
