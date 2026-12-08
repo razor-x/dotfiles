@@ -65,9 +65,14 @@ function run \
         .c \
         .go
 
-    set --function tmp_dir
-    if not "$read_from_file"; and contains "$extension" $tmp_extensions
-        set tmp_dir (mktemp --directory)
+    if "$use_stdin"; and contains "$extension" $tmp_extensions
+        set --function use_tmp_file true
+    else
+        set --function use_tmp_file false
+    end
+
+    if "$use_tmp_file"
+        set --function tmp_dir (mktemp --directory)
         or return
         set --function file "$tmp_dir/stdin$extension"
     end
@@ -132,7 +137,7 @@ function run \
             return 2
     end
 
-    if set --query tmp_dir[1]
+    if "$use_tmp_file"
         cat >"$file"; and $compile_cmd; and $cmd $script_args
         set --function result "$status"
         rm --recursive -- "$tmp_dir"
