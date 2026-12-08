@@ -2,7 +2,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
     set --local subcommand launch
     if set --query argv[1]
         switch "$argv[1]"
-            case launch station spyglass aheadfull allstop sail scuttle
+            case launch station spyglass helm aheadfull allstop sail scuttle
                 set subcommand "$argv[1]"
                 set --erase argv[1]
         end
@@ -21,6 +21,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         'Usage: firstmate [launch] [ANCHOR] [--vessel NAME] [--] [Pi arguments...]' \
         '       firstmate station [DIRECTORY] [QUERY ...]' \
         '       firstmate spyglass [ANCHOR] [--vessel NAME]' \
+        '       firstmate helm [ANCHOR] [--vessel NAME]' \
         '       firstmate sail [ANCHOR] [--vessel NAME] [--to HARBOR | --from HARBOR | --cancel]' \
         '       firstmate aheadfull [ANCHOR] [--vessel NAME]' \
         '       firstmate allstop [ANCHOR] [--vessel NAME]' \
@@ -45,6 +46,12 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
 
     if set --query --function _flag_help
         printf '%s\n' $usage
+        if test "$subcommand" = helm
+            printf '\n%s\n' 'Pick a local Pi worker to open its saved session in this terminal using the vessel nono profile.'
+            printf '%s\n' \
+                'Only workers launched with Helm support are listed. In Pi, use /yield to return the session to Firstmate.' \
+                'If the terminal closes or a return is interrupted, run fm helm again and select the same worker.'
+        end
         printf '\n%s\n' \
             'Without an anchor, Firstmate uses the nearest directory containing .firstmate.' \
             'If none is found, launch uses the current directory; other commands require a .firstmate directory or an explicit anchor.' \
@@ -107,7 +114,7 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         end
     end
 
-    if contains -- "$subcommand" aheadfull allstop scuttle spyglass; and set --query argv[1]
+    if contains -- "$subcommand" aheadfull allstop scuttle spyglass helm; and set --query argv[1]
         printf 'firstmate: %s does not accept extra arguments\n' "$subcommand" >&2
         return 2
     end
@@ -178,6 +185,20 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
         --read-file "$anchor/.firstmate/AGENTS.md" \
         --read "$anchor/.firstmate/.agents" \
         --
+
+    if test "$subcommand" = helm
+        set --local rows (command "$core/bin/fm-anchor.sh" helm $target list)
+        or return "$status"
+        if not set --query rows[1]
+            printf 'firstmate helm: no Helm-capable Pi workers (workers need a Helm-capable launch)\n' >&2
+            return 1
+        end
+        set --local selected (printf '%s\n' $rows | command fzf --no-multi --no-history --delimiter=\t --with-nth=1,3 --prompt='Helm> ')
+        contains -- "$selected" $rows; or return 1
+        set --local fields (string split \t -- "$selected")
+        command $sandbox "$core/bin/fm-anchor.sh" helm $target take "$fields[1]" "$fields[2]"
+        return "$status"
+    end
 
     if test "$subcommand" = aheadfull
         command $sandbox "$core/bin/fm-anchor.sh" aheadfull $target

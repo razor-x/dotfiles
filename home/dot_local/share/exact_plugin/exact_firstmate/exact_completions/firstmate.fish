@@ -4,7 +4,7 @@ complete \
     --command firstmate \
     --keep-order \
     --condition '__fish_use_subcommand
-        or __fish_seen_subcommand_from launch station spyglass aheadfull allstop sail scuttle' \
+        or __fish_seen_subcommand_from launch station spyglass helm aheadfull allstop sail scuttle' \
     --arguments '(__fish_complete_directories)' \
     --description Directory
 
@@ -48,6 +48,13 @@ complete \
     --condition __fish_use_subcommand \
     --arguments spyglass \
     --description 'Attach to the vessel tmux server read-only'
+
+complete \
+    --command firstmate \
+    --keep-order \
+    --condition __fish_use_subcommand \
+    --arguments helm \
+    --description 'Work directly in a Pi worker; /yield returns it to Firstmate'
 
 # Fish displays later keep-order groups first, ahead of directory candidates.
 complete \

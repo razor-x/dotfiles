@@ -3,7 +3,7 @@ function __firstmate_vessels \
     set --local tokens (commandline --tokens-expanded --current-process --cut-at-cursor)
     set --erase tokens[1]
     set --local subcommand launch
-    if contains -- "$tokens[1]" launch spyglass aheadfull allstop sail scuttle
+    if contains -- "$tokens[1]" launch spyglass helm aheadfull allstop sail scuttle
         set subcommand "$tokens[1]"
         set --erase tokens[1]
     end
