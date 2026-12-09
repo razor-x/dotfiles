@@ -129,6 +129,15 @@
   checksum:
     sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"
 
+.config/pi/skills/softaworks:
+  type: archive
+  url: https://github.com/softaworks/agent-toolkit/archive/3027f20f3181758385a1bb8c022d4041dfb4de84.tar.gz
+  stripComponents: 2
+  include:
+    - 'agent-toolkit-*/skills/writing-clearly-and-concisely/**'
+  checksum:
+    sha256: "43ebc9fbc469e8ea783df957d62daa715aa4050ff4a8b5bfc681c2a1b2bb8ade"
+
 # Zellij
 
 .config/zellij/plugins/vim-zellij-navigator.wasm:
