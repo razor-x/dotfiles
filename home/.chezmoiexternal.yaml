@@ -107,6 +107,16 @@
 
 # pi
 
+.config/pi/skills/humanizer:
+  type: archive
+  url: https://github.com/blader/humanizer/archive/a32f24407364c74c812b43c15926d638bee1e072.tar.gz
+  stripComponents: 1
+  include:
+    - '*/SKILL.md'
+    - '*/LICENSE'
+  checksum:
+    sha256: "eac80fcf1a34ee1460a04c8c4797bf9e1fdd534a08c1ce313e2e49725e348a2f"
+
 .config/pi/skills/mattpocock:
   type: archive
   url: https://github.com/mattpocock/skills/archive/refs/tags/v1.3.2.tar.gz
