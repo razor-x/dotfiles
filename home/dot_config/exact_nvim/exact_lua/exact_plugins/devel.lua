@@ -295,6 +295,10 @@ M.spec = {
         end,
       })
 
+      vim.api.nvim_create_user_command("Format", function()
+        require("conform").format()
+      end, { desc = "Format the current buffer without saving" })
+
       vim.api.nvim_create_user_command("FormatDisable", function(args)
         if args.bang then
           -- FormatDisable! disables formatting globally.
