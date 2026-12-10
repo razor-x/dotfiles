@@ -1,9 +1,10 @@
 function __firstmate_vessels \
     --description 'Complete locally registered vessels at the selected anchor'
     set --local tokens (commandline --tokens-expanded --current-process --cut-at-cursor)
-    set --erase tokens[1]
+    argparse --ignore-unknown 'vessel=' -- $tokens[2..-1] 2>/dev/null
+    set tokens $argv
     set --local subcommand launch
-    if contains -- "$tokens[1]" launch spyglass helm aheadfull allstop sail scuttle
+    if contains -- "$tokens[1]" launch station spyglass helm aheadfull allstop sail scuttle
         set subcommand "$tokens[1]"
         set --erase tokens[1]
     end

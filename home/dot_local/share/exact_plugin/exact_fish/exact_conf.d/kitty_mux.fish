@@ -17,8 +17,11 @@ if status is-interactive;
         set --local program (path basename -- "$tokens[1]")
         if contains -- "$program" $mux_commands
             printf '\e]1337;SetUserVar=IS_MUX=MQ==\a'
-        else if test "$program" = firstmate; and test "$tokens[2]" = spyglass
-            printf '\e]1337;SetUserVar=IS_MUX=MQ==\a'
+        else if test "$program" = firstmate
+            argparse --ignore-unknown 'vessel=' -- $tokens[2..-1] 2>/dev/null
+            if test "$argv[1]" = spyglass
+                printf '\e]1337;SetUserVar=IS_MUX=MQ==\a'
+            end
         end
     end
 

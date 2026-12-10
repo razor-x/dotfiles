@@ -1,4 +1,18 @@
 function firstmate --description 'Launch, visit a station, aheadfull, allstop, sail or scuttle a Firstmate vessel'
+    set --local leading_options
+    while set --query argv[1]
+        switch "$argv[1]"
+            case --vessel
+                set --append leading_options $argv[1..2]
+                set --erase argv[1..2]
+            case '--vessel=*'
+                set --append leading_options "$argv[1]"
+                set --erase argv[1]
+            case '*'
+                break
+        end
+    end
+
     set --local subcommand launch
     if set --query argv[1]
         switch "$argv[1]"
@@ -7,6 +21,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
                 set --erase argv[1]
         end
     end
+
+    set --prepend argv $leading_options
 
     set --local usage \
         'Usage: firstmate [launch] [ANCHOR] [--vessel NAME] [--] [Pi arguments...]' \
@@ -53,7 +69,8 @@ function firstmate --description 'Launch, visit a station, aheadfull, allstop, s
             'A bare name checks NAME.env, NAME-flagship.env, then the same names with a private- prefix.' \
             'Use ./NAME to select a directory instead.' \
             'Registry files live in $XDG_CONFIG_HOME/firstmate/vessels (default ~/.config/firstmate/vessels).' \
-            'The default vessel is flagship. Use -- to pass arguments directly to Pi.' \
+            '--vessel NAME may precede the subcommand or follow it. The default vessel is flagship.' \
+            'Use -- to pass arguments directly to Pi.' \
             'aheadfull recovers workers without opening Pi; launch recovers a stopped vessel before opening Pi.'
         return 0
     end
