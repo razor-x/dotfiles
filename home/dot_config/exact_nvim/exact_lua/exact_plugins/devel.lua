@@ -208,7 +208,7 @@ M.spec = {
         json = { "biome" },
         jsonc = { "biome" },
         lua = { "stylua" },
-        markdown = { "mdformat", "injected" },
+        markdown = { "mdformat", "injected", lsp_format = "never" },
         php = { "mago" },
         python = { "ruff_format" },
         ruby = { "rubocop" },
