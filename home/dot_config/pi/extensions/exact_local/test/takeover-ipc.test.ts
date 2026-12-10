@@ -46,6 +46,25 @@ async function advertise(shutdown = vi.fn()) {
 }
 
 describe('interactive takeover IPC', () => {
+  it('round-trips optional previews while still discovering older owners', async () => {
+    const { service } = await advertise()
+    const description = {
+      sessionFile,
+      name: 'Authentication fix',
+      cwd: '/projects/app',
+      firstPrompt: 'Fix login',
+      latestPrompt: 'Test expired tokens',
+    }
+    service.bind(() => description, vi.fn())
+    expect(await listTakeoverOwners(directory)).toEqual([
+      expect.objectContaining(description),
+    ])
+    service.bind(() => ({ sessionFile, name: 'Older owner' }), vi.fn())
+    const [older] = await listTakeoverOwners(directory)
+    expect(older.name).toBe('Older owner')
+    expect(older.firstPrompt).toBeUndefined()
+  })
+
   it('discovers only reachable owners with an existing session file', async () => {
     await writeFile(join(directory, `${randomUUID()}.sock`), '')
     const { service, owner } = await advertise()

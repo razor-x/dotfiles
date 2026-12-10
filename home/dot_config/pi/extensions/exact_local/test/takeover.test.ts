@@ -3,9 +3,12 @@ import type {
   ExtensionAPI,
   ExtensionCommandContext,
   ExtensionHandler,
+  KeybindingsManager,
   SessionShutdownEvent,
   SessionStartEvent,
+  Theme,
 } from '@earendil-works/pi-coding-agent'
+import { type TUI, visibleWidth } from '@earendil-works/pi-tui'
 import { fromPartial } from '@total-typescript/shoehorn'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
@@ -44,22 +47,20 @@ function setup(mode: ExtensionCommandContext['mode'] = 'tui') {
   takeover(fromPartial<ExtensionAPI>({ on, registerCommand }))
   const ctx = fromPartial<ExtensionCommandContext>({
     mode,
+    cwd: '/projects/current',
     waitForIdle: vi.fn(() => Promise.resolve()),
     switchSession: vi.fn(() => Promise.resolve({ cancelled: false })),
     sessionManager: {
       getSessionFile: () => fileURLToPath(import.meta.url),
       getSessionName: () => 'Current session',
+      getBranch: () => [],
     },
     ui: {
       notify: vi.fn(),
-      select: vi
-        .fn()
-        .mockImplementationOnce((_title: string, labels: string[]) =>
-          Promise.resolve(labels[0]),
-        )
-        .mockImplementationOnce((_title: string, labels: string[]) =>
-          Promise.resolve(labels[0]),
-        ),
+      custom: vi.fn(() => Promise.resolve(owner)),
+      select: vi.fn((_title: string, labels: string[]) =>
+        Promise.resolve(labels[0]),
+      ),
     },
     shutdown: vi.fn(),
   })
@@ -86,6 +87,42 @@ function setup(mode: ExtensionCommandContext['mode'] = 'tui') {
 }
 
 describe('/takeover', () => {
+  it('shows wrapped prompt previews and distinguishes duplicate names by owner identity', async () => {
+    const app = setup()
+    const second = {
+      ...owner,
+      pid: owner.pid + 1,
+      socketPath: '/tmp/second.sock',
+      cwd: '/projects/second',
+      firstPrompt: 'Fix the authentication flow',
+      latestPrompt: 'Also cover expired tokens',
+    }
+    vi.mocked(listTakeoverOwners).mockResolvedValue([owner, second])
+    vi.mocked(app.ctx.ui.custom).mockImplementation(async (factory) => {
+      const done = vi.fn()
+      const component = await factory(
+        fromPartial<TUI>({ requestRender: vi.fn() }),
+        fromPartial<Theme>({ fg: (_color: string, text: string) => text }),
+        fromPartial<KeybindingsManager>({
+          matches: (data: string, action: string) =>
+            data === 'confirm' && action === 'tui.select.confirm',
+        }),
+        done,
+      )
+      expect(component.render(50).join('\n')).toContain('reload Pi')
+      component.handleInput?.('\u001b[B')
+      const lines = component.render(40)
+      expect(lines.every((line) => visibleWidth(line) <= 40)).toBe(true)
+      expect(lines.join('\n')).toContain('/projects/second')
+      expect(lines.join('\n')).toContain('Fix the authentication flow')
+      expect(lines.join('\n')).toContain('Also cover expired tokens')
+      component.handleInput?.('confirm')
+      expect(done).toHaveBeenCalledWith(second)
+      return undefined
+    })
+    await app.run()
+  })
+
   it('defaults confirmation to yes and waits for handoff before switching', async () => {
     const app = setup()
     const handoff = Promise.withResolvers<void>()
@@ -106,12 +143,7 @@ describe('/takeover', () => {
     'does nothing when confirmation is %s',
     async (answer) => {
       const app = setup()
-      vi.mocked(app.ctx.ui.select)
-        .mockReset()
-        .mockImplementationOnce((_title: string, labels: string[]) =>
-          Promise.resolve(labels[0]),
-        )
-        .mockResolvedValueOnce(answer)
+      vi.mocked(app.ctx.ui.select).mockReset().mockResolvedValueOnce(answer)
       await app.run()
       expect(requestTakeover).not.toHaveBeenCalled()
       expect(app.ctx.switchSession).not.toHaveBeenCalled()
@@ -120,7 +152,7 @@ describe('/takeover', () => {
 
   it('does nothing when the session picker is cancelled', async () => {
     const app = setup()
-    vi.mocked(app.ctx.ui.select).mockReset().mockResolvedValue(undefined)
+    vi.mocked(app.ctx.ui.custom).mockResolvedValue(undefined)
     await app.run()
     expect(requestTakeover).not.toHaveBeenCalled()
     expect(app.ctx.switchSession).not.toHaveBeenCalled()
@@ -187,6 +219,46 @@ describe('/takeover', () => {
 })
 
 describe('owner registration lifecycle', () => {
+  it('advertises live branch prompts and uses the opening request as the unnamed title', async () => {
+    const app = setup()
+    const service = fromPartial<TakeoverService>({ bind: vi.fn() })
+    vi.mocked(startTakeoverService).mockResolvedValue(service)
+    app.ctx.sessionManager.getSessionName = () => undefined
+    app.ctx.sessionManager.getBranch = () => [
+      fromPartial({
+        type: 'message',
+        message: { role: 'user', content: 'Fix\n authentication' },
+      }),
+      fromPartial({
+        type: 'message',
+        message: {
+          role: 'assistant',
+          content: [{ type: 'text', text: 'Not a user request' }],
+        },
+      }),
+      fromPartial({
+        type: 'message',
+        message: {
+          role: 'user',
+          content: [
+            { type: 'image', data: 'ignored', mimeType: 'image/png' },
+            { type: 'text', text: '\u001b[31mTest expired tokens\u001b[0m' },
+          ],
+        },
+      }),
+    ]
+    await app.start()
+    const [describeSession] = vi.mocked(service.bind).mock.calls[0]
+    expect(describeSession()).toMatchObject({
+      name: 'Fix authentication',
+      firstPrompt: 'Fix authentication',
+      latestPrompt: 'Test expired tokens',
+      cwd: '/projects/current',
+    })
+    app.ctx.sessionManager.getBranch = () => []
+    expect(describeSession()?.latestPrompt).toBeUndefined()
+  })
+
   it('rebinds the process-scoped service on reload without closing its connections', async () => {
     const app = setup()
     const service = fromPartial<TakeoverService>({
@@ -206,6 +278,9 @@ describe('owner registration lifecycle', () => {
     expect(describeSession()).toEqual({
       sessionFile: fileURLToPath(import.meta.url),
       name: 'Current session',
+      cwd: '/projects/current',
+      firstPrompt: undefined,
+      latestPrompt: undefined,
     })
     shutdown()
     expect(app.ctx.shutdown).toHaveBeenCalledOnce()

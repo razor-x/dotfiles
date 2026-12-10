@@ -9,6 +9,9 @@ export const takeoverDirectory = `/tmp/pi-takeover-${process.getuid?.()}`
 interface SessionDescription {
   sessionFile: string
   name: string
+  cwd?: string
+  firstPrompt?: string
+  latestPrompt?: string
 }
 
 export interface TakeoverOwner extends SessionDescription {
@@ -159,6 +162,16 @@ function parseOwner(line: string, socketPath: string): TakeoverOwner {
   return {
     sessionFile: value.sessionFile,
     name: value.name,
+    cwd:
+      'cwd' in value && typeof value.cwd === 'string' ? value.cwd : undefined,
+    firstPrompt:
+      'firstPrompt' in value && typeof value.firstPrompt === 'string'
+        ? value.firstPrompt
+        : undefined,
+    latestPrompt:
+      'latestPrompt' in value && typeof value.latestPrompt === 'string'
+        ? value.latestPrompt
+        : undefined,
     token: value.token,
     pid: value.pid,
     socketPath,
