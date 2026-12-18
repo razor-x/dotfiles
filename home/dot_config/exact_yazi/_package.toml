@@ -5,20 +5,20 @@ hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-latte"
-rev = "38c08d8"
+rev = "4c8d706"
 hash = "f4044a93fcd86ac34f170f9f69d40a2"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-frappe"
-rev = "38c08d8"
+rev = "4c8d706"
 hash = "7d6e604c6f458f57e5c27d19163203c5"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-macchiato"
-rev = "38c08d8"
+rev = "4c8d706"
 hash = "24f465f7b5df0a91b8e7190d926f2bc2"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "38c08d8"
+rev = "4c8d706"
 hash = "57d33c9c6107017bf8afc8df186356c5"
