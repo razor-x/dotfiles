@@ -30,7 +30,7 @@ Use the local CLI tools when they are a good fit. Prefer:
   - Use GitHub over HTTPS but never change a remote url in a repo from ssh to https.
   - For task-relevant context from another GitHub repository, use the `repo-scout` skill to clone it temporarily with `gh`.
   - For authenticated Git commands, leave the global config and remotes unchanged and supply the `gh` credential helper per command:
-    `git -c credential.https://github.com.helper= -c credential.https://github.com.helper='!gh auth git-credential' …`.
+    `git -c credential.https://github.com.helper= -c credential.https://github.com.helper='!gh auth git-credential' ...`.
 - Treat global Git and GitHub authentication config as read-only; never run `gh auth setup-git` or modify it.
 - Use `worktrunk` for Git worktree management when working with parallel branches or agents.
 
@@ -54,8 +54,9 @@ Use the local CLI tools when they are a good fit. Prefer:
 
 - Write plainly: no metaphors, idioms, jargon, or filler praise. Say each thing one direct way.
 - Lead with the main point or the outcome. Give context before a specific detail.
-- Describe what something does before describing what it doesn’t do. Mention exclusions only when they clarify the scope.
-- Don’t assume the reader holds a misconception. Don’t write to correct an imagined one.
+- Describe what something does before describing what it doesn't do. Mention exclusions only when they clarify the scope.
+- Don't assume the reader holds a misconception. Don't write to correct an imagined one.
+- Use ASCII in files meant to be edited by hand. Non-ASCII characters are fine in published prose or when needed for meaning or accuracy.
 - Use fewer em dashes. A period or a colon usually does the job.
 - Run the humanizer and writing-clearly-and-concisely skills, if available, on text we will send or publish.
 
