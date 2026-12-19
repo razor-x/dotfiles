@@ -54,6 +54,8 @@ Use the local CLI tools when they are a good fit. Prefer:
 
 - Write plainly: no metaphors, idioms, jargon, or filler praise. Say each thing one direct way.
 - Lead with the main point or the outcome. Give context before a specific detail.
+- Describe what something does before describing what it doesn’t do. Mention exclusions only when they clarify the scope.
+- Don’t assume the reader holds a misconception. Don’t write to correct an imagined one.
 - Use fewer em dashes. A period or a colon usually does the job.
 - Run the humanizer and writing-clearly-and-concisely skills, if available, on text we will send or publish.
 
