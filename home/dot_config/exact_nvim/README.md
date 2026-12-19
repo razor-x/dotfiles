@@ -28,7 +28,7 @@ On first use, Atlas reads `*.json` in `$XDG_CONFIG_HOME/repository.d`
 fields from `.chezmoidata/repository.yaml` to `10-dotfiles.json`. To add private
 repositories, copy `dot_config/repository.d/10-dotfiles.json.tmpl` into the
 private chezmoi project as `dot_config/repository.d/50-private.json.tmpl` and
-provide that project’s own `repoRoot` and `repos` data.
+provide that project's own `repoRoot` and `repos` data.
 
 Atlas uses each primary GitHub `url` to map `owner/repo` to its local `path`.
 Paths are relative to `repoRoot`, which can be absolute or relative to home

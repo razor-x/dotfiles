@@ -6,7 +6,7 @@ compatibility: Requires an authenticated GitHub CLI (gh) and a pull request for 
 
 # Iterate on a PR until CI passes
 
-Own the feedback–fix–push–wait loop until a success or stop condition is reached. Invocation authorizes targeted commits and pushes to the current PR branch.
+Own the feedback-fix-push-wait loop until a success or stop condition is reached. Invocation authorizes targeted commits and pushes to the current PR branch.
 
 ## 1. Identify and guard the PR
 

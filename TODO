@@ -52,7 +52,7 @@ Open uppercase slots:
 
 - `B C G M T V X`
 
-Digits `0–9` are also open.
+Digits `0-9` are also open.
 
 `<leader>O` is a trial alias for `<leader>o`; keep both until the uppercase mapping proves comfortable.
 
@@ -136,7 +136,7 @@ n = no can't or won't use
   - [*] => use folke/lazy.nvim
 - [n] mini.diff          Work with diff hunks
   - [*] => use lewis6991/gitsigns.nvim
-- [*] mini.extra         Extra ‘mini.nvim’ functionality
+- [*] mini.extra         Extra 'mini.nvim' functionality
 - [n] mini.files         Navigate and manipulate file system
   - [*] => use stevearc/oil.nvim and Snacks explorer
 - [n] mini.git           Git integration
@@ -181,49 +181,49 @@ n = no can't or won't use
 - [n] mini.doc           Generate Neovim help files
   - [*] => not needed
 - [n] mini.fuzzy         Fuzzy matching
-  - [*] => use Snacks picker’s matcher
+  - [*] => use Snacks picker's matcher
 - [n] mini.test          Test Neovim plugins
   - [*] => not needed
 
  Proposed keybind plan
 
- ┌──────────────────────┬────────────────────────────────────────────────────────────────────────────┐
- │ Module               │ Proposed mappings / behavior                                               │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.ai              │ Keep a/i and existing ae/ie whole-buffer object. Change next/last to aN,   │
- │                      │ iN, aL, iL so Neovim 0.12+ an/in remain available. Disable g[/g] edge      │
- │                      │ mappings so built-in tag navigation is preserved.                          │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ Native commenting    │ Replaced mini.comment with Neovim’s built-in gc/gcc and preserved the      │
- │                      │ legacy \\ line/visual mappings.                                            │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.completion      │ Keep <C-Space>, <C-f>, and <C-b>. Disable default <A-Space> because TODO   │
- │                      │ prohibits Alt mappings.                                                    │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.keymap /        │ Integrate rather than letting snippets overwrite your current insert       │
- │ mini.snippets /      │ mappings: <C-j> completion-next → snippet-expand → pair-aware newline;     │
- │ mini.pairs           │ <C-k> completion-prev → snippet-prev → current split-line fallback; <C-l>  │
- │                      │ accept completion → snippet-next → cursor-right; <C-h> remains pair-aware  │
- │                      │ backspace; <C-c> stops a snippet session.                                  │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.move            │ No Alt mappings. Visual H/J/K/L move the selection. Normal <C--> moves the │
- │                      │ line down and <C-=> moves it up, preserving your old unimpaired mappings.  │
- │                      │ Disable normal horizontal line movement initially.                         │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ Wansmer/treesj       │ Replace mini.splitjoin and use gS to toggle split/join.                     │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.surround        │ Consider removing gs or ys if only one gets used in Normal mode.           │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.bracketed       │ Enable buffer b, conflict x, diagnostic d, jump j, location l, quickfix q, │
- │                      │ and Tree-sitter node n. Comments use [\ / ]\ and [| / ]|. Disable file,   │
- │                      │ indent, oldfile, undo, window, and yank targets.                            │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.indentscope     │ Keep ii, ai, [i, and ]i.                                                   │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.bufremove       │ Keep <leader>w and <leader>W, matching the old vim-bbye mappings.          │
- ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.sessions        │ Use <leader>xs to select/read                                              │
- └──────────────────────┴────────────────────────────────────────────────────────────────────────────┘
+ +----------------------+----------------------------------------------------------------------------+
+ | Module               | Proposed mappings / behavior                                               |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.ai              | Keep a/i and existing ae/ie whole-buffer object. Change next/last to aN,   |
+ |                      | iN, aL, iL so Neovim 0.12+ an/in remain available. Disable g[/g] edge      |
+ |                      | mappings so built-in tag navigation is preserved.                          |
+ +----------------------+----------------------------------------------------------------------------+
+ | Native commenting    | Replaced mini.comment with Neovim's built-in gc/gcc and preserved the      |
+ |                      | legacy \\ line/visual mappings.                                            |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.completion      | Keep <C-Space>, <C-f>, and <C-b>. Disable default <A-Space> because TODO   |
+ |                      | prohibits Alt mappings.                                                    |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.keymap /        | Integrate rather than letting snippets overwrite your current insert       |
+ | mini.snippets /      | mappings: <C-j> completion-next -> snippet-expand -> pair-aware newline;   |
+ | mini.pairs           | <C-k> completion-prev -> snippet-prev -> current split-line fallback;      |
+ |                      | <C-l> accept completion -> snippet-next -> cursor-right; <C-h> remains     |
+ |                      | pair-aware backspace; <C-c> stops a snippet session.                       |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.move            | No Alt mappings. Visual H/J/K/L move the selection. Normal <C--> moves the |
+ |                      | line down and <C-=> moves it up, preserving your old unimpaired mappings.  |
+ |                      | Disable normal horizontal line movement initially.                         |
+ +----------------------+----------------------------------------------------------------------------+
+ | Wansmer/treesj       | Replace mini.splitjoin and use gS to toggle split/join.                    |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.surround        | Consider removing gs or ys if only one gets used in Normal mode.           |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.bracketed       | Enable buffer b, conflict x, diagnostic d, jump j, location l, quickfix q, |
+ |                      | and Tree-sitter node n. Comments use [\ / ]\ and [| / ]|. Disable file,    |
+ |                      | indent, oldfile, undo, window, and yank targets.                           |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.indentscope     | Keep ii, ai, [i, and ]i.                                                   |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.bufremove       | Keep <leader>w and <leader>W, matching the old vim-bbye mappings.          |
+ +----------------------+----------------------------------------------------------------------------+
+ | mini.sessions        | Use <leader>xs to select/read                                              |
+ +----------------------+----------------------------------------------------------------------------+
 
 # Neovim migration TODO
 
@@ -284,7 +284,7 @@ n = no can't or won't use
 
 - [ ] Add rainbow delimiters.
   - Evaluate `rainbow-delimiters.nvim`.
-  - Preserve a global/buffer toggle consistent with existing `yo…`/`\o…` conventions.
+  - Preserve a global/buffer toggle consistent with existing `yo...`/`\o...` conventions.
 
 - [ ] Validate the Tree-sitter folding workflow.
   - Test fold accuracy, performance, persistence, and fold text.
@@ -312,7 +312,7 @@ n = no can't or won't use
 ## Decide later
 
 - [ ] Decide whether an in-editor test runner is still useful.
-  - Old workflow used `vim-test`, Neoterm, and `<Leader>r…` mappings.
+  - Old workflow used `vim-test`, Neoterm, and `<Leader>r...` mappings.
   - Choose a modern runner only after identifying the tests that should run inside Neovim.
 
 - [ ] Explore a picker-based replacement for Projectionist alternate-file navigation.
@@ -327,7 +327,7 @@ n = no can't or won't use
 - [ ] Consider Terraform tooling and completion.
 - [ ] Consider API Blueprint, GraphQL, and Riot-specific support when those filetypes are used again.
 - [ ] Decide whether to restore `vim-abolish` functionality.
-  - Restore the old `cr…` case-coercion mappings if still wanted: `crc` camelCase, `crp`/`crm` PascalCase/MixedCase, `crs`/`cr_` snake_case, `cru`/`crU` SNAKE_UPPERCASE, `crk`/`cr-` kebab-case, and `cr.` dot.case.
+  - Restore the old `cr...` case-coercion mappings if still wanted: `crc` camelCase, `crp`/`crm` PascalCase/MixedCase, `crs`/`cr_` snake_case, `cru`/`crU` SNAKE_UPPERCASE, `crk`/`cr-` kebab-case, and `cr.` dot.case.
   - These plugin-provided mappings were not replaced by `substitute.nvim`.
   - Also check whether abbreviation and enhanced substitution commands were used.
 - [ ] Decide whether to restore searching for the current visual selection with `*`/`#`.
@@ -337,7 +337,7 @@ n = no can't or won't use
 - [ ] Review insert-mode fuzzy completion parity.
   - Old FZF mappings completed lines, paths, and dictionary words.
   - The new config has native path completion but no explicit fuzzy line or dictionary completion.
-- [ ] Decide whether to restore the old LaTeX `$…$` pair rules.
+- [ ] Decide whether to restore the old LaTeX `$...$` pair rules.
   - `mini.pairs` replaces general Lexima behavior, but the old config added filetype-specific dollar-pair insertion, escape, and deletion.
 - [ ] Decide whether `mini.pairs` needs a buffer-local enable/disable toggle.
   - The old `yoe` mapping toggled Lexima per buffer and Lexima was disabled for Clojure.

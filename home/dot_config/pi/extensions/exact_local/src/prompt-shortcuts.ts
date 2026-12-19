@@ -14,7 +14,7 @@ export function shortcutPrompt(prompt: string, args: string): string {
 export default function promptShortcutCommands(pi: ExtensionAPI): void {
   for (const [command, prompt] of Object.entries(promptShortcuts)) {
     pi.registerCommand(command, {
-      description: `Send “${prompt}” to the agent`,
+      description: `Send "${prompt}" to the agent`,
       handler: async (args) => pi.sendUserMessage(shortcutPrompt(prompt, args)),
     })
   }

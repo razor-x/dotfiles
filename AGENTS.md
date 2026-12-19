@@ -9,8 +9,8 @@ managed home directory.
   repository. Treat files under `home/` as authoritative; installed copies
   under `$HOME` are outside the working boundary.
 - For sandbox capabilities, inspect
-  `home/dot_config/nono/exact_profiles/`—starting with the active profile and
-  the profiles it extends—to determine allowed paths instead of probing paths
+  `home/dot_config/nono/exact_profiles/`, starting with the active profile and
+  the profiles it extends, to determine allowed paths instead of probing paths
   outside the repository.
 - Preserve chezmoi source attributes in names such as `dot_`, `exact_`,
   `executable_`, and `symlink_`; follow neighboring files for the intended
