@@ -200,7 +200,19 @@ M.spec = {
   },
   {
     "nvim-mini/mini.surround",
-    opts = {},
+    opts = {
+      mappings = {
+        add = "gs",
+        delete = "ds",
+        replace = "cs",
+        find = "gzf",
+        find_left = "gzF",
+        highlight = "gzh",
+      },
+    },
+    init = function()
+      vim.keymap.set("n", "ys", "gs", { remap = true, desc = "Add surrounding" })
+    end,
   },
   {
     "gbprod/cutlass.nvim",

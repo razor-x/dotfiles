@@ -14,6 +14,12 @@ Shifted `<Leader>` mappings also have an unshifted alias using
                         modes; keep the same suffixes (e.g. <F2>d for [d).
                         The original bracket mappings remain available.
 
+gs{motion}, ys{motion}  Add a surrounding pair. `ys` is a recursive alias.
+                        In Visual mode, use `gs` on the selection.
+ds, cs                  Delete or change a surrounding pair.
+gzf, gzF                Find the surrounding pair to the right or left.
+gzh                     Highlight the surrounding pair.
+
 Toggle mappings use `yo{key}` for global state. If a toggle supports
 buffer- or window-local state, replace `y` with `<LocalLeader>`:
 `<LocalLeader>o{key}`. `<LocalLeader>` is `'`.

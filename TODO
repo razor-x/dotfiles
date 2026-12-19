@@ -212,10 +212,7 @@ n = no can't or won't use
  ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
  │ Wansmer/treesj       │ Replace mini.splitjoin and use gS to toggle split/join.                     │
  ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
- │ mini.surround        │ Switch from the currently active Mini defaults to legacy-compatible ys,    │
- │                      │ ds, and cs. Put extra Mini actions on <leader>zf, <leader>zF, and          │
- │                      │ <leader>zh. Keep visual s for Flash, so visual surround would use ys       │
- │                      │ rather than the old S.                                                     │
+ │ mini.surround        │ Consider removing gs or ys if only one gets used in Normal mode.           │
  ├──────────────────────┼────────────────────────────────────────────────────────────────────────────┤
  │ mini.bracketed       │ Enable buffer b, conflict x, diagnostic d, jump j, location l, quickfix q, │
  │                      │ and Tree-sitter node n. Comments use [\ / ]\ and [| / ]|. Disable file,   │
