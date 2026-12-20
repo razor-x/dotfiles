@@ -62,8 +62,8 @@ managed home directory.
 
 ### Pi
 
-- Follow `home/dot_config/pi/AGENTS.md` before editing Pi instructions, local
-  extensions, or local skills.
+- Follow the Pi instructions in `home/.chezmoitemplates/pi/` before editing Pi
+  instructions, local extensions, or local skills.
 - Put installed extension packages in `exact_npm`; put custom TypeScript in
   `extensions/exact_local` and custom skills in `skills/exact_local`. Keep
   package manifests and lockfiles together.
