@@ -11,5 +11,8 @@
 # Migrations
 .config/opencode
 .config/pi/extensions/nono-sandbox.ts
+.config/pi/skills/docker/write
+.config/pi/skills/humanizer
+.config/pi/skills/softaworks/writing-clearly-and-concisely
 .config/systemd/user/firstmate-stop@.service
 .local/bin/pi-extension-sync

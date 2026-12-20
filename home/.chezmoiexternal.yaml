@@ -107,15 +107,14 @@
 
 # pi
 
-.config/pi/skills/humanizer:
+.config/pi/skills/anthropics:
   type: archive
-  url: https://github.com/blader/humanizer/archive/a7d8ee075f06e624024beac0d4485b179a5e16ab.tar.gz
-  stripComponents: 1
+  url: https://github.com/anthropics/skills/archive/c82f95bc9d46711013adb11f692bcd915f559ce0.tar.gz
+  stripComponents: 2
   include:
-    - '*/SKILL.md'
-    - '*/LICENSE'
+    - '*/skills/doc-coauthoring/**'
   checksum:
-    sha256: "4deb482e313e20e2fdf2fae5e4b10e1bc14ef7caa6b0da08429a4534cbb46bfa"
+    sha256: "062674b4487dead9dd9b4a3689129bed7fe967d5e63a688672cbb34f2d8758d8"
 
 .config/pi/skills/mattpocock:
   type: archive
@@ -128,15 +127,6 @@
     - '*/skills/engineering/**'
   checksum:
     sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"
-
-.config/pi/skills/softaworks:
-  type: archive
-  url: https://github.com/softaworks/agent-toolkit/archive/3027f20f3181758385a1bb8c022d4041dfb4de84.tar.gz
-  stripComponents: 2
-  include:
-    - 'agent-toolkit-*/skills/writing-clearly-and-concisely/**'
-  checksum:
-    sha256: "43ebc9fbc469e8ea783df957d62daa715aa4050ff4a8b5bfc681c2a1b2bb8ade"
 
 # Zellij
 
