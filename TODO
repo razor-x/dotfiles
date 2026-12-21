@@ -13,6 +13,35 @@ neovim bind ideas
 ctrl-enter -> open action menu
 <Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
 
+# Pi skills
+
+Start with `/skill:whats-next`. Keep `/continue` and `/try-again` as prompt shortcuts.
+
+## Conversational skills
+
+Keep frequently used names short, without a category prefix.
+
+- [ ] `/skill:whats-next` - Check the current conversation against the working tree and relevant PRs.
+  - Look for missed requests, deferred decisions, unfinished work, and missing verification.
+  - Return a prioritized, numbered list of one-line next steps without starting any of them.
+- [ ] `/skill:catch-up` - Summarize what changed in the project while I was away and what needs my input.
+- [ ] `/skill:prior-art` - Find existing solutions and compare how other projects implement them.
+- [x] `/skill:grilling` - Stress-test a plan or decision.
+
+## Specialized skills
+
+Group related workflows by prefix so they're easy to find in autocomplete.
+
+- [x] `/skill:pr-green` - Follow CI and review feedback through to resolution.
+- [ ] `/skill:pr-split` - Split a branch into reviewable PRs and verify each one.
+- [ ] `/skill:pr-finish` - Clean up the working tree, validate changes, and prepare commits and a PR.
+- [x] `/skill:repo-scout` - Investigate a specific question in another repository.
+- [ ] `/skill:repo-port` - Adapt a feature or fix from another repo or branch.
+- [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
+- [ ] `/skill:deps-upgrade` - Check release notes, adapt usage, and verify the upgrade.
+- [ ] `/skill:deps-upstream` - Reproduce a dependency bug, check for existing fixes, and prepare an issue or patch.
+- [ ] `/skill:deps-retire` - Remove a dependency and its remaining references in code, configuration, CI, and docs.
+
 # open leaders
 
 Current namespaces:
