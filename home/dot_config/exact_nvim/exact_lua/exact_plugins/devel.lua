@@ -21,6 +21,8 @@ M.spec = {
       vim.lsp.enable("ts_ls")
       vim.lsp.enable("biome")
 
+      vim.lsp.enable("tombi")
+
       vim.lsp.enable("lua_ls")
 
       vim.lsp.enable("stylua")
