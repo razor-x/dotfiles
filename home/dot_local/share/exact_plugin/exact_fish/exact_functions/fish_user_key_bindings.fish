@@ -26,12 +26,16 @@ function fish_user_key_bindings \
 
     # Configure fzf bindings.
     fzf_configure_bindings \
-        --directory='ctrl-shift-space' \
+        --directory='' \
         --git_log="ctrl-'" \
         --git_status='ctrl-;' \
         --history='' \
         --processes='ctrl-\\' \
         --variables='ctrl-x'
+
+    for mode in default insert
+        bind --mode "$mode" ctrl-shift-space fzf_search_directory
+    end
 
     # Edit command buffer in editor.
     bind --mode default vv edit_command_buffer
