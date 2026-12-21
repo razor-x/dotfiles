@@ -2,6 +2,21 @@
 
 set -o errexit -o nounset
 
+directory=$(pwd -P)
+package=
+while [ "${directory#"$HOME"/}" != "$directory" ]; do
+  if [ -e "$directory/.git" ]; then
+    package=
+  elif [ -z "$package" ] && [ -d "$directory/.pi" ]; then
+    package=$directory/.pi
+  fi
+  directory=${directory%/*}
+done
+
+if [ -n "$package" ] && ! git -C "${package%/.pi}" rev-parse --show-toplevel >/dev/null 2>&1; then
+  set -- --extension "$package" "$@"
+fi
+
 if git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
   exec nono run --strict-broker-path --allow-cwd --allow "$git_common_dir" --profile pi -- pi "$@"
 fi
