@@ -27,6 +27,15 @@
 	diffFilter = delta --color-only
 	singleKey=true
 [alias]
+	discard = "!f() { \
+		if test \"$#\" -ne 0; then echo 'usage: git discard' >&2; return 1; fi; \
+		dir=$(git rev-parse --absolute-git-dir) || return; \
+		if test -d \"$dir/rebase-merge\" || test -d \"$dir/rebase-apply\"; then git rebase --abort; \
+		elif test -f \"$dir/MERGE_HEAD\"; then git merge --abort; \
+		elif test -f \"$dir/REVERT_HEAD\"; then git revert --abort; \
+		elif test -f \"$dir/CHERRY_PICK_HEAD\" || test -d \"$dir/sequencer\"; then git cherry-pick --abort; \
+		fi && git reset --hard HEAD && git clean --force -d; \
+	}; f"
 	root = rev-parse --show-toplevel
 	pr-diff = "!git diff --ignore-all-space $(git merge-base main HEAD)"
 	stack = "!f() { branch=$(git symbolic-ref --quiet --short HEAD) || exit; git switch --create \"$branch-$(date +%s)\"; }; f"

@@ -52,6 +52,7 @@ if status is-interactive
     abbr dif delta
 
     abbr gg gitui
+    abbr gd! git discard
     abbr gdpr 'git diff (git merge-base main HEAD)'
     abbr grm! git rm -rf
     abbr gk git stash
