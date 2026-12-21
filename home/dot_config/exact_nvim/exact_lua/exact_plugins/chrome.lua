@@ -4,6 +4,16 @@ local M = {}
 ---@type LazySpec
 M.spec = {
   {
+    "OXY2DEV/markview.nvim",
+    lazy = false,
+    dependencies = { "nvim-mini/mini.icons" },
+    ---@module "markview"
+    ---@type markview.config
+    opts = {
+      preview = { enable = false, icon_provider = "mini" },
+    },
+  },
+  {
     "HiPhish/rainbow-delimiters.nvim",
     submodules = false,
   },

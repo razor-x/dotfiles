@@ -19,6 +19,7 @@
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
   "lazydev.nvim": { "branch": "main", "commit": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d" },
   "lualine.nvim": { "branch": "master", "commit": "221ce6b2d999187044529f49da6554a92f740a96" },
+  "markview.nvim": { "branch": "main", "commit": "ea8840695d53e939005e9e8579e63cafd3699b67" },
   "milli.nvim": { "branch": "main", "commit": "b69890078dfde44cf71d192bbb02027f81aff1b1" },
   "mini.ai": { "branch": "main", "commit": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8" },
   "mini.basics": { "branch": "main", "commit": "69e89465dd50d36411e7aaab85651ea780997725" },
