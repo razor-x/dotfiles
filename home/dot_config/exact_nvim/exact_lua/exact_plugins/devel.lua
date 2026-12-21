@@ -4,6 +4,10 @@ local main_review_tabpage
 local pr_review_tabpage
 local review_history = setmetatable({}, { __mode = "k" })
 
+local web_formatters = function(bufnr)
+  return M.project_formatters(bufnr) or { "biome" }
+end
+
 ---@module "lazy.types"
 ---@type LazySpec
 M.spec = {
@@ -200,24 +204,30 @@ M.spec = {
         bash = { "shfmt" },
         c = { "clang-format" },
         clojure = { "cljfmt" },
-        css = { "biome" },
+        css = web_formatters,
         fish = { "fish_indent" },
         go = { "gofmt" },
-        graphql = { "biome" },
-        html = { "biome" },
-        javascript = { "biome" },
-        javascriptreact = { "biome" },
-        json = { "biome" },
-        jsonc = { "biome" },
+        graphql = web_formatters,
+        html = web_formatters,
+        javascript = web_formatters,
+        javascriptreact = web_formatters,
+        json = web_formatters,
+        jsonc = web_formatters,
         lua = { "stylua" },
-        markdown = { "mdformat", "injected", lsp_format = "never" },
+        markdown = function(bufnr)
+          local formatters = M.project_formatters(bufnr) or { "mdformat", lsp_format = "never" }
+          table.insert(formatters, "injected")
+          return formatters
+        end,
         php = { "mago" },
         python = { "ruff_format" },
         ruby = { "rubocop" },
         sh = { "shfmt" },
-        typescript = { "biome" },
-        typescriptreact = { "biome" },
-        yaml = { "yq" },
+        typescript = web_formatters,
+        typescriptreact = web_formatters,
+        yaml = function(bufnr)
+          return M.project_formatters(bufnr) or { "yq" }
+        end,
         zsh = { "shfmt" },
       },
       formatters = {
@@ -523,6 +533,20 @@ M.spec = {
     },
   },
 }
+
+function M.project_formatters(bufnr)
+  local conform = require("conform")
+  local nearest
+  for _, name in ipairs({ "oxfmt", "prettier", "biome" }) do
+    local info = conform.get_formatter_info(name, bufnr)
+    if info.available and info.cwd and (not nearest or #info.cwd > #nearest.cwd) then
+      nearest = info
+    end
+  end
+  if nearest then
+    return { nearest.name, lsp_format = "never" }
+  end
+end
 
 function M.review_current_file()
   local view = require("diffview.lib").get_current_view()
