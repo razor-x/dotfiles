@@ -105,11 +105,10 @@ U                       Redo. Equivalent to |CTRL-R|.
                         An empty {from} uses a search created by |star|.
 
                                         *<Leader>a* *<Leader>cg* *<Leader>cw*
-<Leader>a, <Leader>cg   Grep the working directory.
+<Leader>a, <Leader>cg   Grep the working directory, including hidden files.
 <Leader>cw              Grep for the word under the cursor or the selection.
-                        In a Git worktree, grep includes hidden files by
-                        default. Use <C-g>h to toggle hidden files and
-                        <C-g>i to toggle ignored files.
+                        In either picker, use <C-g>h to toggle hidden files
+                        and <C-g>i to toggle ignored files.
 
                                                         *:Gs* *:GS*
 :Gs/{from}/{to}/[gc]    Replace matches across project files found by

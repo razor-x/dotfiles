@@ -71,6 +71,9 @@ M.spec = {
           files = {
             hidden = true,
           },
+          grep = {
+            hidden = true,
+          },
           explorer = {
             hidden = true,
             win = {
