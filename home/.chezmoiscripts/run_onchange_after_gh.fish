@@ -22,7 +22,7 @@ if type --query gh
     gh alias set --clobber v 'pr view'
     gh alias set --clobber x 'pr view --web'
     gh alias set --clobber r 'pr ready'
-    gh alias set --clobber s 'pr checks'
+    gh alias set --clobber s 'pr checks --json name,state,link --jq \'.[] | "\(.name): \(.state)\n\(.link)\n"\''
     gh alias set --clobber w 'pr checks --watch'
     gh alias set --clobber diff 'pr diff'
     gh alias set --clobber close '!gh pr close "$(git branch --show-current)" "$@"'
