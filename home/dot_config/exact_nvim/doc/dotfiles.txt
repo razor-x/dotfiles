@@ -104,6 +104,13 @@ U                       Redo. Equivalent to |CTRL-R|.
                         {to} variants. Accepts any non-alphanumeric delimiter.
                         An empty {from} uses a search created by |star|.
 
+                                        *<Leader>a* *<Leader>cg* *<Leader>cw*
+<Leader>a, <Leader>cg   Grep the working directory.
+<Leader>cw              Grep for the word under the cursor or the selection.
+                        In a Git worktree, grep includes hidden files by
+                        default. Use <C-g>h to toggle hidden files and
+                        <C-g>i to toggle ignored files.
+
                                                         *:Gs* *:GS*
 :Gs/{from}/{to}/[gc]    Replace matches across project files found by
                         ripgrep, including untracked but non-ignored files.
