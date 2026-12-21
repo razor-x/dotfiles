@@ -55,6 +55,6 @@
 
 .config/git/delta_themes:
   type: file
-  url: https://raw.githubusercontent.com/dandavison/delta/refs/tags/0.24.0/themes.gitconfig
+  url: https://raw.githubusercontent.com/dandavison/delta/refs/tags/0.25.0/themes.gitconfig
   checksum:
     sha256: "d200d8d6e0345a95b4dad199a99164fd69ddd5a8e9bb756b34465b9f0926fd86"
