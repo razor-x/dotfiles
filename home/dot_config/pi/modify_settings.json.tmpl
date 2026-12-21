@@ -22,15 +22,5 @@ if not test -s "$input"
 end
 
 jq --argjson settings "$settings" --arg theme "$theme" --argjson packages "$packages" '
-  . * $settings * { theme: $theme }
-  | .packages = (
-    [ .packages[]?
-      | select(
-          if type == "string"
-          then startswith("npm:") | not
-          else (.source? // "" | startswith("npm:") | not)
-          end
-        )
-    ] + $packages
-  )
+  . * $settings * { theme: $theme, packages: $packages }
 ' "$input"
