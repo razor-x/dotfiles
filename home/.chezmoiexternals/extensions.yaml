@@ -1,0 +1,44 @@
+---
+# GitUI
+
+.config/gitui/key_bindings.ron:
+  type: file
+  url: https://raw.githubusercontent.com/gitui-org/gitui/refs/tags/v0.28.1/vim_style_key_config.ron
+  checksum:
+    sha256: "b982fd09208e953756dc4f3b23b1ac82f0c4c0e3c7a33d4b231a3c0c04435f56"
+
+# Kitty
+
+# UPSTREAM: backend-kitty's relative resize kitten must be placed in the kitty config root.
+# https://github.com/smart-splits-nvim/backend-kitty#kitty-configuration
+.config/kitty/relative_resize.py:
+  type: file
+  url: https://raw.githubusercontent.com/smart-splits-nvim/backend-kitty/a17ad9730a5e63f05f698d0cd797a73ba0f41bb8/kitten/relative_resize.py
+  checksum:
+    sha256: "4042432d2fe247fbb79315e975f2f5df5be31e5499e9a810322cb918021ae997"
+
+# UPSTREAM: The kitty-scrollback.nvim loading.py file must be placed in the python directory under the kitty config root.
+# https://github.com/mikesmithgh/kitty-scrollback.nvim/blob/36d19dc85c0a1d0193e7c52d41129c4aa28b72e8/lua/kitty-scrollback/kitty_commands.lua#L273
+.config/kitty/python:
+  type: archive
+  url: https://github.com/mikesmithgh/kitty-scrollback.nvim/archive/refs/tags/v9.3.1.tar.gz
+  exact: true
+  stripComponents: 2
+  include:
+    - '*/python/*.py'
+  checksum:
+    sha256: "8055195471dc16d21bd7e3e4069c27bf7d5f85308274f98e3fd123adae4909a2"
+
+# navi
+
+.local/share/navi/cheats/denisidoro__cheats:
+  type: git-repo
+  url: https://github.com/denisidoro/cheats.git
+
+# Zellij
+
+.config/zellij/plugins/vim-zellij-navigator.wasm:
+  type: file
+  url: https://github.com/hiasr/vim-zellij-navigator/releases/download/0.3.0/vim-zellij-navigator.wasm
+  checksum:
+    sha256: "77e5a2f62f7c1a698caf2574493d5d75587e0fd877cfba34c48caf731c24c58d"

@@ -1,6 +1,5 @@
 #!/usr/bin/env fish
 
-set --local externals home/.chezmoiexternal.yaml
 set --local download (mktemp)
 or exit
 set --local entries (mktemp)
@@ -142,15 +141,16 @@ function resolve_url --argument-names url
     printf '%s\n' "$url"
 end
 
-yq --unwrapScalar '
-  to_entries[]
+yq --no-doc --unwrapScalar '
+  filename as $file
+  | to_entries[]
   | select(.value.checksum.sha256 != null)
-  | [.key, .value.url, .value.checksum.sha256]
+  | [$file, .key, .value.url, .value.checksum.sha256]
   | @tsv
-' "$externals" >"$entries"
+' home/.chezmoiexternals/*.yaml >"$entries"
 or exit
 
-while read --local --delimiter \t target old_url old_sha256
+while read --local --delimiter \t externals target old_url old_sha256
     set --function new_url (resolve_url "$old_url")
     or exit
 

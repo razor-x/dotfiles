@@ -1,0 +1,23 @@
+---
+# pi
+
+.config/pi/skills/anthropics:
+  type: archive
+  url: https://github.com/anthropics/skills/archive/c82f95bc9d46711013adb11f692bcd915f559ce0.tar.gz
+  stripComponents: 2
+  include:
+    - '*/skills/doc-coauthoring/**'
+  checksum:
+    sha256: "062674b4487dead9dd9b4a3689129bed7fe967d5e63a688672cbb34f2d8758d8"
+
+.config/pi/skills/mattpocock:
+  type: archive
+  url: https://github.com/mattpocock/skills/archive/refs/tags/v1.3.2.tar.gz
+  stripComponents: 2
+  include:
+    - '*/skills/misc'
+    - '*/skills/misc/migrate-to-shoehorn/**'
+    - '*/skills/productivity/**'
+    - '*/skills/engineering/**'
+  checksum:
+    sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"
