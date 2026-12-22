@@ -12,6 +12,11 @@ update:
 watch:
   watchexec --watch $(chezmoi source-path) -- chezmoi apply --init --force --source {{ justfile_directory() }}
 
+run script:
+  path=home/.chezmoiscripts/{{ script }}.fish; \
+    test ! -f "$path.tmpl" || path="$path.tmpl"; \
+    chezmoi execute-template --source {{ justfile_directory() }} < "$path" | fish
+
 generate:
   chezmoi generate install.sh > bootstrap.sh
   sd 'init --apply' 'init --force --keep-going --apply' bootstrap.sh
