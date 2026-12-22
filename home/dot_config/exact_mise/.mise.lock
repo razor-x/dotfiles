@@ -14,18 +14,17 @@ url_api = "https://api.github.com/repos/DopplerHQ/cli/releases/assets/666340974"
 provenance = "github-attestations"
 
 [[tools.flyctl]]
-version = "0.5.17"
+version = "0.5.38"
 backend = "aqua:superfly/flyctl"
 specifiers = ["0"]
 
 [tools.flyctl."platforms.linux-x64"]
-checksum = "sha256:bccf8c989295a11d968fc9032fd385530ab1b024a2177aba8bbaf46ae544deb6"
-checksum_source = "mise-versions"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.17/flyctl_0.5.17_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/788495894"
+checksum = "sha256:14803c114f6fa127b84040e674bb59c59a0b02a6c4b028de522a6a7530ed3940"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.38/flyctl_0.5.38_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/898774996"
 
 [[tools."github:affromero/gitpane"]]
-version = "0.20.0"
+version = "0.23.0"
 backend = "github:affromero/gitpane"
 specifiers = ["0"]
 
@@ -33,10 +32,10 @@ specifiers = ["0"]
 asset_pattern = "gitpane-x86_64-unknown-linux-gnu.tar.gz"
 
 [tools."github:affromero/gitpane"."platforms.linux-x64"]
-checksum = "sha256:de70acd204b42589a96f7faf9240f160f256be396527ef772bb612d3f07aac10"
+checksum = "sha256:ccfaa345c795929f84d565afc7a140b6a4378d8dc32571f91d70e3f670d142bb"
 checksum_source = "mise-versions"
-url = "https://github.com/affromero/gitpane/releases/download/v0.20.0/gitpane-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/affromero/gitpane/releases/assets/788878349"
+url = "https://github.com/affromero/gitpane/releases/download/v0.23.0/gitpane-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/affromero/gitpane/releases/assets/902505785"
 
 [[tools."github:charmbracelet/freeze"]]
 version = "0.2.2"
@@ -53,7 +52,7 @@ url = "https://github.com/charmbracelet/freeze/releases/download/v0.2.2/freeze_0
 url_api = "https://api.github.com/repos/charmbracelet/freeze/releases/assets/242747186"
 
 [[tools."github:dlvhdr/gh-dash"]]
-version = "4.26.3"
+version = "4.28.0"
 backend = "github:dlvhdr/gh-dash"
 specifiers = ["4"]
 
@@ -61,10 +60,10 @@ specifiers = ["4"]
 asset_pattern = "gh-dash_*_linux-amd64"
 
 [tools."github:dlvhdr/gh-dash"."platforms.linux-x64"]
-checksum = "sha256:9178abe35621ebe0d03978db0601c1f1aa9e7d42437bf71a07b6f6e43a7e7b40"
+checksum = "sha256:f1910ec07ec81ad778c5ce7ea71da2a4453220d7cfea253d18382e16ecf4019c"
 checksum_source = "mise-versions"
-url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.26.3/gh-dash_v4.26.3_linux-amd64"
-url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/744392932"
+url = "https://github.com/dlvhdr/gh-dash/releases/download/v4.28.0/gh-dash_v4.28.0_linux-amd64"
+url_api = "https://api.github.com/repos/dlvhdr/gh-dash/releases/assets/905647043"
 
 [[tools."github:kunchenguid/no-mistakes"]]
 version = "1.111.0"
@@ -114,7 +113,7 @@ url = "https://github.com/schpet/linear-cli/releases/download/v3.1.0/linear-x86_
 url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/666891463"
 
 [[tools."github:seamapi/cli"]]
-version = "0.60.0"
+version = "0.70.0"
 backend = "github:seamapi/cli"
 specifiers = ["0"]
 
@@ -122,10 +121,9 @@ specifiers = ["0"]
 asset_pattern = "seam-*-linux-x64"
 
 [tools."github:seamapi/cli"."platforms.linux-x64"]
-checksum = "sha256:06b7f3aa9835efba18ebb48d025fb3f16b67495980bdf436b84c2c74bd138469"
-checksum_source = "mise-versions"
-url = "https://github.com/seamapi/cli/releases/download/v0.60.0/seam-v0.60.0-linux-x64"
-url_api = "https://api.github.com/repos/seamapi/cli/releases/assets/741508555"
+checksum = "sha256:0676907792776cf9e34255834704c2eb3e4abe359a50b08a83b3b74e852b379d"
+url = "https://github.com/seamapi/cli/releases/download/v0.70.0/seam-v0.70.0-linux-x64"
+url_api = "https://api.github.com/repos/seamapi/cli/releases/assets/901604178"
 
 [[tools."github:zshamrock/dynocsv"]]
 version = "1.1.4"
@@ -159,23 +157,10 @@ checksum = "sha256:731af477ecf7328fd188c67b3649874c9107b6f0097c25888d0dd17aad823
 url = "https://sprites.dev/dl/client/2026-11-03/sprite-linux-x86_64"
 
 [[tools."npm:@metabase/cli"]]
-version = "0.5.18"
-aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.5.18", digest = "sha256:bddda4f10e35364afa5ff7e577d444166d06a207eedc3bc7b2ed6c662309f26a" }
+version = "0.8.1"
+aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.8.1", digest = "sha256:fc59b08832efe610b4f6ef9f56cdf6e8922c269f1c3be92ba8d6230644edd860" }
 backend = "npm:@metabase/cli"
 specifiers = ["0"]
 
-[[tools.ruby]]
-version = "3.3.4"
-backend = "core:ruby"
-specifiers = ["3.3.4"]
-
-[tools.ruby.options]
-compile = "false"
-precompiled_url = "jdx/ruby"
-ruby_build_repo = "https://github.com/rbenv/ruby-build.git"
-ruby_install = "false"
-
-[tools.ruby."platforms.linux-x64"]
-checksum = "sha256:5f2d739a09b44e8b132e2f28a74ea3b56bed36924ce0ee77a3caca5943a147b7"
-url = "https://github.com/jdx/ruby/releases/download/3.3.4-6/ruby-3.3.4.x86_64_linux.tar.gz"
-provenance = "github-attestations"
+[tools."npm:@metabase/cli".provenance]
+repository = "github.com/metabase/metabase-cli"

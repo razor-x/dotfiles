@@ -42,6 +42,7 @@ upgrade: && \
     upgrade-yazi
 
 upgrade-mise:
+  mise upgrade
   mise lock --global --bump --platform linux-x64
 
 upgrade-neovim:
