@@ -57,7 +57,7 @@ version = "3"
 version = "0"
 
 [tools."github:schpet/linear-cli"]
-version = "3"
+version = "4"
 asset_pattern = "linear-x86_64-unknown-linux-gnu.tar.xz"
 postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" linear completions fish', when = "always" }
 
