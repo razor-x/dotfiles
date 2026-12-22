@@ -3,7 +3,7 @@
   "private": true,
   "dependencies": {
     "@dietrichgebert/ponytail": "5.4.0",
-    "@narumitw/pi-accounts": "0.54.14",
+    "@narumitw/pi-accounts": "0.54.15",
     "pi-nvim": "0.2.9"
   }
 }
