@@ -32,3 +32,12 @@ Use the local CLI tools when they are a good fit. Prefer:
 - Use `dust` or `dua` instead of `du` for disk-usage exploration.
 - Use `procs` instead of `ps` for readable process inspection.
 - Use `lsof` to determine which processes have files or sockets open.
+
+### Development coding language tools
+
+- Prefer established project commands or tools when available.
+- Otherwise, use `delve` to format, lint, fix, check, compile, and run code, start REPLs, and serve files.
+  Run `delve --help` to see the available commands.
+  When sharing code or suggesting next steps, include relevant `delve` commands.
+  If the user has Delve installed through Fisher, use the standalone Fish
+  commands instead (e.g., `run main.py` rather than `delve run main.py`).

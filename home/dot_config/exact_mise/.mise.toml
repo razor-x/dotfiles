@@ -23,6 +23,9 @@ idiomatic_version_file_enable_tools = [
 
 ruby.compile=false
 
+[tools]
+"github:razor-x/delve.fish" = "1"
+
 [tools."npm:@metabase/cli"]
 version = "0"
 
