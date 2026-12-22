@@ -73,7 +73,9 @@ or exit
 mv "$package_json" package.json
 or exit
 
-npm install
+npm install --save-dev \
+    @total-typescript/shoehorn@latest \
+    vitest@latest
 or exit
 npm run typecheck
 or exit
