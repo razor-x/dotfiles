@@ -1,8 +1,14 @@
 {{- $theme := "default" -}}
 
 {{- $catppuccin := index .catppuccin $theme -}}
-{{- $darkFlavor := $catppuccin.darkFlavor -}}
-{{- $lightFlavor := $catppuccin.lightFlavor -}}
+{{- $darkFlavor := env "DOTFILES_CATPPUCCIN_FLAVOR_DARK" | default $catppuccin.darkFlavor -}}
+{{- $lightFlavor := env "DOTFILES_CATPPUCCIN_FLAVOR_LIGHT" | default $catppuccin.lightFlavor -}}
+{{- if not (has $darkFlavor (list "frappe" "macchiato" "mocha")) -}}
+  {{- fail (printf "Invalid dark Catppuccin flavor %q." $darkFlavor) -}}
+{{- end -}}
+{{- if ne $lightFlavor "latte" -}}
+  {{- fail (printf "Invalid light Catppuccin flavor %q." $lightFlavor) -}}
+{{- end -}}
 {{- $scheme := includeTemplate "color-scheme" . -}}
 {{- $flavor := ternary $lightFlavor $darkFlavor (eq $scheme "light") -}}
 {{- $accent := $catppuccin.accent -}}

@@ -32,9 +32,10 @@
 .config/yazi/{{ . }}
 {{ end -}}
 
-# Ignore private environment variables.
+# Ignore local environment overrides.
 .config/environment.d/99-private.conf
 .config/environment.d/99-private-*.conf
+.config/environment.d/99-theme.conf
 
 {{ if not (has .chezmoi.hostname (list "minto" "anny")) -}}
 .config/environment.d/xsecurelock.conf

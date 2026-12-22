@@ -1,0 +1,19 @@
+complete --command theme --no-files
+{{ range (keys .themes | sortAlpha) -}}
+complete --command theme \
+    --condition __fish_is_first_arg \
+    --arguments (string escape -- '{{ . | includeTemplate "fish-quote" }}') \
+    --description 'Dotfiles theme'
+{{ end -}}
+complete --command theme \
+    --condition __fish_is_first_arg \
+    --arguments 'light dark' \
+    --description 'Color scheme'
+complete --command theme \
+    --condition __fish_is_first_arg \
+    --arguments 'latte frappe macchiato mocha' \
+    --description 'Catppuccin flavor'
+complete --command theme \
+    --condition __fish_is_first_arg \
+    --long-option reset \
+    --description 'Restore configured defaults'

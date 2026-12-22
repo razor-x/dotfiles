@@ -1,0 +1,57 @@
+function theme --description 'Set the dotfiles theme, flavor, or color scheme'
+    if test (count $argv) -ne 1
+        printf 'Usage: theme <theme|flavor|light|dark|--reset>\n' >&2
+        return 2
+    end
+
+    set --function themes{{ range (keys .themes | sortAlpha) }} \
+        '{{ . | includeTemplate "fish-quote" }}'{{ end }}
+    set --function light_flavors latte
+    set --function dark_flavors frappe macchiato mocha
+    set --function flavors $light_flavors $dark_flavors
+    if not contains -- "$argv[1]" $themes $flavors light dark --reset
+        printf 'Unknown theme, flavor, or color scheme: %s\n' "$argv[1]" >&2
+        return 2
+    end
+
+    set --function variables \
+        DOTFILES_THEME \
+        DOTFILES_COLOR_SCHEME \
+        DOTFILES_CATPPUCCIN_FLAVOR_LIGHT \
+        DOTFILES_CATPPUCCIN_FLAVOR_DARK
+    set --function directory "$HOME/.config/environment.d"
+    set --function file "$directory/99-theme.conf"
+    if test "$argv[1]" = --reset
+        rm --force -- "$file"; or return
+        for variable in $variables
+            set --erase --global "$variable"
+        end
+    else
+        if contains -- "$argv[1]" light dark
+            set --global --export DOTFILES_COLOR_SCHEME "$argv[1]"
+        else if contains -- "$argv[1]" $flavors
+            set --global --export DOTFILES_THEME catppuccin
+            if contains -- "$argv[1]" $light_flavors
+                set --global --export DOTFILES_COLOR_SCHEME light
+                set --global --export DOTFILES_CATPPUCCIN_FLAVOR_LIGHT "$argv[1]"
+            else if contains -- "$argv[1]" $dark_flavors
+                set --global --export DOTFILES_COLOR_SCHEME dark
+                set --global --export DOTFILES_CATPPUCCIN_FLAVOR_DARK "$argv[1]"
+            end
+        else
+            set --global --export DOTFILES_THEME "$argv[1]"
+        end
+
+        set --function settings
+        for variable in $variables
+            if set --query "$variable"
+                set --append settings "$variable="(string escape -- "$$variable")
+            end
+        end
+
+        mkdir --parents -- "$directory"; or return
+        printf '%s\n' $settings >"$file"; or return
+    end
+
+    command chezmoi apply
+end
