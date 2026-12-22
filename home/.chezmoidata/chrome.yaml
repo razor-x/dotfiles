@@ -7,6 +7,7 @@ catppuccin:
     lightFlavor: latte
     accent: sky
 theme: catppuccin
+colorScheme: dark
 themes:
   # When a theme omits a key,
   # the value from the default theme will be used as a fallback.

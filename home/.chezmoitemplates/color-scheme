@@ -1,0 +1,5 @@
+{{- $scheme := env "DOTFILES_COLOR_SCHEME" | default .colorScheme -}}
+{{- if not (has $scheme (list "light" "dark")) -}}
+  {{- fail (printf "Invalid color scheme %q: expected light or dark." $scheme) -}}
+{{- end -}}
+{{- $scheme -}}

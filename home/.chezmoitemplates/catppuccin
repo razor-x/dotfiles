@@ -1,9 +1,10 @@
 {{- $theme := "default" -}}
 
 {{- $catppuccin := index .catppuccin $theme -}}
-{{- $flavor := $catppuccin.darkFlavor -}}
 {{- $darkFlavor := $catppuccin.darkFlavor -}}
 {{- $lightFlavor := $catppuccin.lightFlavor -}}
+{{- $scheme := includeTemplate "color-scheme" . -}}
+{{- $flavor := ternary $lightFlavor $darkFlavor (eq $scheme "light") -}}
 {{- $accent := $catppuccin.accent -}}
 
 {{- $root := joinPath .chezmoi.homeDir ".local" "share" "theme" "catppuccin" .app -}}

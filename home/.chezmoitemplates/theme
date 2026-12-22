@@ -1,4 +1,8 @@
-{{- $theme := index .themes .theme -}}
+{{- $selection := env "DOTFILES_THEME" | default .theme -}}
+{{- if not (hasKey .themes $selection) -}}
+  {{- fail (printf "Unknown theme %q." $selection) -}}
+{{- end -}}
+{{- $theme := index .themes $selection -}}
 {{- $default := .themes.default -}}
 
 {{- $name := index $theme .app | default (index $default .app) -}}

@@ -5,4 +5,4 @@
 [delta]
 	navigate = true
 	hyperlinks = true
-	features =  {{ template "theme" (merge (dict "app" "delta") .) }} zebra-dark
+	features =  {{ template "theme" (merge (dict "app" "delta") .) }} zebra-{{ includeTemplate "color-scheme" . }}
