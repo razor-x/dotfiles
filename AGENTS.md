@@ -95,6 +95,8 @@ managed home directory.
   Leave lists such as `$argv` unquoted when each element is a separate argument.
   Use `if $flag` for flags explicitly set to `true` or `false` on every path
   before use. Fish runs the flag as a command; still quote it as an argument.
+- Use `--function` for variables scoped to a Fish function, including `read`
+  destinations.
 - For chezmoi values in Fish strings, put single quotes at the call site:
   `'{{ $value | includeTemplate "fish-quote" }}'`. The helper escapes
   backslashes and apostrophes inside the string.
