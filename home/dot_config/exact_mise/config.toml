@@ -71,11 +71,6 @@ postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" seam compl
 version = "1"
 asset_pattern = "dynocsv"
 
-[tools."http:ntn"]
-version = "0.23.31"
-url = "https://ntn.dev/releases/v{{ version }}/ntn-x86_64-unknown-linux-musl.tar.gz"
-postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" ntn completions fish', when = "always" }
-
 [tools."http:sprite"]
 version = "2026-11-03"
 url = "https://sprites.dev/dl/client/{{ version }}/sprite-linux-x86_64"

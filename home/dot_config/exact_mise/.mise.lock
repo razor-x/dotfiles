@@ -137,15 +137,6 @@ checksum = "sha256:85f26284eb3ec0dffe089639449eec8ada893b95c6150bfdfd183b9ad00b0
 url = "https://github.com/zshamrock/dynocsv/releases/download/v1.1.4/dynocsv"
 url_api = "https://api.github.com/repos/zshamrock/dynocsv/releases/assets/20789851"
 
-[[tools."http:ntn"]]
-version = "0.23.31"
-backend = "http:ntn"
-specifiers = ["0.23.31"]
-
-[tools."http:ntn"."platforms.linux-x64"]
-checksum = "sha256:05158fa909a5f442df158f2a24c12ce4b1abb9f99046c3aedfb471b305d18c68"
-url = "https://ntn.dev/releases/v0.23.31/ntn-x86_64-unknown-linux-musl.tar.gz"
-
 [[tools."http:sprite"]]
 version = "2026-11-03"
 backend = "http:sprite"
