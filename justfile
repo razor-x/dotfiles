@@ -1,3 +1,5 @@
+ncu_version := "23.1.1"
+
 default: apply
 
 init:
@@ -56,7 +58,15 @@ upgrade-pi-local: && format-pi
 
 [working-directory: './home/dot_config/pi/exact_npm']
 upgrade-pi-extensions:
-  npx --yes --package npm-check-updates@23.1.0 -- ncu --minimal --upgrade
+  @latest=$(npm view npm-check-updates version) && \
+    if [ "$latest" != '{{ ncu_version }}' ]; then \
+      printf '\n%s\n  Pinned: %s\n  Latest: %s\n%s\n\n' \
+        'ERROR: npm-check-updates version mismatch. Extension upgrades stopped.' \
+        '{{ ncu_version }}' "$latest" \
+        'Update ncu_version in justfile, then rerun the upgrade.' >&2; \
+      exit 1; \
+    fi
+  npx --yes --package npm-check-updates@{{ ncu_version }} -- ncu --minimal --upgrade
   npm update
 
 format-pi:
