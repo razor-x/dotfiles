@@ -3,6 +3,7 @@
 - For a solved problem, use an existing library or action before writing your own. Follow the pattern in sibling repos.
 - Change only what the task needs. Do not rename or edit nearby code, and keep moved code identical.
 - A README or doc describes the thing as it is now. Leave out change history and migration notes.
+- Describe the general behavior rather than the first implementation. Document current limitations as limitations, not lasting design constraints.
 - Fix the cause where it lives, upstream if needed. Do not add a workaround, and never remove a test assertion to make the tests pass.
 
 ### Code comments
