@@ -40,6 +40,7 @@ M.spec = {
     "dimtion/guttermarks.nvim",
     event = { "BufReadPost", "BufNewFile", "BufWritePre", "FileType" },
     init = function()
+      vim.keymap.set({ "n", "x", "o" }, "'", "<Nop>", { desc = "Local leader" })
       vim.keymap.set("n", "<C-R>", "m", { desc = "Set mark" })
       vim.keymap.set("n", "<C-E>j", "`", { desc = "Jump to mark position" })
       vim.keymap.set("n", "<C-E>l", "'", { desc = "Jump to mark line" })

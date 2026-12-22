@@ -22,7 +22,9 @@ gzh                     Highlight the surrounding pair.
 
 Toggle mappings use `yo{key}` for global state. If a toggle supports
 buffer- or window-local state, replace `y` with `<LocalLeader>`:
-`<LocalLeader>o{key}`. `<LocalLeader>` is `'`.
+`<LocalLeader>o{key}`. `<LocalLeader>` is `'` and is reserved for mappings;
+it no longer starts native mark jumps. Use `<C-E>l{mark}` to jump to a
+mark's line or `<C-E>j{mark}` to jump to its exact position.
 
                                         *yob* *yoh* *yoI*
 yob                     Toggle the background globally.
