@@ -24,7 +24,7 @@
 {{- else if eq .app "eza" -}}
   {{ joinPath $root "themes" $flavor (list "catppuccin" $flavor $accent | join "-") -}}
 {{- else if eq .app "fish" -}}
-  Catppuccin {{ $flavor | title }}
+  catppuccin-{{ $darkFlavor }}
 {{- else if eq .app "gitui" -}}
   {{ joinPath $root "themes" (list "catppuccin" $flavor | join "-") -}}
 {{- else if eq .app "kitty" -}}

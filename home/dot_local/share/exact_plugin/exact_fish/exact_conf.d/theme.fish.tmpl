@@ -1,3 +1,5 @@
 if status is-interactive
-    fish_config theme choose '{{ includeTemplate "theme" (merge (dict "app" "fish") .) | includeTemplate "fish-quote" }}'
+    fish_config theme choose \
+        '{{ includeTemplate "theme" (merge (dict "app" "fish") .) | includeTemplate "fish-quote" }}' \
+        --color-theme='{{ includeTemplate "color-scheme" . }}'
 end
