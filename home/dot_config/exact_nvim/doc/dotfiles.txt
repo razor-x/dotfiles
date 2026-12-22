@@ -134,12 +134,17 @@ zC{cdknpsu/<Space>}{motion}
 
                                         *<LocalLeader><LocalLeader>*
 <LocalLeader><LocalLeader>
-                        Insert a REVIEW: comment above the current line using
+                        Insert a REVIEW comment above the current line using
                         the buffer's comment syntax and enter Insert mode
-                        after the marker. With the configured local leader, type
-                        ''. Use <C-E>l' for the original previous-jump line
-                        motion. For feedback that cannot go in a comment,
-                        use <C-Space> to send context to Pi.
+                        after REVIEW with a completion menu. Fix is selected:
+                        press : for REVIEW:, ? for REVIEW?: (inline reply),
+                        or ! for REVIEW!: (discussion in Pi), then type a
+                        space and your feedback. <C-L> or Space accepts the
+                        selected mode and adds a trailing space.
+                        With the configured local leader, type ''.
+                        Use <C-E>l' for the original
+                        previous-jump line motion. For feedback that cannot
+                        go in a comment, use <C-Space> to send context to Pi.
 
                                                         *<Leader>gc*
 <Leader>gc              Start a Neogit commit directly.

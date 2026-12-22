@@ -7,6 +7,14 @@ vim.keymap.set("x", [[\\]], "gc", { desc = "Toggle comment on selection", remap 
 vim.keymap.set("n", "<LocalLeader><LocalLeader>", function()
   M.insert_review_comment()
 end, { desc = "Insert review comment above current line" })
+vim.keymap.set("i", "<Plug>(ReviewCommentComplete)", function()
+  M.complete_review_comment()
+end)
+for _, key in ipairs({ " ", ":", "?", "!" }) do
+  vim.keymap.set("i", key, function()
+    return M.review_comment_key(key)
+  end, { expr = true, desc = "Select review mode or insert character" })
+end
 
 ---@module "lazy.types"
 ---@type LazySpec
@@ -323,10 +331,34 @@ function M.insert_review_comment()
 
   local row = vim.api.nvim_win_get_cursor(0)[1]
   local indent = vim.api.nvim_get_current_line():match("^%s*")
-  vim.api.nvim_buf_set_lines(0, row - 1, row - 1, false, { indent .. "REVIEW: " })
+  vim.api.nvim_buf_set_lines(0, row - 1, row - 1, false, { indent .. "REVIEW" })
   vim.api.nvim_win_set_cursor(0, { row, 0 })
   vim.cmd.normal("gcc")
-  vim.api.nvim_feedkeys("0f:la", "ni", false)
+  vim.api.nvim_feedkeys("0fWa" .. vim.keycode("<Plug>(ReviewCommentComplete)"), "ni", false)
+end
+
+function M.complete_review_comment()
+  vim.fn.complete(vim.fn.col(".") - #"REVIEW", {
+    { word = "REVIEW: ", menu = "Fix", user_data = "review-comment" },
+    { word = "REVIEW?: ", menu = "Reply inline", user_data = "review-comment" },
+    { word = "REVIEW!: ", menu = "Discuss", user_data = "review-comment" },
+  })
+  vim.api.nvim_select_popupmenu_item(0, false, false, {})
+end
+
+function M.review_comment_key(key)
+  local completion = vim.fn.complete_info({ "items" })
+  if vim.fn.pumvisible() == 0 or not completion.items[1] or completion.items[1].user_data ~= "review-comment" then
+    return key
+  end
+
+  if key == " " then
+    return "<C-Y>"
+  end
+  if key == ":" then
+    return "<C-E>:"
+  end
+  return "<C-E>" .. key .. ":"
 end
 
 return M.spec
