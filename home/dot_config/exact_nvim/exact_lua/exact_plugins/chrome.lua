@@ -32,6 +32,14 @@ M.spec = {
     end,
   },
   {
+    "rebelot/kanagawa.nvim",
+    priority = 1000,
+  },
+  {
+    "sainnhe/gruvbox-material",
+    priority = 1000,
+  },
+  {
     "nvim-mini/mini.icons",
     opts = {},
     config = function(_, opts)
@@ -56,7 +64,7 @@ M.spec = {
     dependencies = { "nvim-mini/mini.icons" },
     opts = {
       options = {
-        theme = "catppuccin-nvim",
+        theme = "auto",
         component_separators = "",
         section_separators = { left = "", right = "" },
       },

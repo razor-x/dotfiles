@@ -57,6 +57,25 @@ just apply
 just watch
 ```
 
+#### Switch themes
+
+In Fish, select a preset:
+
+```fish
+theme kanagawa
+theme gruvbox-material
+theme catppuccin
+```
+
+Catppuccin is the default.
+Kanagawa and Gruvbox Material coordinate Neovim and Kitty;
+other apps use their configured fallback themes.
+Kitty reloads immediately; restart Neovim to pick up the selection.
+The Neovim colorscheme picker (`<Leader>tT`) previews themes without changing the preset.
+
+Use `theme light` or `theme dark` to switch the color scheme,
+and `theme --reset` to restore the defaults.
+
 #### Reset state and reapply
 
 ```sh
