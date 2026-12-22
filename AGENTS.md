@@ -27,6 +27,9 @@ managed home directory.
    applicable sites and migrate them together. If that exceeds the requested
    scope, propose a separate migration instead of introducing a local variant.
 1. Make the smallest source change that covers the request.
+1. Prefer direct file writes. Use temporary-file staging and atomic replacement
+   only when partial writes or concurrent access pose a concrete, significant
+   risk, not as boilerplate for small, regenerable configuration files.
 1. Use full `--long` CLI flags whenever the command supports them.
 1. Keep ad hoc verification scripts and tests in a temporary directory outside
    the repository. Add persistent tests only when explicitly requested or when
