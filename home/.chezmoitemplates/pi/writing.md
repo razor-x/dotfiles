@@ -120,6 +120,12 @@ empty praise and sentences that merely announce or repeat the point. If
 every paragraph ends by explaining why its example matters, keep only the
 explanations that tell the reader something they couldn't infer.
 
+In Markdown, start each sentence on a new line.
+If a sentence needs wrapping, break it at punctuation.
+
+Trust readers to read a table.
+Use clear headings and save the prose for what readers can't infer from the table itself.
+
 Describe what something does before describing its limits. Use contrasts
 to clarify a choice or explain a distinction. Don't invent a misconception
 to correct.
