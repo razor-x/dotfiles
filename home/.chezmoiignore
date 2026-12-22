@@ -33,9 +33,7 @@
 {{ end -}}
 
 # Ignore local environment overrides.
-.config/environment.d/99-private.conf
-.config/environment.d/99-private-*.conf
-.config/environment.d/99-theme.conf
+.config/environment.d/9[0-9]-*.conf
 
 {{ if not (has .chezmoi.hostname (list "minto" "anny")) -}}
 .config/environment.d/xsecurelock.conf
