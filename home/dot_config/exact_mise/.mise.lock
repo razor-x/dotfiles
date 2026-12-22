@@ -99,18 +99,17 @@ url = "https://github.com/sassman/t-rec-rs/releases/download/v0.8.2/t-rec-v0.8.2
 url_api = "https://api.github.com/repos/sassman/t-rec-rs/releases/assets/330820229"
 
 [[tools."github:schpet/linear-cli"]]
-version = "3.1.0"
+version = "4.2.2"
 backend = "github:schpet/linear-cli"
-specifiers = ["3"]
+specifiers = ["4"]
 
 [tools."github:schpet/linear-cli".options]
 asset_pattern = "linear-x86_64-unknown-linux-gnu.tar.xz"
 
 [tools."github:schpet/linear-cli"."platforms.linux-x64"]
-checksum = "sha256:bf7712097ce6a01e8a379de8357eca66d5748050201d336ba787b6ad3687f3e7"
-checksum_source = "mise-versions"
-url = "https://github.com/schpet/linear-cli/releases/download/v3.1.0/linear-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/666891463"
+checksum = "sha256:b44da01b7a20d8d154b04cd50c425ba7ccdd82590074b81a78ea512fa81fe4f4"
+url = "https://github.com/schpet/linear-cli/releases/download/v4.2.2/linear-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/882714420"
 
 [[tools."github:seamapi/cli"]]
 version = "0.70.0"
