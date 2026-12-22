@@ -20,7 +20,7 @@ function theme --description 'Set the dotfiles theme, flavor, or color scheme'
         DOTFILES_CATPPUCCIN_FLAVOR_LIGHT \
         DOTFILES_CATPPUCCIN_FLAVOR_DARK
     set --function directory "$HOME/.config/environment.d"
-    set --function file "$directory/99-theme.conf"
+    set --function file "$directory/90-theme.conf"
     if test "$argv[1]" = --reset
         rm --force -- "$file"; or return
         for variable in $variables
