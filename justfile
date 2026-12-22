@@ -33,6 +33,7 @@ upgrade-biome:
 upgrade: && \
     upgrade-biome \
     upgrade-externals \
+    upgrade-mise \
     upgrade-neovim \
     upgrade-pi-extensions \
     upgrade-pi-local \
