@@ -4,6 +4,9 @@ local toggles = require("config.toggles")
 vim.keymap.set({ "n", "x", "o" }, [[\]], "'", { desc = "Jump to mark line" })
 vim.keymap.set("n", [[\\]], "gcc", { desc = "Toggle comment on current line", remap = true })
 vim.keymap.set("x", [[\\]], "gc", { desc = "Toggle comment on selection", remap = true })
+vim.keymap.set("n", "<LocalLeader><LocalLeader>", function()
+  M.insert_review_comment()
+end, { desc = "Insert review comment above current line" })
 
 ---@module "lazy.types"
 ---@type LazySpec
@@ -311,5 +314,19 @@ M.spec = {
     },
   },
 }
+
+function M.insert_review_comment()
+  if vim.bo.commentstring == "" then
+    vim.notify("No comment syntax; use <C-Space> to send review feedback to Pi", vim.log.levels.WARN)
+    return
+  end
+
+  local row = vim.api.nvim_win_get_cursor(0)[1]
+  local indent = vim.api.nvim_get_current_line():match("^%s*")
+  vim.api.nvim_buf_set_lines(0, row - 1, row - 1, false, { indent .. "REVIEW: " })
+  vim.api.nvim_win_set_cursor(0, { row, 0 })
+  vim.cmd.normal("gcc")
+  vim.api.nvim_feedkeys("0f:la", "ni", false)
+end
 
 return M.spec

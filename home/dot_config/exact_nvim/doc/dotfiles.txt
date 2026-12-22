@@ -130,6 +130,15 @@ zC{cdknpsu/<Space>}{motion}
                         Coerce the text selected by {motion} to the chosen
                         case.
 
+                                        *<LocalLeader><LocalLeader>*
+<LocalLeader><LocalLeader>
+                        Insert a REVIEW: comment above the current line using
+                        the buffer's comment syntax and enter Insert mode
+                        after the marker. With the configured local leader, type
+                        ''. Use <C-E>l' for the original previous-jump line
+                        motion. For feedback that cannot go in a comment,
+                        use <C-Space> to send context to Pi.
+
                                                         *<Leader>gc*
 <Leader>gc              Start a Neogit commit directly.
 
