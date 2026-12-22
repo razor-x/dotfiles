@@ -20,6 +20,12 @@ repos:
   - path: dev/blobpack
     groups: [dev]
     url: git@github.com:razor-x/blobpack.git
+  - path: dev/delve.fish
+    groups: [dev]
+    url: git@github.com:razor-x/delve.fish.git
+    remotes:
+      - name: makenew
+        url: git@github.com:makenew/project.git
   - path: dev/evansosenko.com
     groups: [dev]
     url: git@github.com:evansosenko/evansosenko.com.git
