@@ -35,6 +35,7 @@ upgrade-biome:
 upgrade: && \
     upgrade-biome \
     upgrade-externals \
+    upgrade-fish \
     upgrade-mise \
     upgrade-neovim \
     upgrade-pi-extensions \
@@ -53,6 +54,9 @@ upgrade-yazi:
 
 upgrade-externals:
   ./tools/upgrade_externals.fish
+
+upgrade-fish:
+  ./tools/upgrade_fish.fish
 
 upgrade-pi-local: && format-pi
   ./tools/upgrade_pi_local.fish
