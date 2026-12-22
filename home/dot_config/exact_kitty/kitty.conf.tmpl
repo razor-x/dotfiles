@@ -24,6 +24,7 @@ clear_all_mouse_actions yes
 kitty_mod alt
 include mouse.conf
 include keymap.conf
+action_alias oneshot_signal set_colors background={{ if eq (includeTemplate "color-scheme" .) "light" }}#e6e9ef{{ else }}#1a1a2e{{ end }}
 include oneshot.conf
 
 # BEGIN_KITTY_THEME
