@@ -160,15 +160,9 @@ function sync_gh_dash --argument-names config_home
     ' $argv[2..-1] </dev/null)
     or return "$status"
 
-    set --function output (mktemp "$config_home/.gh-dash.XXXXXX")
-    or return "$status"
     GH_DASH_REPO_PATHS="$repo_paths" yq '
         .repoPaths = ((.repoPaths // {}) * env(GH_DASH_REPO_PATHS))
-    ' "$base" >"$output"
-    and mv --no-target-directory -- "$output" "$config_home/gh-dash/config.yml"
-    set --function result "$status"
-    rm --force -- "$output"
-    return "$result"
+    ' "$base" >"$config_home/gh-dash/config.yml"
 end
 
 set --local config_home "$HOME/.config"
