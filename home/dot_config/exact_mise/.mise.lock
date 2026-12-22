@@ -138,13 +138,13 @@ url = "https://github.com/zshamrock/dynocsv/releases/download/v1.1.4/dynocsv"
 url_api = "https://api.github.com/repos/zshamrock/dynocsv/releases/assets/20789851"
 
 [[tools."http:sprite"]]
-version = "2026-11-03"
+version = "2026-12-02"
 backend = "http:sprite"
-specifiers = ["2026-11-03"]
+specifiers = ["2026-12-02"]
 
 [tools."http:sprite"."platforms.linux-x64"]
-checksum = "sha256:731af477ecf7328fd188c67b3649874c9107b6f0097c25888d0dd17aad823527"
-url = "https://sprites.dev/dl/client/2026-11-03/sprite-linux-x86_64"
+checksum = "sha256:81669fd39b92fccaceb4d4eeabc8812a4558f6709094da89a91264825c470f10"
+url = "https://sprites.dev/dl/client/2026-12-02/sprite-linux-x86_64"
 
 [[tools."npm:@metabase/cli"]]
 version = "0.8.1"

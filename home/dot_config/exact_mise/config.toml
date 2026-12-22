@@ -72,6 +72,6 @@ version = "1"
 asset_pattern = "dynocsv"
 
 [tools."http:sprite"]
-version = "2026-11-03"
+version = "2026-12-02"
 url = "https://sprites.dev/dl/client/{{ version }}/sprite-linux-x86_64"
 postinstall = { run = 'sh "${MISE_CONFIG_FILE%/*}/fish-completion.sh" sprite completion fish', when = "always" }
