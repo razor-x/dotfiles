@@ -36,10 +36,5 @@
       "quoteStyle": "single",
       "semicolons": "asNeeded"
     }
-  },
-  "yaml": {
-    "formatter": {
-      "quoteStyle": "single"
-    }
   }
 }

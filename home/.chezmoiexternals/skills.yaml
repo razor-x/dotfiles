@@ -6,18 +6,18 @@
   url: https://github.com/anthropics/skills/archive/719bc4d770751e89b8937629f83a2f87bcdef070.tar.gz
   stripComponents: 2
   include:
-    - '*/skills/doc-coauthoring/**'
+    - "*/skills/doc-coauthoring/**"
   checksum:
-    sha256: '3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae'
+    sha256: "3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae"
 
 .config/pi/skills/mattpocock:
   type: archive
   url: https://github.com/mattpocock/skills/archive/refs/tags/v1.3.2.tar.gz
   stripComponents: 2
   include:
-    - '*/skills/misc'
-    - '*/skills/misc/migrate-to-shoehorn/**'
-    - '*/skills/productivity/**'
-    - '*/skills/engineering/**'
+    - "*/skills/misc"
+    - "*/skills/misc/migrate-to-shoehorn/**"
+    - "*/skills/productivity/**"
+    - "*/skills/engineering/**"
   checksum:
-    sha256: '74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc'
+    sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"

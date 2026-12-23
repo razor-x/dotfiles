@@ -1,5 +1,5 @@
 ---
-repoRoot: '.'
+repoRoot: "."
 repoGroupPrefixes: [config, dev, makenew]
 repos:
   - path: config/archrc-next
