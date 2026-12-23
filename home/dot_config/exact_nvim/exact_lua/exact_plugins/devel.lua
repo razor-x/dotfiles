@@ -225,9 +225,7 @@ M.spec = {
         sh = { "shfmt" },
         typescript = web_formatters,
         typescriptreact = web_formatters,
-        yaml = function(bufnr)
-          return M.project_formatters(bufnr) or { "yq" }
-        end,
+        yaml = web_formatters,
         zsh = { "shfmt" },
       },
       formatters = {

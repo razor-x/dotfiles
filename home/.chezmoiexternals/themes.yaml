@@ -9,7 +9,7 @@
   include:
     - '*/themes/**'
   checksum:
-    sha256: "f5d0083641c5d99cee3e76c2ef47b0905139c82bb99ae1d01e2792a164cfd36f"
+    sha256: 'f5d0083641c5d99cee3e76c2ef47b0905139c82bb99ae1d01e2792a164cfd36f'
 
 .local/share/theme/catppuccin/bat:
   type: archive
@@ -19,7 +19,7 @@
   include:
     - '*/themes/**'
   checksum:
-    sha256: "ec46aaa6ccf997404d7577c201d893ee7f791246c9e99e57e39b7c2c55197618"
+    sha256: 'ec46aaa6ccf997404d7577c201d893ee7f791246c9e99e57e39b7c2c55197618'
 
 .local/share/theme/catppuccin/delta:
   type: archive
@@ -29,7 +29,7 @@
   include:
     - '*/catppuccin.gitconfig'
   checksum:
-    sha256: "47a4ed43bd7b46cea46f88359e9caf7b75f9ff271efd0a88deeb2f7db78f9e00"
+    sha256: '47a4ed43bd7b46cea46f88359e9caf7b75f9ff271efd0a88deeb2f7db78f9e00'
 
 .local/share/theme/catppuccin/eza:
   type: archive
@@ -39,7 +39,7 @@
   include:
     - '*/themes/**'
   checksum:
-    sha256: "c8fe4bc862071a7aca025e56f95eb9e9f8e861f1d8934325e23ab11f8618aace"
+    sha256: 'c8fe4bc862071a7aca025e56f95eb9e9f8e861f1d8934325e23ab11f8618aace'
 
 .local/share/theme/catppuccin/gitui:
   type: archive
@@ -49,7 +49,7 @@
   include:
     - '*/themes/**'
   checksum:
-    sha256: "0e928438f3a967a5bc47aebcdf9899de1ce59ad4190cf291691364784361744d"
+    sha256: '0e928438f3a967a5bc47aebcdf9899de1ce59ad4190cf291691364784361744d'
 
 # delta
 
@@ -57,4 +57,4 @@
   type: file
   url: https://raw.githubusercontent.com/dandavison/delta/refs/tags/0.25.0/themes.gitconfig
   checksum:
-    sha256: "d200d8d6e0345a95b4dad199a99164fd69ddd5a8e9bb756b34465b9f0926fd86"
+    sha256: 'd200d8d6e0345a95b4dad199a99164fd69ddd5a8e9bb756b34465b9f0926fd86'

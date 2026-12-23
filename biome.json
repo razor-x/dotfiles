@@ -9,6 +9,9 @@
     "includes": [
       "**/*.json",
       "**/*.ts",
+      "**/*.yaml",
+      "**/*.yml",
+      "!**/.mise/locks",
       "!**/.lazy-lock.json",
       "!**/package-lock.json",
       "!!.worktrees"
@@ -32,6 +35,11 @@
       "jsxQuoteStyle": "single",
       "quoteStyle": "single",
       "semicolons": "asNeeded"
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
     }
   }
 }

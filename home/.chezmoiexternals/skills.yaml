@@ -8,7 +8,7 @@
   include:
     - '*/skills/doc-coauthoring/**'
   checksum:
-    sha256: "3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae"
+    sha256: '3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae'
 
 .config/pi/skills/mattpocock:
   type: archive
@@ -20,4 +20,4 @@
     - '*/skills/productivity/**'
     - '*/skills/engineering/**'
   checksum:
-    sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"
+    sha256: '74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc'
