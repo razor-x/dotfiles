@@ -98,7 +98,7 @@ format:
       $(rg --files-with-matches --multiline \
         '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
     stylua $(git ls-files '*.lua')
-    mdformat --exclude '**/skills/**' $(git ls-files '*.md')
+    rumdl fmt $(git ls-files '*.md' ':!:**/skills/**')
     ruff format $(git ls-files '*.py' '*.pyi' '*.ipynb')
     ruff check --fix $(git ls-files '*.py' '*.pyi' '*.ipynb')
     shfmt --write \
@@ -115,7 +115,7 @@ check:
       $(rg --files-with-matches --multiline \
         '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
     stylua --check $(git ls-files '*.lua')
-    mdformat --exclude '**/skills/**' --check $(git ls-files '*.md')
+    rumdl fmt --check $(git ls-files '*.md' ':!:**/skills/**')
     ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
     shfmt --diff \
       $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \

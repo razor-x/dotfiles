@@ -18,7 +18,7 @@
   - `UPSTREAM:` what the upstream limitation is, and how the workaround works if that is not obvious. Follow it with a link to the GitHub issue, PR, comment, or code permalink that proves the limitation is upstream.
   - For deprecation, use the language's native marker, such as `@deprecated`.
 
-```
+```text
 # TODO: Full sentences.
 
 # UPSTREAM: What the upstream limitation is and how we work around it.

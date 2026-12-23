@@ -215,7 +215,7 @@ M.spec = {
         jsonc = web_formatters,
         lua = { "stylua" },
         markdown = function(bufnr)
-          local formatters = M.project_formatters(bufnr) or { "mdformat", lsp_format = "never" }
+          local formatters = M.project_formatters(bufnr) or { "rumdl", lsp_format = "never" }
           table.insert(formatters, "injected")
           return formatters
         end,

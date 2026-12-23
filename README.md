@@ -23,7 +23,7 @@ TODO
 
 bat (1)
 : A cat clone with syntax highlighting and Git integration.
-https://github.com/sharkdp/bat
+<https://github.com/sharkdp/bat>
 
 <!-- end man page -->
 
@@ -103,7 +103,7 @@ gh auth login --insecure-storage --git-protocol ssh
 
 From the trusted device, copy over the public key to the new machine
 
-```
+```text
 $ scp new-host:.ssh/id_ed25519.pub
 $ gh ssh-key add id_ed25519.pub
 $ rm id_ed25519.pub
@@ -124,7 +124,7 @@ cd ~/config/dotfiles \
 
 Copy the ASCII armored private key over to the new machine
 
-```
+```text
 $ gpg --export-secret-keys --armor <email_address> > private.key
 $ scp private.key new-machine:
 $ rm private.key
@@ -140,7 +140,7 @@ cd ~/ \
 
 Then trust the key
 
-```
+```text
 $ gpg --edit-key <email_address>
 gpg> trust
 Your decision? 5 (Ultimate trust)
@@ -167,7 +167,7 @@ ssh-keygen -p -f ~/.ssh/id_ed25519
 
 Set the Atuin sync address
 
-```
+```text
 $ set --export ATUIN_SYNC_ADDRESS https://atuin.example.com
 ```
 
