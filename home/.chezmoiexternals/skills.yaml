@@ -3,12 +3,12 @@
 
 .config/pi/skills/anthropics:
   type: archive
-  url: https://github.com/anthropics/skills/archive/c82f95bc9d46711013adb11f692bcd915f559ce0.tar.gz
+  url: https://github.com/anthropics/skills/archive/719bc4d770751e89b8937629f83a2f87bcdef070.tar.gz
   stripComponents: 2
   include:
     - '*/skills/doc-coauthoring/**'
   checksum:
-    sha256: "062674b4487dead9dd9b4a3689129bed7fe967d5e63a688672cbb34f2d8758d8"
+    sha256: "3cce505f5f3ef363856f38535b31374ffff6508a323cfa0c6383a27b7f13e6ae"
 
 .config/pi/skills/mattpocock:
   type: archive

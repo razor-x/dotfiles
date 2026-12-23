@@ -14,14 +14,14 @@ url_api = "https://api.github.com/repos/DopplerHQ/cli/releases/assets/666340974"
 provenance = "github-attestations"
 
 [[tools.flyctl]]
-version = "0.5.38"
+version = "0.5.39"
 backend = "aqua:superfly/flyctl"
 specifiers = ["0"]
 
 [tools.flyctl."platforms.linux-x64"]
-checksum = "sha256:14803c114f6fa127b84040e674bb59c59a0b02a6c4b028de522a6a7530ed3940"
-url = "https://github.com/superfly/flyctl/releases/download/v0.5.38/flyctl_0.5.38_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/898774996"
+checksum = "sha256:0c279dccc5404d74b7e23f917c63f7bd428fe66af7530bfb9bf47a84c5be5761"
+url = "https://github.com/superfly/flyctl/releases/download/v0.5.39/flyctl_0.5.39_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/superfly/flyctl/releases/assets/917470428"
 
 [[tools."github:affromero/gitpane"]]
 version = "0.23.0"
@@ -109,7 +109,7 @@ url = "https://github.com/sassman/t-rec-rs/releases/download/v0.8.2/t-rec-v0.8.2
 url_api = "https://api.github.com/repos/sassman/t-rec-rs/releases/assets/330820229"
 
 [[tools."github:schpet/linear-cli"]]
-version = "4.2.2"
+version = "4.3.0"
 backend = "github:schpet/linear-cli"
 specifiers = ["4"]
 
@@ -117,9 +117,9 @@ specifiers = ["4"]
 asset_pattern = "linear-x86_64-unknown-linux-gnu.tar.xz"
 
 [tools."github:schpet/linear-cli"."platforms.linux-x64"]
-checksum = "sha256:b44da01b7a20d8d154b04cd50c425ba7ccdd82590074b81a78ea512fa81fe4f4"
-url = "https://github.com/schpet/linear-cli/releases/download/v4.2.2/linear-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/882714420"
+checksum = "sha256:5e2847de9ddf9ccf165071a8ae7b0b13e366bdbc37ba11f76b0064f4160d99c4"
+url = "https://github.com/schpet/linear-cli/releases/download/v4.3.0/linear-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/schpet/linear-cli/releases/assets/917560149"
 
 [[tools."github:seamapi/cli"]]
 version = "0.70.0"
@@ -157,8 +157,8 @@ checksum = "sha256:81669fd39b92fccaceb4d4eeabc8812a4558f6709094da89a91264825c470
 url = "https://sprites.dev/dl/client/2026-12-02/sprite-linux-x86_64"
 
 [[tools."npm:@metabase/cli"]]
-version = "0.8.1"
-aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.8.1", digest = "sha256:fc59b08832efe610b4f6ef9f56cdf6e8922c269f1c3be92ba8d6230644edd860" }
+version = "0.10.1"
+aube = { path = ".mise/locks/.mise/npm-metabase-cli/0.10.1", digest = "sha256:305fc62e610d298b3621014181a2ab601e2a22b5af07b7a3d826ed20b074bb9f" }
 backend = "npm:@metabase/cli"
 specifiers = ["0"]
 

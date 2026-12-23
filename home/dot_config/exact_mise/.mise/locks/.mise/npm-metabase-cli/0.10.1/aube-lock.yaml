@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@metabase/cli':
-        specifier: 0.8.1
-        version: 0.8.1
+        specifier: 0.10.1
+        version: 0.10.1
 
 packages:
 
@@ -39,8 +39,8 @@ packages:
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
 
-  '@metabase/cli@0.8.1':
-    resolution: {integrity: sha512-ujJKsgic/8i/5++qNw8lR4Vs6ft9N7XnXKTf1WOKUtNnxevQoWg5FubTXcyUUk3ZaGhQgTGOrKHU5qzypX5c3A==}
+  '@metabase/cli@0.10.1':
+    resolution: {integrity: sha512-aXeVmuU/lFo267zFTesa63KQSbhmKf1h+51+9/SkpbiMCALoSUpPk+Z4C0eG3q4ImLkbE/aX+obJMLyYFxLwGw==}
     engines: {node: '>=20.6'}
     hasBin: true
 
@@ -231,7 +231,7 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@metabase/cli@0.8.1':
+  '@metabase/cli@0.10.1':
     dependencies:
       '@bomb.sh/tab': 0.0.23(citty@0.2.2)
       '@clack/prompts': 0.8.2
