@@ -18,10 +18,10 @@ idiomatic_version_file_enable_tools = [
   'ruby',
   'ruff',
   'rust',
-  'yarn'
+  'yarn',
 ]
 
-ruby.compile=false
+ruby.compile = false
 
 [tools]
 "github:razor-x/delve.fish" = "1"

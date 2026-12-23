@@ -3,132 +3,128 @@ ncu_version := "23.1.1"
 default: apply
 
 init:
-  chezmoi init --apply --source ~/config/dotfiles razor-x
+    chezmoi init --apply --source ~/config/dotfiles razor-x
 
 apply:
-  chezmoi apply --init --source {{ justfile_directory() }}
+    chezmoi apply --init --source {{ justfile_directory() }}
 
 update:
-  chezmoi update --apply --init
+    chezmoi update --apply --init
 
 watch:
-  watchexec --watch $(chezmoi source-path) -- chezmoi apply --init --force --source {{ justfile_directory() }}
+    watchexec --watch $(chezmoi source-path) -- chezmoi apply --init --force --source {{ justfile_directory() }}
 
 generate:
-  chezmoi generate install.sh > bootstrap.sh
-  sd 'init --apply' 'init --force --keep-going --apply' bootstrap.sh
-  fish --command 'format bootstrap.sh'
+    chezmoi generate install.sh > bootstrap.sh
+    sd 'init --apply' 'init --force --keep-going --apply' bootstrap.sh
+    fish --command 'format bootstrap.sh'
 
 reset:
-  chezmoi state delete-bucket --bucket=scriptState;
-  chezmoi state delete-bucket --bucket=entryState;
-  rm --recursive --force ~/.config/fish
-  chezmoi apply --init
+    chezmoi state delete-bucket --bucket=scriptState;
+    chezmoi state delete-bucket --bucket=entryState;
+    rm --recursive --force ~/.config/fish
+    chezmoi apply --init
 
 capture-pi-ui:
-  ./tools/capture_pi_ui.py
+    ./tools/capture_pi_ui.py
 
 upgrade-biome:
-  biome migrate --write
-  biome check --write --unsafe .
+    biome migrate --write
+    biome check --write --unsafe .
 
-upgrade: && \
-    upgrade-biome \
-    upgrade-externals \
-    upgrade-fish \
-    upgrade-mise \
-    upgrade-neovim \
-    upgrade-pi-extensions \
-    upgrade-pi-local \
-    upgrade-yazi
+upgrade: && upgrade-biome upgrade-externals upgrade-fish upgrade-mise upgrade-neovim upgrade-pi-extensions upgrade-pi-local upgrade-yazi
 
 upgrade-mise:
-  mise upgrade --bump --global
-  mise lock --global --bump --platform linux-x64
+    mise upgrade --bump --global
+    mise lock --global --bump --platform linux-x64
 
 upgrade-neovim:
-  nvim --headless '+Lazy! update' +qall
+    nvim --headless '+Lazy! update' +qall
 
 upgrade-yazi:
-  ya pkg upgrade
+    ya pkg upgrade
 
 upgrade-externals:
-  ./tools/upgrade_externals.fish
+    ./tools/upgrade_externals.fish
 
 upgrade-fish:
-  ./tools/upgrade_fish.fish
+    ./tools/upgrade_fish.fish
 
 upgrade-pi-local: && format-pi
-  ./tools/upgrade_pi_local.fish
+    ./tools/upgrade_pi_local.fish
 
-[working-directory: './home/dot_config/pi/exact_npm']
+[working-directory('./home/dot_config/pi/exact_npm')]
 upgrade-pi-extensions:
-  @latest=$(npm view npm-check-updates version) && \
-    if [ "$latest" != '{{ ncu_version }}' ]; then \
-      printf '\n%s\n  Pinned: %s\n  Latest: %s\n%s\n\n' \
-        'ERROR: npm-check-updates version mismatch. Extension upgrades stopped.' \
-        '{{ ncu_version }}' "$latest" \
-        'Update ncu_version in justfile, then rerun the upgrade.' >&2; \
-      exit 1; \
-    fi
-  npx --yes --package npm-check-updates@{{ ncu_version }} -- ncu --minimal --upgrade
-  npm update
+    @latest=$(npm view npm-check-updates version) && \
+      if [ "$latest" != '{{ ncu_version }}' ]; then \
+        printf '\n%s\n  Pinned: %s\n  Latest: %s\n%s\n\n' \
+          'ERROR: npm-check-updates version mismatch. Extension upgrades stopped.' \
+          '{{ ncu_version }}' "$latest" \
+          'Update ncu_version in justfile, then rerun the upgrade.' >&2; \
+        exit 1; \
+      fi
+    npx --yes --package npm-check-updates@{{ ncu_version }} -- ncu --minimal --upgrade
+    npm update
 
 format-pi:
-  npm --prefix home/dot_config/pi/extensions/exact_local run format
+    npm --prefix home/dot_config/pi/extensions/exact_local run format
 
 check-pi:
-  npm --prefix home/dot_config/pi/extensions/exact_local run check
+    npm --prefix home/dot_config/pi/extensions/exact_local run check
 
 format-nvim:
-  stylua home/dot_config/exact_nvim
+    stylua home/dot_config/exact_nvim
 
 check-nvim:
-  stylua --check home/dot_config/exact_nvim
-  fd --type f --extension lua . home/dot_config/exact_nvim/tests \
-    --exec nvim --clean --headless -l {}
+    stylua --check home/dot_config/exact_nvim
+    fd --type f --extension lua . home/dot_config/exact_nvim/tests \
+      --exec nvim --clean --headless -l {}
 
 format-tools:
-  ruff format $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
-  ruff check --fix $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
+    ruff format $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
+    ruff check --fix $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
 
 check-tools:
-  ruff format --check $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
-  python -m unittest discover --start-directory tools --verbose
+    ruff format --check $(git ls-files 'tools/*.py' 'tools/*.pyi' 'tools/*.ipynb')
+    python -m unittest discover --start-directory tools --verbose
 
 format:
-  cljfmt fix $(git ls-files '*.clj')
-  biome check --write --unsafe .
-  fish_indent --write \
-    $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
-    $(rg --files-with-matches --multiline \
-      '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
-  stylua $(git ls-files '*.lua')
-  mdformat --exclude '**/skills/**' $(git ls-files '*.md')
-  ruff format $(git ls-files '*.py' '*.pyi' '*.ipynb')
-  ruff check --fix $(git ls-files '*.py' '*.pyi' '*.ipynb')
-  shfmt --write \
-    $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
-    home/dot_local/exact_bin
+    mise --cd home/dot_config/exact_mise fmt
+    just --fmt
+    cljfmt fix $(git ls-files '*.clj')
+    biome check --write --unsafe .
+    fish_indent --write \
+      $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
+      $(rg --files-with-matches --multiline \
+        '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
+    stylua $(git ls-files '*.lua')
+    mdformat --exclude '**/skills/**' $(git ls-files '*.md')
+    ruff format $(git ls-files '*.py' '*.pyi' '*.ipynb')
+    ruff check --fix $(git ls-files '*.py' '*.pyi' '*.ipynb')
+    shfmt --write \
+      $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
+      home/dot_local/exact_bin
 
 check:
-  cljfmt check $(git ls-files '*.clj')
-  biome check .
-  fish_indent --check \
-    $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
-    $(rg --files-with-matches --multiline \
-      '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
-  stylua --check $(git ls-files '*.lua')
-  mdformat --exclude '**/skills/**' --check $(git ls-files '*.md')
-  ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
-  shfmt --diff \
-    $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
-    home/dot_local/exact_bin
-  shellcheck \
-    $(shfmt --find home/dot_local/exact_bin) \
-    $(git ls-files 'home/dot_local/exact_bin/*.sh.tmpl')
-  fd --type f --extension lua . home/dot_config/exact_nvim/tests \
-    --exec nvim --clean --headless -l {}
-  npm --prefix home/dot_config/pi/extensions/exact_local run check
-  fd --type f --glob 'test*.py' \
-    --exec python -m unittest discover --start-directory {//} --pattern {/} --verbose
+    mise --cd home/dot_config/exact_mise fmt --check
+    just --fmt --check
+    cljfmt check $(git ls-files '*.clj')
+    biome check .
+    fish_indent --check \
+      $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
+      $(rg --files-with-matches --multiline \
+        '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
+    stylua --check $(git ls-files '*.lua')
+    mdformat --exclude '**/skills/**' --check $(git ls-files '*.md')
+    ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
+    shfmt --diff \
+      $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
+      home/dot_local/exact_bin
+    shellcheck \
+      $(shfmt --find home/dot_local/exact_bin) \
+      $(git ls-files 'home/dot_local/exact_bin/*.sh.tmpl')
+    fd --type f --extension lua . home/dot_config/exact_nvim/tests \
+      --exec nvim --clean --headless -l {}
+    npm --prefix home/dot_config/pi/extensions/exact_local run check
+    fd --type f --glob 'test*.py' \
+      --exec python -m unittest discover --start-directory {//} --pattern {/} --verbose
