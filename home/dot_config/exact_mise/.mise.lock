@@ -97,6 +97,19 @@ checksum = "sha256:f0a6631d70068e5ddaacecc249c2281c437f7695ca8668159862e88968e08
 url = "https://github.com/razor-x/delve.fish/releases/download/v1.3.0/delve.fish.tar.gz"
 url_api = "https://api.github.com/repos/razor-x/delve.fish/releases/assets/924167571"
 
+[[tools."github:rxfork/firstmate"]]
+version = "2026-12-23.1"
+backend = "github:rxfork/firstmate"
+specifiers = ["2026-12-23.1"]
+
+[tools."github:rxfork/firstmate".options]
+url = "https://github.com/rxfork/firstmate/archive/refs/tags/{{ version }}.tar.gz"
+
+[tools."github:rxfork/firstmate"."platforms.linux-x64"]
+checksum = "sha256:5618efeeb0e516e4d8ff5232e8d5524f8fb8d44bcbaa72ea25a9d8ec8dde5498"
+url = "https://github.com/rxfork/firstmate/archive/refs/tags/2026-12-23.1.tar.gz"
+url_api = "https://github.com/rxfork/firstmate/archive/refs/tags/2026-12-23.1.tar.gz"
+
 [[tools."github:sassman/t-rec-rs"]]
 version = "0.8.2"
 backend = "github:sassman/t-rec-rs"
