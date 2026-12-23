@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-{{ $agentsSource := joinPath .chezmoi.sourceDir "dot_config" "pi" "AGENTS.md" }}
+{{ $agentsSource := joinPath .chezmoi.sourceDir "dot_config" "pi" "AGENTS.md.tmpl" }}
 {{ $agentsTarget := joinPath .chezmoi.homeDir ".config" "pi" "AGENTS.md" }}
 {{ $extensionSource := joinPath .chezmoi.sourceDir "dot_config" "pi" "extensions" "exact_local" }}
 {{ $extensionTarget := joinPath .chezmoi.homeDir ".config" "pi" "extensions" "local" }}
@@ -75,7 +75,9 @@ if [[ -L "$skills_target" || ( -e "$skills_target" && ! -d "$skills_target" ) ]]
 fi
 
 mkdir --parents -- "$(dirname -- "$agents_target")" "$target_dir" "$(dirname -- "$skills_target")"
-cp --remove-destination --preserve=mode,timestamps -- "$agents_source" "$agents_target"
+agents=$(chezmoi execute-template --config /dev/null --config-format yaml \
+  --source {{ .chezmoi.workingTree | toJson }} --file "$agents_source")
+printf '%s\n' "$agents" >"$agents_target"
 
 # Replace only generated TypeScript files. Other files in the target are left
 # alone, and node_modules is never copied from the source tree.
