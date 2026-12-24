@@ -81,11 +81,11 @@ Group related workflows by prefix so they're easy to find in autocomplete.
 - [ ] `/skill:pr-split` - Split a branch into reviewable PRs and verify each one.
 - [ ] `/skill:pr-finish` - Clean up the working tree, validate changes, and prepare commits and a PR.
 - [x] `/skill:repo-scout` - Investigate a specific question in another repository.
-- [ ] `/skill:repo-port` - Adapt a feature or fix from another repo or branch.
+- [x] `/skill:repo-port` - Adapt a feature or fix from another repo or branch.
 - [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
 - [ ] `/skill:deps-upgrade` - Check release notes, adapt usage, and verify the upgrade.
-- [ ] `/skill:deps-upstream` - Reproduce a dependency bug, check for existing fixes, and prepare an issue or patch.
-- [ ] `/skill:deps-retire` - Remove a dependency and its remaining references in code, configuration, CI, and docs.
+- [x] `/skill:deps-upstream` - Reproduce a dependency bug, check for existing fixes, and prepare an issue or patch.
+- [x] `/skill:deps-retire` - Remove a dependency and its remaining references in code, configuration, CI, and docs.
 
 # open leaders
 
