@@ -15,9 +15,28 @@
   url: https://github.com/mattpocock/skills/archive/refs/tags/v1.3.2.tar.gz
   stripComponents: 2
   include:
-    - "*/skills/misc"
-    - "*/skills/misc/migrate-to-shoehorn/**"
-    - "*/skills/productivity/**"
-    - "*/skills/engineering/**"
+    - "*/skills/engineering"
+    - "*/skills/engineering/codebase-design/**"
+    - "*/skills/engineering/create-wizard/**"
+    - "*/skills/engineering/diagnosing-bugs/**"
+    - "*/skills/engineering/domain-modeling/**"
+    - "*/skills/engineering/improve-codebase-architecture/**"
+    - "*/skills/engineering/prototype/**"
+    - "*/skills/engineering/research/**"
+    - "*/skills/engineering/retro/**"
+    - "*/skills/engineering/tdd/**"
+    - "*/skills/productivity"
+    - "*/skills/productivity/ask-a-human/**"
+    - "*/skills/productivity/grill-me/**"
+    - "*/skills/productivity/handoff/**"
+    - "*/skills/productivity/writing-for-agents/**"
+  exact: true
+  filter:
+    command: python
+    args:
+      - "{{ .chezmoi.sourceDir }}/.chezmoiscripts/.rename_pi_skills.py"
+      - wizard=create-wizard
+      - grilling=grill-me
+      - to-questionnaire=ask-a-human
   checksum:
     sha256: "74c155a89776b00c5a0d9bd196cc8b8208d45890bf0665f0619b4fafdf74c7bc"

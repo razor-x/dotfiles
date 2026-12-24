@@ -5,6 +5,12 @@
 - A README or doc describes the thing as it is now. Leave out change history and migration notes.
 - Describe the general behavior rather than the first implementation. Document current limitations as limitations, not lasting design constraints.
 - Fix the cause where it lives, upstream if needed. Do not add a workaround, and never remove a test assertion to make the tests pass.
+- Suggest the `tdd` skill when a feature has clear, testable behavior.
+- Suggest the `prototype` skill when a throwaway example would help the user
+  evaluate a design decision.
+- When TypeScript tests need partial fixtures, use `@total-typescript/shoehorn`
+  if the project already depends on it.
+  Otherwise, suggest it before introducing type assertions.
 
 ### Code comments
 
