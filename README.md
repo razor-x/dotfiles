@@ -91,7 +91,7 @@ which will allow chezmoi to populate it into `~/.ssh/authorized_keys`.
 Login to GitHub which will open a web browser and then prompt you to add the new SSH key to your account.
 
 ```sh
-gh auth login --insecure-storage --git-protocol ssh --scopes workflow
+gh auth login --insecure-storage --expiring --git-protocol ssh --scopes workflow
 ```
 
 #### Option B: Use a trusted device
@@ -133,9 +133,9 @@ $ rm private.key
 On the new machine, import the key
 
 ```sh
-cd ~/ \
-  && gpg --import private.key \
-  && rm private.key
+cd ~/ &&
+  gpg --import private.key &&
+  rm private.key
 ```
 
 Then trust the key
@@ -174,9 +174,9 @@ $ set --export ATUIN_SYNC_ADDRESS https://atuin.example.com
 Enable Atuin sync by logging in with your password and encryption key
 
 ```sh
-chezmoi apply \
-  && atuin login --username $USER \
-  && atuin sync
+chezmoi apply &&
+  atuin login --username $USER &&
+  atuin sync
 ```
 
 ### Add a GitHub packages token
