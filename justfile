@@ -36,7 +36,7 @@ upgrade: && upgrade-biome upgrade-externals upgrade-fish upgrade-mise upgrade-ne
 
 upgrade-mise:
     mise upgrade --bump --global
-    mise lock --global --bump --platform linux-x64
+    mise lock --global --bump --upgrade --platform linux-x64
 
 upgrade-neovim:
     nvim --headless '+Lazy! update' +qall
