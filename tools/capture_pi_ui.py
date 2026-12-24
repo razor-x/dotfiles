@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 
 """Human-launched X11 capture server. Only capture\n is accepted over the socket."""
 
