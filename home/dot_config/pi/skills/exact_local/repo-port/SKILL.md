@@ -1,6 +1,6 @@
 ---
 name: repo-port
-description: Use when the user asks to port a feature or fix from another repository, branch, or commit into the current project.
+description: Use when the user asks to port a feature or fix from another repository, branch, or commit, or to backport a change to an older release.
 license: MIT
 metadata:
   source: https://github.com/namedtoaster/The-Last-Mile/blob/f1621e7851bad3b926b2187da70e0b6b3c81186a/plugin/skills/port-feature/SKILL.md
@@ -9,7 +9,9 @@ metadata:
 # Port a feature or fix
 
 Identify the source revision, the target, and the behavior the user wants to bring over.
-If the source is ambiguous, ask before choosing one.
+If the source or target is ambiguous, ask before choosing one.
+For a backport, confirm the target release branch and check which prerequisites from the newer version it lacks.
+Preserve the older release's compatibility guarantees and verify the change against its supported versions.
 Keep the source read-only.
 Inspect another branch with `git show` and `git diff` without switching the target checkout.
 Use `repo-scout` for another GitHub repository.

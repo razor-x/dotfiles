@@ -83,7 +83,7 @@ Group related workflows by prefix so they're easy to find in autocomplete.
 - [x] `/skill:repo-scout` - Investigate a specific question in another repository.
 - [x] `/skill:repo-port` - Adapt a feature or fix from another repo or branch.
 - [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
-- [ ] `/skill:deps-upgrade` - Check release notes, adapt usage, and verify the upgrade.
+- [x] `/skill:deps-upgrade` - Check release notes, adapt usage, and verify the upgrade.
 - [x] `/skill:deps-upstream` - Reproduce a dependency bug, check for existing fixes, and prepare an issue or patch.
 - [x] `/skill:deps-retire` - Remove a dependency and its remaining references in code, configuration, CI, and docs.
 
