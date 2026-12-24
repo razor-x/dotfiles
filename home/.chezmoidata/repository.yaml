@@ -2,6 +2,9 @@
 repoRoot: "."
 repoGroupPrefixes: [config, dev, makenew]
 repos:
+  - path: config/agent-plugins
+    groups: [config]
+    url: git@github.com:rxlabs/agent-plugins.git
   - path: config/archrc-next
     groups: [config]
     url: git@github.com:razor-x/archrc.git
