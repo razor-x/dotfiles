@@ -13,6 +13,12 @@ neovim bind ideas
 ctrl-enter -> open action menu
 <Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
 
+# Pi instructions
+
+- [ ] If template exclusions become hard to maintain, add a chezmoi option
+  to omit machine-specific conventions when rendering shared instructions.
+  Keep them enabled by default.
+
 # Pi skills
 
 - [ ] `/skill:pr-split` - Compare reference skills for splitting a branch into reviewable PRs and verifying each one.
