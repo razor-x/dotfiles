@@ -15,77 +15,9 @@ ctrl-enter -> open action menu
 
 # Pi skills
 
-Keep `/continue` and `/try-again` as prompt shortcuts.
-
-## Matt Pocock skill audit
-
-- [x] Replace the category globs in `home/.chezmoiexternals/skills.yaml` with an explicit allowlist.
-
-- [x] Drop `/skill:code-review` from the planned allowlist.
-- [x] Drop `/skill:pr` from the planned allowlist.
-- [x] Keep `/skill:wizard` as `/skill:create-wizard` with automatic invocation.
-- [x] Rename `/skill:wizard` to `/skill:create-wizard`.
-- [x] Drop `/skill:teach` from the planned allowlist.
-- [x] Replace `/skill:wait-what` with a local `/skill:in-plain-english`.
-- [x] Write `/skill:in-plain-english` to explain the last reply as a colleague would, keeping the substance and technical detail.
-- [x] Drop `/skill:grill-with-docs` from the planned allowlist.
-- [x] Keep `/skill:improve-codebase-architecture` on the planned allowlist.
-- [x] Drop `/skill:migrate-to-shoehorn` in favor of an engineering instruction for partial TypeScript test fixtures.
-- [x] Keep `/skill:diagnosing-bugs` on the planned allowlist.
-- [x] Keep `/skill:tdd` on the planned allowlist.
-- [x] Keep `/skill:prototype` on the planned allowlist.
-- [x] Keep `/skill:grilling` as `/skill:grill-me` with automatic invocation.
-- [x] Keep `/skill:codebase-design` on the planned allowlist.
-- [x] Keep `/skill:domain-modeling` on the planned allowlist.
-- [x] Keep `/skill:writing-for-agents` on the planned allowlist.
-- [x] Keep `/skill:research` on the planned allowlist.
-- [x] Keep `/skill:handoff` on the planned allowlist.
-- [x] Keep `/skill:retro` on the planned allowlist.
-- [x] Drop `/skill:ask-matt` from the planned allowlist.
-- [x] Rename `/skill:grilling` to `/skill:grill-me` and exclude the upstream alias.
-- [x] Drop `/skill:setup-matt-pocock-skills` from the planned allowlist.
-- [x] Drop `/skill:implement` from the planned allowlist.
-- [x] Drop `/skill:implement-spec` from the planned allowlist.
-- [x] Drop `/skill:to-spec` from the planned allowlist.
-- [x] Drop `/skill:to-tickets` from the planned allowlist.
-- [x] Drop `/skill:triage` from the planned allowlist.
-- [x] Drop `/skill:wayfinder` from the planned allowlist.
-- [x] Keep `/skill:to-questionnaire` as `/skill:ask-a-human`.
-
-## Conversational skills
-
-Keep frequently used names short, without a category prefix.
-
-- [x] `/skill:whats-left` - List outstanding items in the current plan or scope without starting work.
-- [x] `/skill:whats-next` - Check the current conversation against the working tree and relevant PRs.
-  - Briefly recap the goal and progress after long or complicated sessions.
-  - Look for missed requests, deferred decisions, unfinished work, and missing verification.
-  - Return a prioritized, numbered list of one-line next steps without starting any of them.
-- [x] `/skill:get-to-the-point` - Rework the last reply into a direct answer to my original question.
-  - Lead with what you'd tell me in person.
-  - Keep only the evidence and caveats that affect the answer or my decision.
-  - Skip the research trail and don't redo the work.
-  - Compare with Matt Pocock's `/skill:wait-what`, which focuses on simplifying the language.
-- [x] `/skill:do-better` - Find and correct what fell short in the last answer or the work behind it.
-- [x] `/skill:ask-an-agent` - Draft a self-contained request for another agent without handing off the work.
-- [x] `/skill:one-thing-at-a-time` - Walk through a list of decisions or tasks one at a time.
-  - Present only the current item and wait for my response before moving on.
-- [x] `/skill:prior-art` - Find existing solutions and compare how other projects implement them.
-- [x] `/skill:grill-me` - Stress-test a plan or decision.
-
-## Specialized skills
-
-Group related workflows by prefix so they're easy to find in autocomplete.
-
-- [x] `/skill:pr-green` - Follow CI and review feedback through to resolution.
-- [ ] `/skill:pr-split` - Split a branch into reviewable PRs and verify each one.
+- [ ] `/skill:pr-split` - Compare reference skills for splitting a branch into reviewable PRs and verifying each one.
 - [ ] `/skill:pr-finish` - Clean up the working tree, validate changes, and prepare commits and a PR.
-- [x] `/skill:repo-scout` - Investigate a specific question in another repository.
-- [x] `/skill:repo-port` - Adapt a feature or fix from another repo or branch.
 - [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
-- [x] `/skill:deps-upgrade` - Check release notes, adapt usage, and verify the upgrade.
-- [x] `/skill:deps-upstream` - Reproduce a dependency bug, check for existing fixes, and prepare an issue or patch.
-- [x] `/skill:deps-retire` - Remove a dependency and its remaining references in code, configuration, CI, and docs.
 
 # open leaders
 
