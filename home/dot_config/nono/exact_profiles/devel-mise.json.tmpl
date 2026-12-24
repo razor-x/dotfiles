@@ -12,7 +12,7 @@
     ],
     "read_file": [
       {{ joinPath .chezmoi.sourceDir "dot_config" "exact_mise" ".mise.lock" | toJson }},
-      {{ joinPath .chezmoi.sourceDir "dot_config" "exact_mise" ".mise.toml" | toJson }}
+      {{ joinPath .chezmoi.sourceDir "dot_config" "exact_mise" "_mise.toml" | toJson }}
     ],
     "allow": ["$XDG_CACHE_HOME/mise"]
   }

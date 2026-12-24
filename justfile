@@ -89,7 +89,7 @@ check-tools:
     python -m unittest discover --start-directory tools --verbose
 
 format:
-    mise --cd home/dot_config/exact_mise fmt
+    MISE_OVERRIDE_CONFIG_FILENAMES=_mise.toml mise --cd home/dot_config/exact_mise fmt
     just --fmt
     cljfmt fix $(git ls-files '*.clj')
     biome check --write --unsafe .
@@ -107,7 +107,7 @@ format:
       home/dot_local/exact_bin
 
 check:
-    mise --cd home/dot_config/exact_mise fmt --check
+    MISE_OVERRIDE_CONFIG_FILENAMES=_mise.toml mise --cd home/dot_config/exact_mise fmt --check
     just --fmt --check
     cljfmt check $(git ls-files '*.clj')
     biome check .

@@ -11,6 +11,9 @@
 # Ignore generated kitty config backup file.
 .config/kitty/kitty.conf.bak
 
+# Ignore symlinked mise _mise.toml.
+.config/mise/_mise.toml
+
 # Ignore pi settings used as the base for its modify script.
 .config/pi/_settings.json
 
