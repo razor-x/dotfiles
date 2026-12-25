@@ -56,6 +56,7 @@ require("lazy").setup({
   },
 })
 
+vim.o.background = dotfiles.background
 vim.cmd.colorscheme(dotfiles.colorscheme)
 
 require("gui")

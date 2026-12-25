@@ -37,3 +37,13 @@ themes:
     pi: catppuccin
     yazi: catppuccin
     zellij: catppuccin
+  kanagawa:
+    kitty:
+      dark: Kanagawa
+      light: Kanagawa_light
+    neovim: kanagawa
+  gruvbox-material:
+    kitty:
+      dark: Gruvbox Material Dark Medium
+      light: Gruvbox Material Light Medium
+    neovim: gruvbox-material
