@@ -31,6 +31,7 @@ managed home directory.
    only when partial writes or concurrent access pose a concrete, significant
    risk, not as boilerplate for small, regenerable configuration files.
 1. Use full `--long` CLI flags whenever the command supports them.
+1. Manually wrap fish and shell commands at 80 columns in scripts and the justfile.
 1. Keep ad hoc verification scripts and tests in a temporary directory outside
    the repository. Add persistent tests only when explicitly requested or when
    the affected component already has an established convention of testing that
