@@ -10,14 +10,14 @@ validation.
 
 The included Neovim config may be installed independently
 
-```sh
+```console
 curl -fsSL https://raw.githubusercontent.com/razor-x/dotfiles/main/nvimrc.sh | sh
 ```
 
 To install it as an isolated app,
 pass the desired `NVIM_APPNAME` as the first argument
 
-```sh
+```console
 curl -fsSL https://raw.githubusercontent.com/razor-x/dotfiles/main/nvimrc.sh | sh -s -- razor-x
 ```
 

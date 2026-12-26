@@ -9,7 +9,7 @@ by my [Arch Linux Configuration][archrc] and [XDG user environment variables][pa
 
 ## RTFM
 
-```sh
+```console
 man dotfiles
 ```
 
@@ -31,7 +31,7 @@ bat (1)
 
 ### Update to the latest version
 
-```sh
+```console
 dotupg
 ```
 
@@ -41,25 +41,25 @@ dotupg
 > When removing source files that are not under an `exact_` path,
 > add the removed files to `.chezmoiremove`.
 
-```sh
+```console
 dotfiles
 ```
 
 #### Apply changes
 
-```sh
+```console
 just apply
 ```
 
 #### Watch for and apply changes
 
-```sh
+```console
 just watch
 ```
 
 #### Reset state and reapply
 
-```sh
+```console
 just reset
 ```
 
@@ -67,13 +67,13 @@ just reset
 
 Initialize chezmoi
 
-```sh
+```console
 chezmoi init --apply --source ~/config/dotfiles razor-x
 ```
 
 Restart the machine
 
-```sh
+```console
 sudo reboot
 ```
 
@@ -90,7 +90,7 @@ which will allow chezmoi to populate it into `~/.ssh/authorized_keys`.
 
 Login to GitHub which will open a web browser and then prompt you to add the new SSH key to your account.
 
-```sh
+```console
 gh auth login --insecure-storage --git-protocol ssh --scopes workflow
 ```
 
@@ -103,10 +103,10 @@ gh auth login --insecure-storage --git-protocol ssh --scopes workflow
 
 From the trusted device, copy over the public key to the new machine
 
-```text
-$ scp new-host:.ssh/id_ed25519.pub
-$ gh ssh-key add id_ed25519.pub
-$ rm id_ed25519.pub
+```console
+scp new-host:.ssh/id_ed25519.pub
+gh ssh-key add id_ed25519.pub
+rm id_ed25519.pub
 ```
 
 ### Update the remote to SSH
@@ -114,7 +114,7 @@ $ rm id_ed25519.pub
 GitHub will not allow cloning a public repo over SSH unless the SSH key is attached to an account.
 Now that the new public key is added to GitHub, update the origin to use SSH
 
-```sh
+```console
 cd ~/config/dotfiles &&
   git remote set-url origin git@github.com:razor-x/dotfiles.git &&
   git fetch
@@ -124,15 +124,15 @@ cd ~/config/dotfiles &&
 
 Copy the ASCII armored private key over to the new machine
 
-```text
-$ gpg --export-secret-keys --armor <email_address> > private.key
-$ scp private.key new-machine:
-$ rm private.key
+```console
+gpg --export-secret-keys --armor <email_address> > private.key
+scp private.key new-machine:
+rm private.key
 ```
 
 On the new machine, import the key
 
-```sh
+```console
 cd ~/ &&
   gpg --import private.key &&
   rm private.key
@@ -140,7 +140,7 @@ cd ~/ &&
 
 Then trust the key
 
-```text
+```console
 $ gpg --edit-key <email_address>
 gpg> trust
 Your decision? 5 (Ultimate trust)
@@ -150,7 +150,7 @@ gpg> quit
 
 Reapply the dotfiles
 
-```sh
+```console
 chezmoi apply
 ```
 
@@ -159,7 +159,7 @@ chezmoi apply
 After a new system is setup it may still have an SSH key without a passphrase.
 Add a passphrase
 
-```sh
+```console
 ssh-keygen -p -f ~/.ssh/id_ed25519
 ```
 
@@ -167,13 +167,13 @@ ssh-keygen -p -f ~/.ssh/id_ed25519
 
 Set the Atuin sync address
 
-```text
-$ set --export ATUIN_SYNC_ADDRESS https://atuin.example.com
+```console
+set --export ATUIN_SYNC_ADDRESS https://atuin.example.com
 ```
 
 Enable Atuin sync by logging in with your password and encryption key
 
-```sh
+```console
 chezmoi apply &&
   atuin login --username $USER &&
   atuin sync
@@ -185,7 +185,7 @@ Create and copy a
 [new personal access token (classic)](https://github.com/settings/tokens/new)
 with `read:packages` scope and name `<Hostname> Packages`
 
-```fish
+```console
 set --export GITHUB_PACKAGES_TOKEN (fish_clipboard_paste) \
     && chezmoi apply
 ```
@@ -194,7 +194,7 @@ set --export GITHUB_PACKAGES_TOKEN (fish_clipboard_paste) \
 
 Reboot the machine
 
-```sh
+```console
 sudo reboot
 ```
 
