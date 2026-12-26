@@ -6,4 +6,17 @@ set -o nounset
 # {{ $dash := joinPath .chezmoi.sourceDir "dot_config" "exact_gh-dash" "_config.yml" }}
 # {{ $hash := list .chezmoi.homeDir .repoRoot .repoGroupPrefixes .repos (include $script) (include $dash) | toJson }}
 # hash: {{ sha256sum $hash }}
+origin=$(git -C "$CHEZMOI_SOURCE_DIR" remote get-url origin) || exit 1
+
+# Keep HTTPS until GitHub has the SSH key to keep git read-only operations working.
+case "$origin" in
+https://github.com/*)
+  if ! GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=5' \
+    git ls-remote "git@github.com:${origin#https://github.com/}" HEAD \
+    >/dev/null 2>&1; then
+    exec "$HOME/.local/bin/repository-sync" --https
+  fi
+  ;;
+esac
+
 exec "$HOME/.local/bin/repository-sync"

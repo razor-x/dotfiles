@@ -1,6 +1,10 @@
 #!/usr/bin/env fish
 
-function sync_repo --argument-names repo origin base
+argparse --max-args 0 https -- $argv
+or exit 1
+
+function sync_repo --inherit-variable _flag_https \
+    --argument-names repo origin base
     mkdir --parents (path dirname "$repo")
     or return "$status"
 
@@ -17,7 +21,12 @@ function sync_repo --argument-names repo origin base
         set --function remote "$argv[1]"
         set --append remotes "$remote"
 
-        git -C "$repo" config --local --replace-all "remote.$remote.url" "$argv[2]"
+        set --function url "$argv[2]"
+        if set --query _flag_https
+            set url (string replace --regex -- \
+                '^git@github[.]com:' https://github.com/ "$url")
+        end
+        git -C "$repo" config --local --replace-all "remote.$remote.url" "$url"
         or return "$status"
         git -C "$repo" config --local --replace-all "remote.$remote.fetch" \
             "+refs/heads/*:refs/remotes/$remote/*"
