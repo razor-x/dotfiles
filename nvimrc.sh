@@ -60,6 +60,7 @@ main() {
 
   mv "$source_dir/init.lua" "$config_dir/init.lua"
   mv "$source_dir/exact_lua" "$config_dir/lua"
+  mv "$config_dir/lua/exact_config" "$config_dir/lua/config"
   mv "$config_dir/lua/exact_plugins" "$config_dir/lua/plugins"
   mv "$source_dir/doc" "$config_dir/doc"
 
