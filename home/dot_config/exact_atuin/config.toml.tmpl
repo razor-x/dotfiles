@@ -11,10 +11,11 @@ enter_accept = false
 # Set theme.
 name = "{{ template "theme" (merge (dict "app" "atuin") .) }}"
 
-{{ if env "ATUIN_SYNC_ADDRESS" -}}
+{{- if env "ATUIN_SYNC_ADDRESS" }}
+
 # Use private Atuin server.
 sync_address = {{ env "ATUIN_SYNC_ADDRESS" | quote }}
-{{ end -}}
+{{- end }}
 
 [sync]
 # Enable sync v2.

@@ -1,5 +1,12 @@
 local M = {}
 
+local smart_splits_backend = { "smart-splits-backend-zellij-lua" }
+
+local has_kitty = vim.fn.executable("kitty") == 1
+if has_kitty then
+  table.insert(smart_splits_backend, "smart-splits-backend-kitty")
+end
+
 ---@module "lazy.types"
 ---@type LazySpec
 M.spec = {
@@ -13,6 +20,7 @@ M.spec = {
       },
       {
         "smart-splits-nvim/backend-kitty",
+        enabled = has_kitty,
         main = "smart-splits-backend-kitty",
         opts = {},
       },
@@ -20,7 +28,7 @@ M.spec = {
     ---@module "smart-splits"
     ---@type SmartSplitsConfig
     opts = { ---@diagnostic disable-line:missing-fields
-      mux = { backend = { "smart-splits-backend-zellij-lua", "smart-splits-backend-kitty" } },
+      mux = { backend = smart_splits_backend },
     },
     init = function()
       vim.keymap.set("n", "<Leader>h", M.cmd("leftabove vsplit"), { desc = "Split current window left", silent = true })
@@ -142,6 +150,7 @@ M.spec = {
   },
   {
     "mikesmithgh/kitty-scrollback.nvim",
+    enabled = has_kitty,
     ---@module "kitty-scrollback"
     ---@type KsbOpts
     opts = {

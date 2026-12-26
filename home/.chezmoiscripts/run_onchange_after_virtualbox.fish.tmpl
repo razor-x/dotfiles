@@ -1,9 +1,14 @@
 #!/usr/bin/env fish
 
+set --local installed {{ if lookPath "VBoxManage" }}true{{else}}false{{end}}
+if not $installed
+    return 0
+end
+
 if type --query VBoxManage
     set --local machinefolder "$HOME/virtualboxes"
-    VBoxManage setproperty machinefolder $machinefolder
-    mkdir --parents $machinefolder
+    VBoxManage setproperty machinefolder "$machinefolder"
+    or return 1
     mkdir --parents "$machinefolder/media"
 else
     echo 'Cannot configure VirtualBox: VBoxManage not found.' >&2

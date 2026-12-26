@@ -1,9 +1,12 @@
+{{ if lookPath "imv" -}}
 [opener]
 imv = [{ run = "imv %s", desc = "Open in imv", orphan = true }]
 
 [[open.prepend_rules]]
 mime = "folder/*"
 use = ["imv", "edit", "open", "reveal"]
+
+{{ end -}}
 
 # Use ouch to preview archives.
 # https://github.com/ndtoan96/ouch.yazi#preview

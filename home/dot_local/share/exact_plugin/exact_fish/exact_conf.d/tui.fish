@@ -112,7 +112,9 @@ if status is-interactive
     alias nowz='date --utc +"%Y-%m-%dT%H:%M:%S.%3NZ"'
     alias today='date --iso-8601=date'
 
-    alias theme_kitty='kitten themes --reload-in=all'
+    if type --query kitty; and type --query kitten
+        alias theme_kitty='kitten themes --reload-in=all'
+    end
     alias theme_fish='fish_config theme choose'
 
     # TODO: Port more abbr and functions.

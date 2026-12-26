@@ -249,8 +249,8 @@ g<C-X>                  In a Diffview file, cycle between horizontal,
 
                                         *dotfiles-split-navigation*
 <C-h/j/k/l>             In normal mode, navigate Neovim splits and cross pane
-                        boundaries through smart-splits. Use Zellij when its
-                        backend detects a running session; otherwise use Kitty.
+                        boundaries through smart-splits. Use Zellij in a
+                        running session, otherwise Kitty if installed.
                         Inside Zellij, <C-S-h/j/k/l> invokes its navigator,
                         which forwards <C-h/j/k/l> when Neovim is focused.
                         Fish marks local SSH and Zellij commands so Kitty

@@ -1,6 +1,12 @@
 #!/bin/sh
 
+export KITTY_COMMAND='kitten @ launch --type=tab {path}'
+if command -v kitty >/dev/null && command -v kitten >/dev/null; then
+  open='.open.command = strenv(KITTY_COMMAND)'
+else
+  open='del(.open.command | select(. == strenv(KITTY_COMMAND)))'
+fi
+
 exec yq --input-format=toml --output-format=toml '
   .root_dirs = (["~/config", "~/dev"] + (.root_dirs // []) | unique) |
-  .open.command = "kitten @ launch --type=tab {path}"
-' -
+  '"$open" -

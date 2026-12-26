@@ -12,8 +12,7 @@ function execute-in-split \
         set --function location before
     end
 
-    if set --query KITTY_PID
-        type --query kitty; and test -n "$cmd"
+    if set --query KITTY_PID; and type --query kitty; and test -n "$cmd"
         commandline --replace ''
 
         kitty @ launch --cwd=current --location="$location" \

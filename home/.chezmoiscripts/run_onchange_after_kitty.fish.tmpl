@@ -1,15 +1,20 @@
 #!/usr/bin/env fish
 
+set --local installed \
+    {{ if and (lookPath "kitty") (lookPath "kitten") }}true{{else}}false{{end}}
+if not $installed
+    return 0
+end
+
 set --local XDG_CONFIG_HOME "$HOME/.config"
 
-if type --query kitten
+if type --query kitty; and type --query kitten
     set --local kitten_config_path "$XDG_CONFIG_HOME/kitty"
     mkdir --parents "$kitten_config_path"
     set --local theme '{{ includeTemplate "theme" (merge (dict "app" "kitty") .) | includeTemplate "fish-quote" }}'
     kitten themes --dump "$theme" >"$kitten_config_path"/current-theme.conf
     kitten themes --reload-in=all "$theme"
 else
-    echo 'Cannot update kitty theme: kitty or kitten not installed.'
-    # TODO: Uncomment below when GUI stuff is ready.
-    # return 1
+    echo 'Cannot update Kitty theme: kitty or kitten not found.' >&2
+    return 1
 end

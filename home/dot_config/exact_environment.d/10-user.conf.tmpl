@@ -1,11 +1,16 @@
 # Editor
 VISUAL="nvim"
 EDITOR="$VISUAL"
+{{- if lookPath "neovide" }}
 GUI_EDITOR="neovide"
+{{- end }}
 
 # Pager
 PAGER="less"
 LESS="--ignore-case"
 
+{{- if lookPath "firefox" }}
+
 # Browser
 BROWSER="firefox"
+{{- end }}

@@ -4,8 +4,7 @@ function execute-in-stack \
     commandline --function expand-abbr
     set --function cmd (commandline | string collect)
 
-    if set --query KITTY_PID
-        type --query kitty; and test -n "$cmd"
+    if set --query KITTY_PID; and type --query kitty; and test -n "$cmd"
         commandline --replace ''
 
         kitty @ goto-layout stack
