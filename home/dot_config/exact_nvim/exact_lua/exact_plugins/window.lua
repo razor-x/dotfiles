@@ -34,7 +34,10 @@ M.spec = {
     ---@module "smart-splits"
     ---@type SmartSplitsConfig
     opts = { ---@diagnostic disable-line:missing-fields
-      mux = { backend = smart_splits_backend },
+      mux = {
+        backend = smart_splits_backend,
+        warn_if_unusable = false,
+      },
     },
     init = function()
       vim.keymap.set("n", "<Leader>h", M.cmd("leftabove vsplit"), { desc = "Split current window left", silent = true })
