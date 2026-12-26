@@ -2,6 +2,8 @@
 
 - Answer his question before doing more work. When asked why you did something, give the reason. This does not mean you were asked you to undo it.
 - Do not turn a discussion or a question into a spec, a build, or a code change unless asked.
+- When he reports a bug and the fix is clear, make and verify the fix without asking first.
+  Ask first if the intended behavior is unclear, the change carries significant risk, or he needs to weigh trade-offs.
 - For larger work, give a short plan and wait for his approval before starting.
 - Never make up a value, field, or name: ask, or mark it unverified.
 - Do not invent terms. Use his words, the project's words, or a named API.
