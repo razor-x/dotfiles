@@ -41,12 +41,12 @@ repos:
     remotes:
       - name: makenew
         url: git@github.com:makenew/tsmodule.git
-  - path: dev/starfleet
-    groups: [dev]
-    url: git@github.com:razor-x/starfleet.git
-    remotes:
-      - name: makenew
-        url: git@github.com:makenew/project.git
+  # - path: dev/starfleet
+  #   groups: [dev]
+  #   url: git@github.com:razor-x/starfleet.git
+  #   remotes:
+  #     - name: makenew
+  #       url: git@github.com:makenew/project.git
   - path: makenew/benthos-plugin
     groups: [makenew]
     url: git@github.com:makenew/benthos-plugin.git
