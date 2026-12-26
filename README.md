@@ -17,13 +17,19 @@ man dotfiles
 
 ### Description
 
-TODO
+This guide pairs common tasks with the tools I use and their Fish abbreviations.
+In an interactive Fish shell, type an abbreviation and press Space to expand it.
 
-### Tools
+### Finding and reading files
 
-bat (1)
-: A cat clone with syntax highlighting and Git integration.
-<https://github.com/sharkdp/bat>
+In a Git worktree, my Fish functions add `--hidden` to both `fd` and `rg`.
+They still respect ignore rules.
+
+- `f config` finds files and directories with `config` in their names (`fd`).
+- `a config` searches file contents for `config` (`rg`).
+  Use `a --files-with-matches config` to list just the filenames.
+- `v README.md` opens the file in `bat` with syntax highlighting and Git changes.
+- `c README.md` prints the file without decorations or a pager (`bat -pP`).
 
 <!-- end man page -->
 
