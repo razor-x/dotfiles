@@ -16,6 +16,7 @@ watch:
 
 generate:
     chezmoi generate install.sh > bootstrap.sh
+    sd '^set -eu$' 'set -o errexit -o nounset' bootstrap.sh
     sd 'init --apply' 'init --force --keep-going --apply' bootstrap.sh
     fish --command 'format bootstrap.sh'
 

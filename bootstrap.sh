@@ -2,7 +2,7 @@
 
 # -e: exit on error
 # -u: exit on unset variables
-set -eu
+set -o errexit -o nounset
 
 if ! chezmoi="$(command -v chezmoi)"; then
   bin_dir="${HOME}/.local/bin"

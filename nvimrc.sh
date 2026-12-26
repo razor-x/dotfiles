@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -eu
+set -o errexit -o nounset
 
 die() {
   printf '%s\n' "$*" >&2
