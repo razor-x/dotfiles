@@ -108,8 +108,9 @@ U                       Redo. Equivalent to |CTRL-R|.
 
                                         *i_<C-F>* *i_<C-F><C-F>*
 <C-F>                   In Insert mode, complete a file path. Use <C-N> and
-                        <C-P> to cycle through matches.
-<C-F><C-F>              In Insert mode, open the Snacks file picker and insert
+                        <C-P> to cycle through matches, or press <C-G> to
+                        cancel file completion and open the Snacks file picker.
+<C-F><C-F>, <C-F><C-G>  In Insert mode, open the Snacks file picker and insert
                         the selected path relative to the working directory.
 
                                         *<Leader>a* *<Leader>cg* *<Leader>cw*

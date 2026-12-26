@@ -94,8 +94,22 @@ M.spec = {
       explorer = {},
     },
     keys = {
+      { "<C-f><C-f>", "<Plug>(InsertFilePath)", mode = "i", desc = "Insert File Path" },
+      { "<C-f><C-g>", "<Plug>(InsertFilePath)", mode = "i", desc = "Insert File Path" },
       {
-        "<C-f><C-f>",
+        "<C-g>",
+        function()
+          if vim.fn.complete_info({ "mode" }).mode == "files" then
+            return "<C-e><Plug>(InsertFilePath)"
+          end
+          return "<C-g>"
+        end,
+        mode = "i",
+        expr = true,
+        desc = "Open file picker during file completion",
+      },
+      {
+        "<Plug>(InsertFilePath)",
         function()
           local buf = vim.api.nvim_get_current_buf()
           local row, col = unpack(vim.api.nvim_win_get_cursor(0))
