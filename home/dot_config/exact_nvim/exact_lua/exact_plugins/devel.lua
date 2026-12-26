@@ -340,6 +340,7 @@ M.spec = {
   },
   {
     "romus204/tree-sitter-manager.nvim",
+    cond = vim.fn.has("nvim-0.12") == 1 and vim.fn.executable("tree-sitter") == 1,
     lazy = false,
     ---@module "tree-sitter-manager"
     ---@type table
