@@ -17,19 +17,195 @@ man dotfiles
 
 ### Description
 
-This guide pairs common tasks with the tools I use and their Fish abbreviations.
-In an interactive Fish shell, type an abbreviation and press Space to expand it.
+I use Fish in Kitty locally and Fish in Zellij over SSH.
+The examples below use my interactive Fish shortcuts.
+Press Space after an abbreviation to see the command it expands to,
+or Ctrl+Space to insert a space without expanding it.
+`abbr --show` lists abbreviations.
+For shortcuts that don't expand, try `type d` to see how `d` works.
+
+### Getting around
+
+- `jj dotfiles` expands to `z dotfiles` and jumps to a directory with zoxide.
+  `zz` repeats the last query.
+- `l` lists file details with `eza`, `la` includes hidden files,
+  and `ll` prints one name per line.
+- `d` opens Yazi and changes the shell's directory to the one you quit from.
+  Press `e` to edit a file, Tab to select it and advance,
+  or `C` to compress the selection into a 7z archive.
+- `gcd` takes you to the root of the current Git worktree.
 
 ### Finding and reading files
 
-In a Git worktree, my Fish functions add `--hidden` to both `fd` and `rg`.
-They still respect ignore rules.
+Press Ctrl+Shift+Space at the Fish prompt to pick a path with `fzf`.
+Inside a Git worktree, the picker, `fd`, and `rg` include hidden files
+but still respect ignore rules.
 
-- `f config` finds files and directories with `config` in their names (`fd`).
-- `a config` searches file contents for `config` (`rg`).
+- `f config` finds files and directories by name with `fd`.
+- `a config` searches file contents with `rg`.
   Use `a --files-with-matches config` to list just the filenames.
-- `v README.md` opens the file in `bat` with syntax highlighting and Git changes.
-- `c README.md` prints the file without decorations or a pager (`bat -pP`).
+- `rga config` also searches inside PDFs, office documents, and archives.
+  To extract an archive, use `x archive.zip` (`ouch`).
+- `v README.md` pages through the file with syntax highlighting (`bat`).
+  `c README.md` prints it without a pager.
+  Use `md` to browse rendered Markdown with Glow.
+
+### Recalling and editing commands
+
+Three Fish shortcuts change meaning once you start typing:
+
+- Ctrl+R searches history with Atuin at an empty prompt.
+  Otherwise it moves back one word.
+- Ctrl+A opens Fish's history pager at an empty prompt.
+  Otherwise it moves to the start of the line.
+- Ctrl+W opens navi's cheat sheets at an empty prompt.
+  Otherwise it deletes the preceding word.
+
+In insert mode, Backspace moves left, Ctrl+L moves right,
+and Ctrl+H deletes the character to the left.
+Use Ctrl+I and Ctrl+O to move by path component and Ctrl+Backspace to delete one.
+Ctrl+B opens the command in the editor.
+In normal mode, use `vv` instead.
+
+Use `t rg` to look up ripgrep examples with `tldr`.
+Ctrl+/ opens the manual for the command at the prompt.
+Typing `--help` followed by Space adds a pipe to `bat` for syntax highlighting.
+
+### Copying commands and output
+
+To share a command and its output, run it in Kitty, then press Ctrl+Shift+Y
+at the Fish prompt to copy the last history entry.
+Press Alt+Shift+X to prefix the clipboard text with `$` and append the last
+nonempty output.
+For just the output, press Alt+X.
+
+- Ctrl+Y copies the command you're editing without running it.
+- `cc README.md` copies the file contents.
+  Pass a directory instead to select files with `fzf` and preview them with `bat`.
+- Ctrl+Comma pipes the clipboard into the command you're editing.
+  Ctrl+Period pipes the result back to the clipboard.
+  For example, type `jq '.name'` (`jaq`), press both shortcuts in order,
+  then press Enter to extract a field from copied JSON.
+- To filter output before copying it, press Ctrl+G to append a pipe to `rg`,
+  type a pattern, then press Ctrl+Period.
+  Use Ctrl+Q instead of Ctrl+Period to send the output to a pager.
+
+### Running commands in Kitty
+
+Type a command at the Fish prompt and choose where to run it:
+
+- Ctrl+Enter runs it in a new split and Ctrl+Shift+Enter in a new tab.
+  Both close when the command exits.
+- Shift+Enter gives the command the whole tab until it exits,
+  then restores the previous layout.
+  Try it with `gg` (`gitui`).
+
+Alt+Shift+O opens Neovim and Alt+Shift+P opens Pi under nono.
+If the program is already running in the current tab, Kitty focuses it instead.
+Alt+E opens the scrollback in Neovim and Alt+O opens just the last command's output.
+
+### Splits and tabs
+
+Use `h`, `j`, `k`, and `l` for left, down, up, and right.
+Hold Ctrl+Shift to move between Kitty windows or Zellij panes and Alt to resize.
+In Neovim normal mode, hold Ctrl without Shift to move across both editor
+splits and terminal panes.
+
+Press Ctrl+S, release it, then press one of these keys in Kitty or Zellij:
+
+- `j` splits below and `l` splits to the right.
+- Tab opens a tab and Shift+Tab closes it.
+- `p` and `n` switch to the previous and next tabs.
+- `e` opens the scrollback in the editor.
+
+Over SSH, Fish attaches to a Zellij session named `ssh`, creating it if needed,
+unless you're already in tmux or Zellij.
+Kitty forwards Ctrl+S to the remote session.
+Ctrl+S then `d` detaches from Zellij.
+In Kitty the same keys move the window to a new tab.
+
+### Editing in Neovim
+
+Space is the leader key.
+See `:help dotfiles-mappings` for more shortcuts.
+
+- In insert mode, Backspace, Ctrl+L, and Ctrl+H work as they do in Fish.
+  Ctrl+K starts a new line and Enter returns to normal mode.
+- Press Space then `a` to search the working directory,
+  or Space then `cw` to search for the current word or selection.
+  In the picker, press Ctrl+G then `i` to include ignored files.
+- In insert mode, press Ctrl+F to complete a path or Ctrl+F twice to pick a file
+  and insert its path relative to the working directory.
+- Use `yo` for global toggles and `'o` for local ones.
+  For example, `yow` toggles wrapping globally and `'ow` only in this window.
+- Space then `s` saves a changed file.
+  Space then Enter closes the window.
+
+### Working on a branch
+
+Use `gs topic` to switch branches in place or `ws topic` to work in a separate
+worktree under `.worktrees/`.
+Both create the branch if needed.
+Use `w list` to see which branches Worktrunk has checked out.
+
+**My Fish wrapper makes `git diff` and `git show` ignore whitespace changes.**
+Use `command git diff` to see them, especially when reviewing indentation.
+
+- `gdpr` shows changes in the working tree since the branch diverged from local `main`.
+- At the Fish prompt, Ctrl+Shift+P starts `git add --patch`.
+  Ctrl+Shift+U shows the staged diff.
+  Use `command git diff --cached` to include whitespace changes.
+- In Neovim, press Space then `gm` to review against `origin/main` or Space then
+  `gr` to review the current pull request in Diffview.
+  Edit on the right, then press Ctrl+Tab to mark the file reviewed and advance.
+  Ctrl+Shift+Tab undoes the last review mark.
+- To ask Pi about a change, press Ctrl+Space in normal or visual mode to open
+  the Pi dialog with the current line or selection.
+  To leave feedback in the file instead, type `''` in normal mode to insert a
+  `REVIEW` comment above the current line.
+
+### Running project tools
+
+- `j --list` lists the project's `just` recipes and `j check` runs its `check` recipe.
+- Without a project recipe, use Delve's Fish functions.
+  For example, `format main.py`, `check main.py`, and `run main.py` choose tools
+  based on the file extension.
+- `m ls` lists tool versions managed by mise.
+  `nr test` and `pnr test` run the `test` script with npm and pnpm respectively.
+- `srv` serves the current directory over HTTP.
+  Use `h` (`xh`) to inspect a response or `dl` to download it.
+
+### Managing Arch packages
+
+With Aura installed, `pacin` opens an `fzf` picker for the `core` and `extra`
+repositories with package details in the preview.
+Use `pacin name` to skip the picker or `aurin name` to install from the AUR.
+
+`pacupg` upgrades repository packages and `aurupg` upgrades AUR packages.
+Use `pacdelta` to review configuration changes with `pacdiff` and `delta`.
+
+### Changing the configuration
+
+`dotfiles` changes to the chezmoi source directory (`home/` in this repository).
+Use `chezmoi source-path ~/.config/kitty/keymap.conf` to find the source for
+an installed file.
+
+- `dot_config/fish/config.fish` controls Fish startup.
+  To find the local plugin files, run `f tui.fish` for aliases and abbreviations
+  or `f fish_user_key_bindings.fish` for keybindings.
+- In `dot_config/exact_kitty/`, edit `keymap.conf` for direct shortcuts and
+  `oneshot.conf` for Ctrl+S sequences.
+- Files ending in `.tmpl` are Go templates.
+  To see what chezmoi will install, run `chezmoi cat ~/.config/kitty/kitty.conf`.
+
+Edit the source, then run `chezmoi diff` to preview changes and `just apply`
+to install them.
+`just watch` forces an apply on each change, so edits to installed files can be lost.
+
+To change colors without editing templates, run `theme light` or `theme dark`.
+`theme mocha` also selects Catppuccin.
+`theme --reset` removes the overrides.
+Each runs `chezmoi apply`.
 
 <!-- end man page -->
 
