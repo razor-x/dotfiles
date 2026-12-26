@@ -323,6 +323,10 @@ n = no can't or won't use
 
 ## Decide later
 
+- [ ] Consider adding Snacks LSP pickers under `<Leader>` for definitions,
+  declarations, references, implementations, type definitions,
+  incoming calls, and outgoing calls.
+
 - [ ] Decide whether an in-editor test runner is still useful.
   - Old workflow used `vim-test`, Neoterm, and `<Leader>r...` mappings.
   - Choose a modern runner only after identifying the tests that should run inside Neovim.

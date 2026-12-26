@@ -117,6 +117,12 @@ U                       Redo. Equivalent to |CTRL-R|.
                         ripgrep, including untracked but non-ignored files.
 :GS/{from}/{to}/[gc]    Do the same using case-preserving |:S| replacement.
 
+                                        *<Leader>dl* *<Leader>dL*
+<Leader>dl              Open the Snacks picker for document symbols.
+<Leader>dL              Open the Snacks picker for workspace symbols.
+                        Use Neovim's |grn| to rename a symbol and |grr| to
+                        list references.
+
                                         *<Leader>tt* *<Leader>tT*
 <Leader>tt              Open the Milli preview and shader picker.
 <Leader>tT              Open the colorscheme picker.
