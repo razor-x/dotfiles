@@ -106,6 +106,12 @@ U                       Redo. Equivalent to |CTRL-R|.
                         {to} variants. Accepts any non-alphanumeric delimiter.
                         An empty {from} uses a search created by |star|.
 
+                                        *i_<C-F>* *i_<C-F><C-F>*
+<C-F>                   In Insert mode, complete a file path. Use <C-N> and
+                        <C-P> to cycle through matches.
+<C-F><C-F>              In Insert mode, open the Snacks file picker and insert
+                        the selected path relative to the working directory.
+
                                         *<Leader>a* *<Leader>cg* *<Leader>cw*
 <Leader>a, <Leader>cg   Grep the working directory, including hidden files.
 <Leader>cw              Grep for the word under the cursor or the selection.
