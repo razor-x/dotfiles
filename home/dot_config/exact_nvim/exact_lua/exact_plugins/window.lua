@@ -1,6 +1,11 @@
 local M = {}
 
-local smart_splits_backend = { "smart-splits-backend-zellij-lua" }
+local smart_splits_backend = {}
+
+local has_zellij = vim.fn.executable("zellij") == 1
+if has_zellij then
+  table.insert(smart_splits_backend, "smart-splits-backend-zellij-lua")
+end
 
 local has_kitty = vim.fn.executable("kitty") == 1
 if has_kitty then
@@ -15,6 +20,7 @@ M.spec = {
     dependencies = {
       {
         "smart-splits-nvim/backend-zellij-lua",
+        enabled = has_zellij,
         main = "smart-splits-backend-zellij-lua",
         opts = {},
       },
