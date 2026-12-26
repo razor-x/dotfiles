@@ -115,9 +115,9 @@ GitHub will not allow cloning a public repo over SSH unless the SSH key is attac
 Now that the new public key is added to GitHub, update the origin to use SSH
 
 ```sh
-cd ~/config/dotfiles \
- && git remote set-url origin git@github.com:razor-x/dotfiles.git \
- && git fetch
+cd ~/config/dotfiles &&
+  git remote set-url origin git@github.com:razor-x/dotfiles.git &&
+  git fetch
 ```
 
 ### Import GPG key
@@ -185,9 +185,9 @@ Create and copy a
 [new personal access token (classic)](https://github.com/settings/tokens/new)
 with `read:packages` scope and name `<Hostname> Packages`
 
-```sh
+```fish
 set --export GITHUB_PACKAGES_TOKEN (fish_clipboard_paste) \
-  && chezmoi apply
+    && chezmoi apply
 ```
 
 ### Reboot

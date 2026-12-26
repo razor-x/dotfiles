@@ -1,5 +1,18 @@
 [global]
 disable = ["MD013"]
 
+[code-block-tools]
+enabled = true
+normalize-language = "exact"
+on-missing-tool-binary = "fail"
+
+[code-block-tools.languages]
+sh = { format = ["shfmt"] }
+fish = { format = ["fish_indent"] }
+lua = { format = ["stylua"] }
+
+[code-block-tools.tools.fish_indent]
+command = ["fish_indent"]
+
 [per-file-ignores]
 "home/.chezmoitemplates/pi/*.md" = ["MD041"]

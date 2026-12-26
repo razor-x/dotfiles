@@ -119,6 +119,8 @@ check:
     stylua --check $(git ls-files '*.lua')
     tombi format --check $(git ls-files '*.toml' ':!:**/modify_*' ':!:home/dot_config/exact_mise/**')
     rumdl check $(git ls-files '*.md' ':!:**/skills/**')
+    rumdl fmt --check --only-code-block-tools \
+      $(git ls-files '*.md' ':!:**/skills/**')
     ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
     shfmt --diff \
       $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
