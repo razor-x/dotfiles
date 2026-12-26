@@ -4,8 +4,11 @@ function sync_repo --argument-names repo origin base
     mkdir --parents (path dirname "$repo")
     or return "$status"
 
-    git -C "$repo" rev-parse --git-dir >/dev/null 2>&1; or git clone "$origin" "$repo"
-    or return "$status"
+    if not git -C "$repo" rev-parse --git-dir >/dev/null 2>&1
+        git -c url.https://github.com/.insteadOf=git@github.com: \
+            clone "$origin" "$repo"
+        or return "$status"
+    end
 
     set --erase argv[1..3]
     set --prepend argv origin "$origin"
