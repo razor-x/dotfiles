@@ -26,10 +26,11 @@ download_archive() {
 }
 
 main() {
-  export NVIM_APPNAME=${1:-nvim}
+  export NVIM_APPNAME="${1:-nvim}"
 
   src_url='https://github.com/razor-x/dotfiles/archive/refs/heads/main.tar.gz'
-  config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}/$NVIM_APPNAME
+  readonly src_url
+  readonly config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/$NVIM_APPNAME"
 
   require_cmd mkdir
   require_cmd mktemp
@@ -39,11 +40,12 @@ main() {
   require_cmd tar
 
   tmpdir=$(mktemp -d)
+  readonly tmpdir
   trap 'rm -rf "$tmpdir"' EXIT HUP INT TERM
 
-  archive="$tmpdir/dotfiles.tar.gz"
-  extract_dir="$tmpdir/extract"
-  source_dir="$extract_dir/dotfiles-main/home/dot_config/exact_nvim"
+  readonly archive="$tmpdir/dotfiles.tar.gz"
+  readonly extract_dir="$tmpdir/extract"
+  readonly source_dir="$extract_dir/dotfiles-main/home/dot_config/exact_nvim"
 
   download_archive "$src_url" "$archive"
   printf 'Downloaded %s to %s\n' "$src_url" "$tmpdir"

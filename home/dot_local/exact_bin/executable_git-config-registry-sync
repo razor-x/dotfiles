@@ -2,10 +2,10 @@
 
 set -o errexit -o nounset
 
-git_dir=${XDG_CONFIG_HOME:-$HOME/.config}/git
+readonly git_dir="${XDG_CONFIG_HOME:-$HOME/.config}/git"
 
-condition=$1
-fragment=$2
+readonly condition="$1"
+readonly fragment="$2"
 
 exec git config \
   --file "$git_dir/registry" \

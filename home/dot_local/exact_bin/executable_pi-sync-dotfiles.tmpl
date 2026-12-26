@@ -8,12 +8,12 @@
 
 set -o errexit -o nounset -o pipefail
 
-agents_source={{ $agentsSource | toJson }}
-agents_target={{ $agentsTarget | toJson }}
-source_dir={{ $extensionSource | toJson }}
-target_dir={{ $extensionTarget | toJson }}
-skills_source={{ $skillsSource | toJson }}
-skills_target={{ $skillsTarget | toJson }}
+readonly agents_source={{ $agentsSource | toJson }}
+readonly agents_target={{ $agentsTarget | toJson }}
+readonly source_dir={{ $extensionSource | toJson }}
+readonly target_dir={{ $extensionTarget | toJson }}
+readonly skills_source={{ $skillsSource | toJson }}
+readonly skills_target={{ $skillsTarget | toJson }}
 
 if [[ "$agents_source" != /* || "$agents_target" != /* ||
       "$source_dir" != /* || "$target_dir" != /* ||
