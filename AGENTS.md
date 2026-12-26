@@ -32,6 +32,9 @@ managed home directory.
    applicable sites and migrate them together. If that exceeds the requested
    scope, propose a separate migration instead of introducing a local variant.
 1. Make the smallest source change that covers the request.
+1. In `README.md`, document actions the user must take.
+   Include automatic behavior and implementation details only when they affect
+   a decision the user needs to make.
 1. Prefer direct file writes. Use temporary-file staging and atomic replacement
    only when partial writes or concurrent access pose a concrete, significant
    risk, not as boilerplate for small, regenerable configuration files.
