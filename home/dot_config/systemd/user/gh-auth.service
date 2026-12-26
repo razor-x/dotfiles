@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh the active GitHub CLI credential for github.com
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/gh auth token --hostname github.com
+UnsetEnvironment=GH_TOKEN GITHUB_TOKEN
+StandardOutput=null
