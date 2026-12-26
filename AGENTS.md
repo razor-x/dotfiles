@@ -16,6 +16,11 @@ managed home directory.
   `executable_`, and `symlink_`; follow neighboring files for the intended
   pattern.
 - Treat `*.tmpl` files as Go templates rendered by chezmoi.
+- In `home/.chezmoiscripts/`, assume tools are required unless explicitly optional.
+  In Fish, check for tools at runtime with `type --query`.
+  Fail if a required tool is missing and skip missing optional tools.
+  Reserve chezmoi's `lookPath` for optional tools whose installation should
+  trigger a `run_onchange` script on the next apply.
 - When removing a managed source outside an `exact_` directory, add its target
   path to `home/.chezmoiremove`.
 - Regenerate `bootstrap.sh` with `just generate`.
