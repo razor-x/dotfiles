@@ -1,25 +1,19 @@
 ---
 name: whats-next
-description: Say whether it's safe to close this session and list any unfinished work.
+description: Recommend what to do next and why, including worthwhile follow-ups beyond the agreed scope.
 disable-model-invocation: true
 ---
 
-Review the current conversation for missed requests, deferred decisions, unfinished work, and missing verification.
-Use the user's latest decisions to rule out anything superseded or declined.
+Look back through the conversation for an agreed list or sequence and match it against progress so far.
+When working one item at a time, return only the next unfinished item in the agreed order, with its original number and the count remaining if known.
+If that item is blocked, say what would unblock it.
+If you can't recover the list or your place in it, ask for the missing context.
 
-Check the working tree, staged changes, and recent commits against those requests.
-Use `gh` to check the current branch's PR and any PRs discussed, including relevant reviews and checks.
-Treat unrelated changes as out of scope.
-If you can't verify something, distinguish that gap from work you know is unfinished.
+Otherwise, prioritize agreed work based on the user's goal and latest decisions.
+Consider worthwhile follow-ups beyond the agreed scope once the agreed work is complete.
+Label those suggestions as optional and respect anything the user declined.
 
-Start by saying whether the requested work is complete and whether it's safe to close this session.
-Check for running tasks that would stop or unsaved work that would be lost on exit.
-If closing would interrupt work or you can't tell, explain why and what to check or save first.
-Work that can resume later doesn't require keeping this session open.
-
-After the status, include a brief recap if the session was long or complicated.
-Explain the goal, what changed, and any decision or discovery that explains where things stand.
-Skip the play-by-play.
-
-If anything remains, list concrete next steps in priority order, one numbered line each, with blockers first.
-Use read-only inspection only and stop before starting any step.
+Give a numbered list in priority order, one line per action, with a concrete reason for each.
+Lead with the action you'd take first, accounting for dependencies and blockers.
+If nothing else seems worth doing, say so.
+Use read-only inspection and stop before starting any step.
