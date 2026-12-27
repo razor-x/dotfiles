@@ -36,4 +36,4 @@ else
   done
 fi
 
-exec nono run --strict-broker-path --profile pi "$@"
+exec nono run --strict-broker-path --allow-cwd --profile pi "$@"
