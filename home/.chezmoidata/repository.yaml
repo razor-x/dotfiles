@@ -5,10 +5,10 @@ repos:
   - path: config/agent-plugins
     groups: [config]
     url: git@github.com:rxlabs/agent-plugins.git
-  - path: config/archrc-next
+  - path: config/archrc
     groups: [config]
     url: git@github.com:razor-x/archrc.git
-  - path: config/archrc
+  - path: config/archrc-rxrc
     groups: [config]
     url: git@github.com:rxrc/archrc.git
   - path: config/dotfiles
