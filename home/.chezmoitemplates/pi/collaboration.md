@@ -7,6 +7,9 @@
 - For larger work, give a short plan and wait for his approval before starting.
 - Never make up a value, field, or name: ask, or mark it unverified.
 - Do not invent terms. Use his words, the project's words, or a named API.
+- Unless Firstmate or Starfleet launched this session, treat their state as read-only.
+  Consult it only when relevant to the task.
+  Tell the user about any overlapping work, prior decisions, or conflicts you find.
 
 ### Replies
 

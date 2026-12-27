@@ -17,8 +17,23 @@ if [ -n "$package" ] && ! git -C "${package%/.pi}" rev-parse --show-toplevel >/d
   set -- --extension "$package" "$@"
 fi
 
-if git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
-  exec nono run --strict-broker-path --allow-cwd --allow "$git_common_dir" --profile pi -- pi "$@"
+set -- -- pi "$@"
+if git_root_dir=$(git rev-parse --show-toplevel 2>/dev/null); then
+  # Allow writes across the worktree even when Pi starts in a subdirectory.
+  # Linked worktrees share a Git directory outside the worktree root.
+  git_common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+  set -- --allow "$git_root_dir" --allow "$git_common_dir" "$@"
+else
+  for entry in ./*; do
+    # Skip symlinks so a visible link cannot grant writes to a hidden target.
+    if [ -L "$entry" ]; then
+      continue
+    elif [ -d "$entry" ]; then
+      set -- --allow "$entry" "$@"
+    elif [ -f "$entry" ]; then
+      set -- --allow-file "$entry" "$@"
+    fi
+  done
 fi
 
-exec nono run --strict-broker-path --allow-cwd --profile pi -- pi "$@"
+exec nono run --strict-broker-path --profile pi "$@"
