@@ -6,4 +6,9 @@ systemd:
     - gh-auth.timer
     - podman.socket
     - ssh-agent.service
+  gui:
+    - lxqt-policykit-agent.service
+    - swaybg.service
+    - swayidle.service
+    - waybar.service
   disable: []

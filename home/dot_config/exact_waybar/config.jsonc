@@ -1,0 +1,18 @@
+{
+  "layer": "top",
+  "spacing": 8,
+  "modules-left": ["mango/workspaces", "mango/layout"],
+  "modules-center": ["clock"],
+  "modules-right": ["wireplumber", "tray"],
+  "mango/workspaces": {
+    "on-click": "activate",
+    "on-click-right": "toggle"
+  },
+  "clock": {
+    "format": "{:%a %Y-%m-%d %H:%M}"
+  },
+  "wireplumber": {
+    "format-muted": "Muted",
+    "on-click": "hyprpwcenter"
+  }
+}

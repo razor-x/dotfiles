@@ -2,7 +2,9 @@
 
 # {{ $dir := joinPath .chezmoi.sourceDir "dot_config/systemd/user" -}}
 # {{- $hash := includeTemplate "user_env_hash" . -}}
-# {{- range glob (joinPath $dir "*") -}}
+# {{- $units := glob (joinPath $dir "*") -}}
+# {{- $dropins := glob (joinPath $dir "*.d" "*.conf") -}}
+# {{- range concat $units $dropins -}}
 #   {{- if not (stat .).isDir -}}
 #     {{- $hash = printf "%s%s%s" $hash . (include . | sha256sum) | sha256sum -}}
 #   {{- end -}}
@@ -11,6 +13,10 @@
 
 set --local units_to_enable \
     {{ range .systemd.enable }} '{{ template "fish-quote" . }}' {{ end }}
+# {{ if lookPath "mango" }}
+set --append units_to_enable \
+    {{ range .systemd.gui }} '{{ template "fish-quote" . }}' {{ end }}
+# {{ end }}
 set --local units_to_disable \
     {{ range .systemd.disable }} '{{ template "fish-quote" . }}' {{ end }}
 

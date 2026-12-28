@@ -1,0 +1,14 @@
+[Unit]
+Description=Lock the session on idle and before sleep
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/swayidle -w \
+    timeout 600 'swaylock --daemonize' \
+    lock 'swaylock --daemonize' \
+    before-sleep 'swaylock --daemonize'
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target
