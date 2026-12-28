@@ -12,9 +12,11 @@ managed home directory.
   `home/dot_config/nono/exact_profiles/`, starting with the active profile and
   the profiles it extends, to determine allowed paths instead of probing paths
   outside the repository.
-- Preserve chezmoi source attributes in names such as `dot_`, `exact_`,
-  `executable_`, and `symlink_`; follow neighboring files for the intended
-  pattern.
+- Use `exact_` by default for new managed directories, including nested ones.
+  Omit it when you know or suspect the directory is shared with another tool
+  or contains user-managed files that chezmoi would delete.
+- Preserve existing chezmoi source attributes such as `dot_`, `exact_`,
+  `executable_`, and `symlink_`.
 - Treat `*.tmpl` files as Go templates rendered by chezmoi.
 - Gate GUI configuration as a group in `home/.chezmoiignore`.
   On GUI hosts, assume applications are installed.
