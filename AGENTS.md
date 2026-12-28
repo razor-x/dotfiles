@@ -38,6 +38,9 @@ managed home directory.
    applicable sites and migrate them together. If that exceeds the requested
    scope, propose a separate migration instead of introducing a local variant.
 1. Make the smallest source change that covers the request.
+   Preserve existing names, grouping, and formatting unless the change requires otherwise.
+   Keep named variables rather than inlining their values into commands.
+   Keep one item per line in lists that already use that format.
 1. In `README.md`, document actions the user must take.
    Include automatic behavior and implementation details only when they affect
    a decision the user needs to make.
