@@ -23,8 +23,13 @@ managed home directory.
   Keep executable checks out of application configs and check dependencies
   at runtime in scripts.
 - In `home/.chezmoiscripts/`, assume tools are required unless explicitly optional.
-  In Fish, check for tools at runtime with `type --query`.
   Fail if a required tool is missing and skip missing optional tools.
+  At the top level of Fish scripts, group commands that need a tool inside
+  `if type --query <tool>`.
+  For required tools, use the matching `else` to say which operation cannot run
+  and `return 1`.
+  Use early returns for script-wide preconditions.
+  Fish functions can also return early when a tool is missing.
   Reserve chezmoi's `lookPath` for optional tools whose installation should
   trigger a `run_onchange` script on the next apply.
 - When removing a managed source outside an `exact_` directory, add its target

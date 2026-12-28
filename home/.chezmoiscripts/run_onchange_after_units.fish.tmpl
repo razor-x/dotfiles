@@ -14,17 +14,17 @@ set --local units_to_enable \
 set --local units_to_disable \
     {{ range .systemd.disable }} '{{ template "fish-quote" . }}' {{ end }}
 
-if not type --query systemctl
+if type --query systemctl
+    if set --query units_to_enable[1]
+        systemctl --user enable $units_to_enable
+        or return 1
+    end
+
+    if set --query units_to_disable[1]
+        systemctl --user disable $units_to_disable
+        or return 1
+    end
+else
     echo 'Cannot set up systemd user units: systemctl not found.' >&2
     return 1
-end
-
-if set --query units_to_enable[1]
-    systemctl --user enable $units_to_enable
-    or return 1
-end
-
-if set --query units_to_disable[1]
-    systemctl --user disable $units_to_disable
-    or return 1
 end
