@@ -13,6 +13,16 @@ neovim bind ideas
 ctrl-enter -> open action menu
 <Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
 
+# Mango
+
+- [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
+  Each shortcut should launch the app or toggle its existing window.
+  Keep it above tiled windows, filling the work area and visible across tags.
+  - `Super+E` - Discord
+  - `Super+D` - Slack
+  - `Super+I` - Gmail
+  - `Super+S` - YouTube Music
+
 # Pi instructions
 
 - [ ] If template exclusions become hard to maintain, add a chezmoi option
