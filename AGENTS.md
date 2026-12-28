@@ -117,6 +117,13 @@ managed home directory.
   `home/dot_config/fish/fish_plugins`; local Fish code belongs to the `fish`
   plugin tree above.
 
-Terminal keybindings span Neovim, Kitty, and Fish. Before assigning or changing
-one, search all three configurations for the chord and preserve intentional
-parity or conflict handling.
+### Keybindings
+
+Every window manager shortcut must include Super.
+Never combine Super with Alt, even with other modifiers.
+Without Super, reserve Alt for Kitty and Ctrl for the active application.
+Use Shift as an additional modifier.
+
+Terminal keybindings span Neovim, Kitty, and Fish.
+Before assigning or changing one, search all three configurations for the chord
+and preserve intentional parity or conflict handling.
