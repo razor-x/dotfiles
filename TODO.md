@@ -22,6 +22,24 @@ ctrl-enter -> open action menu
   Verify that GitHub recognizes commits signed on each host and that a lost
   host's subkey can be revoked without replacing the others.
 
+## Arch package migration
+
+Review the 88 remaining packages in `../archrc-rxrc/archutil.yml` one at a time.
+Check `../archrc/config/` and move retained packages to `next-*` and replaced
+or unneeded packages to `legacy-*` in `archutil.yml`.
+
+- [ ] Desktop (8): verify how to hide the idle cursor in Mango before retiring `unclutter`.
+      Then review `darkman`, `xfce4-settings`, `gtk3`, `redshift`, `geoclue`,
+      `librsvg`, and `python-gobject`.
+- [ ] GUI applications (17): review the `graphical` group.
+- [ ] Fonts (12): compare with Noto and FiraCode Nerd Font.
+- [ ] Terminal and development (20): review `tools`, `terminal`, `neovim`,
+      `devel`, and `development`.
+- [ ] System and hardware (19): review power, Bluetooth, storage, firmware,
+      graphics, and host-specific packages.
+- [ ] Printing and documents (6): review CUPS, HPLIP, TeX, and KindleGen.
+- [ ] Other (6): review `servers`, `build`, and `archutil`.
+
 ## Desktop secrets
 
 - [ ] Replace GNOME Keyring's Secret Service with `pass` and `pass-secret-service-bin`
