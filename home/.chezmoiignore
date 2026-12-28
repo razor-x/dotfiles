@@ -67,3 +67,15 @@
 .config/kitty
 .config/kitty/**
 {{- end }}
+
+{{- if not (lookPath "mango") }}
+
+.config/mango
+.config/mango/**
+{{- end }}
+
+{{- if not (lookPath "sway") }}
+
+.config/sway
+.config/sway/**
+{{- end }}

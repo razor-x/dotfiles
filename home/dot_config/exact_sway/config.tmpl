@@ -1,0 +1,59 @@
+include /etc/sway/config.d/*
+
+set $mod Mod4
+
+# Apps
+bindsym $mod+Return exec kitty
+bindsym $mod+r exec fuzzel
+bindsym $mod+c exec flameshot gui
+
+# Session
+bindsym $mod+F5 reload
+bindsym $mod+Ctrl+Shift+q exit
+
+# Focus windows
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Move windows
+bindsym $mod+Ctrl+h move left
+bindsym $mod+Ctrl+j move down
+bindsym $mod+Ctrl+k move up
+bindsym $mod+Ctrl+l move right
+
+# Resize windows
+bindsym $mod+Shift+h resize shrink width 50 px or 5 ppt
+bindsym $mod+Shift+j resize grow height 50 px or 5 ppt
+bindsym $mod+Shift+k resize shrink height 50 px or 5 ppt
+bindsym $mod+Shift+l resize grow width 50 px or 5 ppt
+
+# Windows
+bindsym $mod+Shift+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+n move scratchpad
+bindsym $mod+Shift+n scratchpad show
+bindsym $mod+Ctrl+space floating toggle
+
+# Layout
+bindsym $mod+space layout toggle splith splitv stacking tabbed
+bindsym $mod+Shift+space layout toggle splith tabbed stacking splitv
+
+# Workspaces
+bindsym $mod+comma workspace prev_on_output
+bindsym $mod+period workspace next_on_output
+bindsym $mod+Ctrl+comma move container to workspace prev_on_output
+bindsym $mod+Ctrl+period move container to workspace next_on_output
+{{ range $tag := untilStep 1 10 1 }}
+bindsym $mod+{{ $tag }} workspace number {{ $tag }}
+bindsym $mod+Ctrl+{{ $tag }} move container to workspace number {{ $tag }}
+{{ end }}
+# Monitors
+bindsym $mod+o focus output right
+bindsym $mod+Shift+o focus output left
+bindsym $mod+Ctrl+o move container to output right
+bindsym $mod+Ctrl+Shift+o move container to output left
+
+# Mouse
+floating_modifier $mod normal
