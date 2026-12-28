@@ -72,6 +72,8 @@
 
 .config/mango
 .config/mango/**
+.config/systemd/user/lxqt-policykit-agent.service
+.config/systemd/user/swaybg.service
 {{- end }}
 
 {{- if not (lookPath "sway") }}

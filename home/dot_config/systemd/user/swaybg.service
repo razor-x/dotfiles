@@ -1,0 +1,12 @@
+[Unit]
+Description=Desktop wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionPathExists=%D/wallpapers/default.png
+
+[Service]
+ExecStart=/usr/bin/swaybg -i %D/wallpapers/default.png -m fill
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target

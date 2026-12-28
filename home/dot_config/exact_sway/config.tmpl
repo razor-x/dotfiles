@@ -1,4 +1,10 @@
 include /etc/sway/config.d/*
+{{- if lookPath "lxqt-policykit-agent" }}
+exec lxqt-policykit-agent
+{{- end }}
+{{- if lookPath "swaybg" }}
+output * bg ~/.local/share/wallpapers/default.png fill
+{{- end }}
 
 set $mod Mod4
 

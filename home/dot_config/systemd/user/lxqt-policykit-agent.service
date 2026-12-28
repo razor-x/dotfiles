@@ -1,0 +1,11 @@
+[Unit]
+Description=LXQt authentication agent for Polkit
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/lxqt-policykit-agent
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target
