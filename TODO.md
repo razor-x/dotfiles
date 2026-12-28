@@ -1,3 +1,5 @@
+# TODO
+
 devel - github stars
 
 tui.fish
@@ -13,7 +15,7 @@ neovim bind ideas
 ctrl-enter -> open action menu
 <Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
 
-# Mango
+## Mango
 
 - [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
   Each shortcut should launch the app or toggle its existing window.
@@ -23,19 +25,19 @@ ctrl-enter -> open action menu
   - `Super+I` - Gmail
   - `Super+S` - YouTube Music
 
-# Pi instructions
+## Pi instructions
 
 - [ ] If template exclusions become hard to maintain, add a chezmoi option
   to omit machine-specific conventions when rendering shared instructions.
   Keep them enabled by default.
 
-# Pi skills
+## Pi skills
 
 - [ ] `/skill:pr-split` - Compare reference skills for splitting a branch into reviewable PRs and verifying each one.
 - [ ] `/skill:pr-finish` - Clean up the working tree, validate changes, and prepare commits and a PR.
 - [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
 
-# open leaders
+## open leaders
 
 Current namespaces:
 
@@ -51,7 +53,7 @@ not shifted digits such as `@`):
 
 - `<leader>;`
 - `<leader>'` / `<leader>"`
-- <code><leader>`</code> / `<leader>~`
+- `` <leader>` `` / `<leader>~`
 - `<leader>-` / `<leader>_`
 - `<leader>+` (`<leader>=` is already used for the expression register)
 - `<leader>[` / `<leader>{`
@@ -126,139 +128,187 @@ neovim stuff
 - project wide find/replace (or on all open files, or folder).
 - nvim cannot have any alt binds. snacks explorer has them by default but they need to be remapped. will need to check any plugins for alt binds and remap
 
-# mini.nvim
+## mini.nvim
 
-* = done and fully setup
-+ = added and partially setup
+- = done and fully setup
+
+- = added and partially setup
 y = yes, will use
 n = no can't or won't use
 
 - [*] mini.ai            Extend and create a/i textobjects
-- [n] mini.align         Align text interactively
+
+- [n] mini.align Align text interactively
   - [*] => not useful enough to justify a mapping
-- [n] mini.comment       Comment lines
+
+- [n] mini.comment Comment lines
   - [*] => use native `gc`/`gcc`
+
 - [+] mini.completion    Completion and signature help
+
 - [*] mini.keymap        Special key mappings
-- [*] mini.move          Move any selection in any direction
-- [n] mini.operators     Text edit operators
+
+- [*] mini.move Move any selection in any direction
+
+- [n] mini.operators Text edit operators
   - [*] => use substitute.nvim exchange and native operators
-- [*] mini.pairs         Autopairs
-- [*] mini.snippets      Manage and expand snippets
-- [n] mini.splitjoin     Split and join arguments
+
+- [*] mini.pairs Autopairs
+
+- [*] mini.snippets Manage and expand snippets
+
+- [n] mini.splitjoin Split and join arguments
   - [*] => use Wansmer/treesj with `gS`
-- [*] mini.surround      Surround actions
+
+- [*] mini.surround Surround actions
+
 - [*] mini.basics        Common configuration presets
-- [*] mini.bracketed     Go forward/backward with square brackets
-- [*] mini.bufremove     Remove buffers
-- [n] mini.clue          Show next key clues
+
+- [*] mini.bracketed Go forward/backward with square brackets
+
+- [*] mini.bufremove Remove buffers
+
+- [n] mini.clue Show next key clues
   - [*] => use folke/which-key.nvim
-- [*] mini.cmdline       Command line tweaks
-- [n] mini.deps          Plugin manager
+
+- [*] mini.cmdline Command line tweaks
+
+- [n] mini.deps Plugin manager
   - [*] => use folke/lazy.nvim
-- [n] mini.diff          Work with diff hunks
+
+- [n] mini.diff Work with diff hunks
   - [*] => use lewis6991/gitsigns.nvim
-- [*] mini.extra         Extra 'mini.nvim' functionality
-- [n] mini.files         Navigate and manipulate file system
+
+- [*] mini.extra Extra 'mini.nvim' functionality
+
+- [n] mini.files Navigate and manipulate file system
   - [*] => use stevearc/oil.nvim and Snacks explorer
-- [n] mini.git           Git integration
-  - [*] => use https://github.com/neogitorg/neogit
-- [n] mini.jump          Jump to next/previous single character
+
+- [n] mini.git Git integration
+  - [*] => use <https://github.com/neogitorg/neogit>
+
+- [n] mini.jump Jump to next/previous single character
   - [*] => use built-in `f`/`F`/`t`/`T`
+
 - [n] mini.jump2d        Jump within visible lines
   - [*] => use folke/flash.nvim
-- [n] mini.misc          Miscellaneous functions
+
+- [n] mini.misc Miscellaneous functions
   - [*] => not needed
-- [n] mini.pick          Pick anything
+
+- [n] mini.pick Pick anything
   - [*] => use Snacks picker
-- [n] mini.sessions      Session management
+
+- [n] mini.sessions Session management
   - [*] => use auto-session
+
 - [n] mini.visits        Track and reuse file system visits
   - [*] => try along with harpoon2
-- [n] mini.animate       Animate common Neovim actions
+
+- [n] mini.animate Animate common Neovim actions
   - [*] => use kitty or neovide
+
 - [n] mini.base16        Base16 colorscheme creation
   - [*] => not needed with current theme
+
 - [n] mini.colors        Tweak and save any color scheme
   - [*] => not needed
+
 - [n] mini.cursorword    Autohighlight word under cursor
   - [*] => not wanted
+
 - [n] mini.hipatterns    Highlight patterns in text
   - [*] => catgoose/nvim-colorizer.lua
-- [n] mini.hues          Generate configurable color scheme
+
+- [n] mini.hues Generate configurable color scheme
   - [*] => use catppuccin/nvim
-- [*] mini.icons         Icon provider
-- [*] mini.indentscope   Visualize and work with indent scope
-- [n] mini.map           Window with buffer text overview
+
+- [*] mini.icons Icon provider
+
+- [*] mini.indentscope Visualize and work with indent scope
+
+- [n] mini.map Window with buffer text overview
   - [*] => not wanted
+
 - [n] mini.notify        Show notifications
   - [*] => use built-in `vim.notify`
-- [n] mini.starter       Start screen
+
+- [n] mini.starter Start screen
   - [*] => start screens are awkward
+
 - [n] mini.statusline    Statusline
-- [*] mini.statuscolumn  Statuscolumn
-- [n] mini.tabline       Tabline
+
+- [*] mini.statuscolumn Statuscolumn
+
+- [n] mini.tabline Tabline
   - [*] => use native
+
 - [*] mini.trailspace    Trailspace (highlight and remove)
-- [n] mini.doc           Generate Neovim help files
+
+- [n] mini.doc Generate Neovim help files
   - [*] => not needed
-- [n] mini.fuzzy         Fuzzy matching
+
+- [n] mini.fuzzy Fuzzy matching
   - [*] => use Snacks picker's matcher
-- [n] mini.test          Test Neovim plugins
+
+- [n] mini.test Test Neovim plugins
   - [*] => not needed
 
- Proposed keybind plan
+### Proposed keybind plan
 
- +----------------------+----------------------------------------------------------------------------+
- | Module               | Proposed mappings / behavior                                               |
- +----------------------+----------------------------------------------------------------------------+
- | mini.ai              | Keep a/i and existing ae/ie whole-buffer object. Change next/last to aN,   |
- |                      | iN, aL, iL so Neovim 0.12+ an/in remain available. Disable g[/g] edge      |
- |                      | mappings so built-in tag navigation is preserved.                          |
- +----------------------+----------------------------------------------------------------------------+
- | Native commenting    | Replaced mini.comment with Neovim's built-in gc/gcc and preserved the      |
- |                      | legacy \\ line/visual mappings.                                            |
- +----------------------+----------------------------------------------------------------------------+
- | mini.completion      | Keep <C-Space>, <C-f>, and <C-b>. Disable default <A-Space> because TODO   |
- |                      | prohibits Alt mappings.                                                    |
- +----------------------+----------------------------------------------------------------------------+
- | mini.keymap /        | Integrate rather than letting snippets overwrite your current insert       |
- | mini.snippets /      | mappings: <C-j> completion-next -> snippet-expand -> pair-aware newline;   |
- | mini.pairs           | <C-k> completion-prev -> snippet-prev -> current split-line fallback;      |
- |                      | <C-l> accept completion -> snippet-next -> cursor-right; <C-h> remains     |
- |                      | pair-aware backspace; <C-c> stops a snippet session.                       |
- +----------------------+----------------------------------------------------------------------------+
- | mini.move            | No Alt mappings. Visual H/J/K/L move the selection. Normal <C--> moves the |
- |                      | line down and <C-=> moves it up, preserving your old unimpaired mappings.  |
- |                      | Disable normal horizontal line movement initially.                         |
- +----------------------+----------------------------------------------------------------------------+
- | Wansmer/treesj       | Replace mini.splitjoin and use gS to toggle split/join.                    |
- +----------------------+----------------------------------------------------------------------------+
- | mini.surround        | Consider removing gs or ys if only one gets used in Normal mode.           |
- +----------------------+----------------------------------------------------------------------------+
- | mini.bracketed       | Enable buffer b, conflict x, diagnostic d, jump j, location l, quickfix q, |
- |                      | and Tree-sitter node n. Comments use [\ / ]\ and [| / ]|. Disable file,    |
- |                      | indent, oldfile, undo, window, and yank targets.                           |
- +----------------------+----------------------------------------------------------------------------+
- | mini.indentscope     | Keep ii, ai, [i, and ]i.                                                   |
- +----------------------+----------------------------------------------------------------------------+
- | mini.bufremove       | Keep <leader>w and <leader>W, matching the old vim-bbye mappings.          |
- +----------------------+----------------------------------------------------------------------------+
- | mini.sessions        | Use <leader>xs to select/read                                              |
- +----------------------+----------------------------------------------------------------------------+
+```text
 
-# Neovim migration TODO
+  +----------------------+----------------------------------------------------------------------------+
+  | Module               | Proposed mappings / behavior                                               |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.ai              | Keep a/i and existing ae/ie whole-buffer object. Change next/last to aN,   |
+  |                      | iN, aL, iL so Neovim 0.12+ an/in remain available. Disable g[/g] edge      |
+  |                      | mappings so built-in tag navigation is preserved.                          |
+  +----------------------+----------------------------------------------------------------------------+
+  | Native commenting    | Replaced mini.comment with Neovim's built-in gc/gcc and preserved the      |
+  |                      | legacy \\ line/visual mappings.                                            |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.completion      | Keep <C-Space>, <C-f>, and <C-b>. Disable default <A-Space> because TODO   |
+  |                      | prohibits Alt mappings.                                                    |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.keymap /        | Integrate rather than letting snippets overwrite your current insert       |
+  | mini.snippets /      | mappings: <C-j> completion-next -> snippet-expand -> pair-aware newline;   |
+  | mini.pairs           | <C-k> completion-prev -> snippet-prev -> current split-line fallback;      |
+  |                      | <C-l> accept completion -> snippet-next -> cursor-right; <C-h> remains     |
+  |                      | pair-aware backspace; <C-c> stops a snippet session.                       |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.move            | No Alt mappings. Visual H/J/K/L move the selection. Normal <C--> moves the |
+  |                      | line down and <C-=> moves it up, preserving your old unimpaired mappings.  |
+  |                      | Disable normal horizontal line movement initially.                         |
+  +----------------------+----------------------------------------------------------------------------+
+  | Wansmer/treesj       | Replace mini.splitjoin and use gS to toggle split/join.                    |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.surround        | Consider removing gs or ys if only one gets used in Normal mode.           |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.bracketed       | Enable buffer b, conflict x, diagnostic d, jump j, location l, quickfix q, |
+  |                      | and Tree-sitter node n. Comments use [\ / ]\ and [| / ]|. Disable file,    |
+  |                      | indent, oldfile, undo, window, and yank targets.                           |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.indentscope     | Keep ii, ai, [i, and ]i.                                                   |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.bufremove       | Keep <leader>w and <leader>W, matching the old vim-bbye mappings.          |
+  +----------------------+----------------------------------------------------------------------------+
+  | mini.sessions        | Use <leader>xs to select/read                                              |
+  +----------------------+----------------------------------------------------------------------------+
+```
 
-## Active work
+## Neovim migration TODO
 
-### Formatting and linting
+### Active work
+
+#### Formatting and linting
 
 - [ ] Add project-aware formatter/linter detection.
   - The idea is to inject via chezmoi repo data what auto formatters to enable into nvim data dir
   - Only autoformat if in a .git repo in the allow list
   - Always autoformat using normal detection if not in a git repo
 
-### Navigation parity
+#### Navigation parity
 
 - [ ] Audit `vim-unimpaired` behavior against `mini.bracketed`, `mini.move`, and custom toggles.
   - Check argument, buffer, file, tag, quickfix, location, conflict, and jump navigation.
@@ -271,7 +321,7 @@ n = no can't or won't use
   - New pickers inspect lists but do not toggle native list windows.
   - Implement directly with built-in `copen`/`cclose` and `lopen`/`lclose` if still wanted.
 
-### Editor behavior
+#### Editor behavior
 
 - [ ] Make trailing-whitespace handling follow EditorConfig.
   - Verify native EditorConfig support for `trim_trailing_whitespace`.
@@ -292,7 +342,7 @@ n = no can't or won't use
   - Support finding a character by Unicode name and inserting the glyph.
   - Preserve the old name/glyph display toggle if it remains useful.
 
-### Marks and symbols
+#### Marks and symbols
 
 - [x] Use Snacks for the marks picker and `guttermarks.nvim` for sign-column visualization, navigation, current-line toggles, and deletion.
 
@@ -302,7 +352,7 @@ n = no can't or won't use
   - If a sidebar is genuinely useful, evaluate Aerial as the Tagbar replacement.
   - Do not add another plugin solely for duplicate symbol search.
 
-### Visual structure
+#### Visual structure
 
 - [ ] Add rainbow delimiters.
   - Evaluate `rainbow-delimiters.nvim`.
@@ -313,7 +363,7 @@ n = no can't or won't use
   - [x] Restore fold mappings and add `nvim-origami` for fold UX.
   - Keep native Tree-sitter folds unless a concrete gap justifies `nvim-ufo`.
 
-### Language support
+#### Language support
 
 - [ ] Restore Clojure workflows not covered by `clojure_lsp`.
   - Restore Fireplace and Salve for REPL/project integration.
@@ -331,19 +381,16 @@ n = no can't or won't use
   - Detect Hugo templates in HTML and Markdown files.
   - Treat `*.mjml` as HTML unless dedicated MJML support is added.
 
-## Decide later
+### Decide later
 
 - [ ] Consider adding Snacks LSP pickers under `<Leader>` for definitions,
   declarations, references, implementations, type definitions,
   incoming calls, and outgoing calls.
-
 - [ ] Decide whether an in-editor test runner is still useful.
   - Old workflow used `vim-test`, Neoterm, and `<Leader>r...` mappings.
   - Choose a modern runner only after identifying the tests that should run inside Neovim.
-
 - [ ] Explore a picker-based replacement for Projectionist alternate-file navigation.
   - Prefer a Snacks/FZF picker source over restoring Projectionist.
-
 - [ ] Consider restoring thesaurus lookup.
 - [ ] Consider Ruby `ri` documentation lookup.
 - [ ] Add Ruby Bundler integration only if needed.
@@ -371,7 +418,7 @@ n = no can't or won't use
   - Main Git status, diff, log, commit, stage, and unstage workflows are covered.
   - Check whether Git-aware move, remove, edit, and blame commands still matter.
 
-## Intentionally omitted / no action
+### Intentionally omitted / no action
 
 - [x] Vim-repeat: rely on modern plugin repeat support.
 - [x] Airline tabline: intentionally omitted.
@@ -383,4 +430,3 @@ n = no can't or won't use
 - [x] Changelog macro: obsolete.
 - [x] Old terminal-mode escape/navigation mappings: no longer needed.
 - [x] Old `'`/`` ` `` mark-jump swap: obsolete.
-
