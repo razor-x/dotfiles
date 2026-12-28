@@ -17,6 +17,11 @@ ctrl-enter -> open action menu
 
 ## Mango
 
+- [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
+- [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
+  with a timestamped filename.
+  Show the filename in a notification on success and report capture failures.
+- [ ] Bind the media and hardware keys for volume, playback, and brightness.
 - [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
   Each shortcut should launch the app or toggle its existing window.
   Keep it above tiled windows, filling the work area and visible across tags.
