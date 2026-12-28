@@ -24,21 +24,23 @@ ctrl-enter -> open action menu
 
 ## Arch package migration
 
-Review the 88 remaining packages in `../archrc-rxrc/archutil.yml` one at a time.
-Check `../archrc/config/` and move retained packages to `next-*` and replaced
-or unneeded packages to `legacy-*` in `archutil.yml`.
+Review `../archrc-rxrc/archutil.yml` one package at a time against `../archrc/config/`.
+Track retained packages in `next-*`.
+The old install command selects `main user gui`, not `next`,
+so a package can belong to both sets.
+Move a package to `legacy-*` only after verifying its replacement or deciding
+its functionality is no longer needed.
 
-- [ ] Desktop (8): verify how to hide the idle cursor in Mango before retiring `unclutter`.
-      Then review `darkman`, `xfce4-settings`, `gtk3`, `redshift`, `geoclue`,
-      `librsvg`, and `python-gobject`.
-- [ ] GUI applications (17): review the `graphical` group.
-- [ ] Fonts (12): compare with Noto and FiraCode Nerd Font.
-- [ ] Terminal and development (20): review `tools`, `terminal`, `neovim`,
+- [ ] Desktop: check whether Mango can hide the idle cursor like `unclutter`.
+      Then review the rest of `window-manager` and `xorg`.
+- [ ] GUI applications: review the `graphical` group.
+- [ ] Fonts: compare with Noto and FiraCode Nerd Font.
+- [ ] Terminal and development: review `core`, `tools`, `terminal`, `neovim`,
       `devel`, and `development`.
-- [ ] System and hardware (19): review power, Bluetooth, storage, firmware,
+- [ ] System and hardware: review power, Bluetooth, storage, firmware,
       graphics, and host-specific packages.
-- [ ] Printing and documents (6): review CUPS, HPLIP, TeX, and KindleGen.
-- [ ] Other (6): review `servers`, `build`, and `archutil`.
+- [ ] Printing and documents: review CUPS, HPLIP, TeX, and KindleGen.
+- [ ] Other: review `servers`, `build`, and `archutil`.
 
 ## Desktop secrets
 
