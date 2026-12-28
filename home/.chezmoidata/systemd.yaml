@@ -1,0 +1,9 @@
+---
+systemd:
+  # Move retired units from enable to disable instead of deleting them.
+  enable:
+    - atuin.service
+    - gh-auth.timer
+    - podman.socket
+    - ssh-agent.service
+  disable: []

@@ -29,6 +29,9 @@ managed home directory.
   trigger a `run_onchange` script on the next apply.
 - When removing a managed source outside an `exact_` directory, add its target
   path to `home/.chezmoiremove`.
+- When retiring an enabled systemd user unit, move its name from `enable` to
+  `disable` in `home/.chezmoidata/systemd.yaml`.
+  Keep it there so machines that skip updates still disable the unit.
 - Regenerate `bootstrap.sh` with `just generate`.
 
 ## Workflow

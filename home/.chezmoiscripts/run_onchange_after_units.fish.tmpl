@@ -1,0 +1,30 @@
+#!/usr/bin/env fish
+
+# {{ $dir := joinPath .chezmoi.sourceDir "dot_config/systemd/user" -}}
+# {{- $hash := includeTemplate "user_env_hash" . -}}
+# {{- range glob (joinPath $dir "*") -}}
+#   {{- if not (stat .).isDir -}}
+#     {{- $hash = printf "%s%s%s" $hash . (include . | sha256sum) | sha256sum -}}
+#   {{- end -}}
+# {{- end -}}
+# hash: {{ $hash }}
+
+set --local units_to_enable \
+    {{ range .systemd.enable }} '{{ template "fish-quote" . }}' {{ end }}
+set --local units_to_disable \
+    {{ range .systemd.disable }} '{{ template "fish-quote" . }}' {{ end }}
+
+if not type --query systemctl
+    echo 'Cannot set up systemd user units: systemctl not found.' >&2
+    return 1
+end
+
+if set --query units_to_enable[1]
+    systemctl --user enable $units_to_enable
+    or return 1
+end
+
+if set --query units_to_disable[1]
+    systemctl --user disable $units_to_disable
+    or return 1
+end
