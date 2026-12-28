@@ -15,8 +15,22 @@ neovim bind ideas
 ctrl-enter -> open action menu
 <Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
 
+## GPG
+
+- [ ] Give each host its own GPG signing subkey, as with SSH keys.
+  Keep the primary secret key offline and install only the host's own secret subkey.
+  Verify that GitHub recognizes commits signed on each host and that a lost
+  host's subkey can be revoked without replacing the others.
+
+## Desktop secrets
+
+- [ ] Replace GNOME Keyring's Secret Service with `pass` and `pass-secret-service-bin`
+  to store each secret in a separate encrypted file and reuse `gpg-agent`.
+  Verify that Helium can store and retrieve credentials before switching.
+
 ## Mango
 
+- [ ] Rotate wallpapers automatically during the session.
 - [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
 - [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
   with a timestamped filename.
