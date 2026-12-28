@@ -16,9 +16,10 @@ managed home directory.
   `executable_`, and `symlink_`; follow neighboring files for the intended
   pattern.
 - Treat `*.tmpl` files as Go templates rendered by chezmoi.
-- For optional GUI applications, use `lookPath` in `home/.chezmoiignore`
-  to ignore each application's configuration when its executable is missing.
-  Check the executable rather than the hostname.
+- Gate GUI configuration as a group in `home/.chezmoiignore`.
+  On GUI hosts, assume applications are installed.
+  Keep executable checks out of application configs and check dependencies
+  at runtime in scripts.
 - In `home/.chezmoiscripts/`, assume tools are required unless explicitly optional.
   In Fish, check for tools at runtime with `type --query`.
   Fail if a required tool is missing and skip missing optional tools.
