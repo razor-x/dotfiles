@@ -3,6 +3,8 @@ systemd:
   # Move retired units from enable or optional to disable.
   enable:
     - atuin.service
+    - darkman.service
+    - geoclue-agent.service
     - gh-auth.timer
     - podman.socket
     - ssh-agent.service

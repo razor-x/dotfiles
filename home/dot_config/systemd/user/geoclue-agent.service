@@ -1,0 +1,12 @@
+[Unit]
+Description=GeoClue authorization agent
+Before=darkman.service
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.GeoClue2.DemoAgent
+ExecStart=/usr/lib/geoclue-2.0/demos/agent
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
