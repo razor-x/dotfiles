@@ -60,7 +60,22 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 ## Mango
 
-- [ ] Rotate wallpapers automatically during the session.
+- [ ] Define an array of wallpaper mappings in chezmoi YAML.
+      Each entry maps a host, monitor, and orientation to one or more directories.
+      Allow monitors to share directories, as on Frigg.
+      Silently skip missing directories and search the remaining ones.
+      Fall back to `default.png` if no mapping matches or no usable images are found.
+- [x] Choose Swayimg's thumbnail gallery as the wallpaper picker.
+- [ ] Bind `Super+B` to select a random wallpaper and `Super+Shift+B` to open the picker.
+      In the gallery, use HJKL to navigate, Enter to select, and Escape to cancel.
+      Both shortcuts search the directories for the focused monitor's current orientation
+      and change only that monitor.
+- [ ] Remember the last selection separately for each monitor and orientation.
+      Restore it at login and when a monitor reconnects or rotates.
+      Fall back to `default.png` if there is no saved selection or it cannot be restored.
+      Do not rotate wallpapers automatically.
+- [ ] Bind `Super+T` to toggle light and dark mode with `darkman toggle`.
+- [ ] Bind `Super+Shift+T` to toggle Gammastep's color temperature adjustment with `SIGUSR1`.
 - [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
 - [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
       with a timestamped filename.
