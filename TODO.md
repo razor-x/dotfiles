@@ -28,6 +28,7 @@ Move a package to `legacy-*` only after verifying its replacement or deciding
 its functionality is no longer needed.
 
 - [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
+- [x] Enable Num Lock by default in Mango and on `tty1` through `tty6`.
 - [ ] Desktop: review the remaining packages in `window-manager` and `xorg`.
 - [ ] GUI applications: review the `graphical` group.
 - [ ] Fonts: compare with Noto and FiraCode Nerd Font.
