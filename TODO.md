@@ -15,6 +15,8 @@
 
 - [ ] Give each host its own GPG signing subkey, as with SSH keys.
       Keep the primary secret key offline and install only the host's own secret subkey.
+      Update the bootstrap instructions to transfer the subkey without writing
+      the exported key to a temporary file on either machine.
       Verify that GitHub recognizes commits signed on each host and that a lost
       host's subkey can be revoked without replacing the others.
 
