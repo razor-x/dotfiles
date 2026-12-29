@@ -35,6 +35,61 @@ Paths are relative to `repoRoot`, which can be absolute or relative to home
 (`.` means home). Later filenames override earlier paths; explicit Atlas
 `pulls.repo_config` options still win. No Lua fragments are executed.
 
+## mini.nvim
+
+The configuration uses individual mini.nvim modules.
+For mappings and commands, see [the Neovim help](doc/dotfiles.txt).
+
+✅ Used · 🔀 Alternative · ➖ Not relevant
+
+| Status | Module              | Purpose or alternative                  |
+| :----: | ------------------- | --------------------------------------- |
+|   ✅   | `mini.ai`           | Text objects                            |
+|   ✅   | `mini.basics`       | Editor defaults                         |
+|   ✅   | `mini.bracketed`    | Navigation with square brackets         |
+|   ✅   | `mini.bufremove`    | Buffer removal                          |
+|   ✅   | `mini.cmdline`      | Command-line editing                    |
+|   ✅   | `mini.completion`   | Completion and signature help           |
+|   ✅   | `mini.extra`        | Additional text objects                 |
+|   ✅   | `mini.icons`        | Icons                                   |
+|   ✅   | `mini.indentscope`  | Indentation scopes                      |
+|   ✅   | `mini.keymap`       | Multistep mappings                      |
+|   ✅   | `mini.move`         | Moving lines and selections             |
+|   ✅   | `mini.pairs`        | Automatic delimiter pairing             |
+|   ✅   | `mini.snippets`     | Snippet expansion                       |
+|   ✅   | `mini.statuscolumn` | Status column                           |
+|   ✅   | `mini.surround`     | Editing surrounding delimiters          |
+|   ✅   | `mini.trailspace`   | Trailing whitespace                     |
+|   ✅   | `mini.visits`       | File history alongside Harpoon          |
+|   🔀   | `mini.animate`      | Kitty or Neovide                        |
+|   🔀   | `mini.base16`       | Catppuccin                              |
+|   🔀   | `mini.clue`         | `which-key.nvim`                        |
+|   🔀   | `mini.colors`       | Catppuccin                              |
+|   🔀   | `mini.comment`      | Built-in commenting                     |
+|   🔀   | `mini.deps`         | `lazy.nvim`                             |
+|   🔀   | `mini.diff`         | `gitsigns.nvim`                         |
+|   🔀   | `mini.files`        | `oil.nvim` and Snacks explorer          |
+|   🔀   | `mini.fuzzy`        | Snacks picker's matcher                 |
+|   🔀   | `mini.git`          | Neogit                                  |
+|   🔀   | `mini.hipatterns`   | `nvim-colorizer.lua` for color previews |
+|   🔀   | `mini.hues`         | Catppuccin                              |
+|   🔀   | `mini.jump`         | Built-in character motions              |
+|   🔀   | `mini.jump2d`       | `flash.nvim`                            |
+|   🔀   | `mini.notify`       | `vim.notify`                            |
+|   🔀   | `mini.operators`    | Native operators and `substitute.nvim`  |
+|   🔀   | `mini.pick`         | Snacks picker                           |
+|   🔀   | `mini.sessions`     | `auto-session`                          |
+|   🔀   | `mini.splitjoin`    | `treesj`                                |
+|   🔀   | `mini.tabline`      | Built-in tab line                       |
+|   ➖   | `mini.align`        | Interactive text alignment              |
+|   ➖   | `mini.cursorword`   | Highlighting the word under the cursor  |
+|   ➖   | `mini.doc`          | Help file generation                    |
+|   ➖   | `mini.map`          | Buffer overview                         |
+|   ➖   | `mini.misc`         | Miscellaneous utilities                 |
+|   ➖   | `mini.starter`      | Start screen                            |
+|   ➖   | `mini.statusline`   | Status line                             |
+|   ➖   | `mini.test`         | Plugin testing                          |
+
 ## Architecture
 
 1. Every `plugins/*.lua` file must export a `LazySpec`.
