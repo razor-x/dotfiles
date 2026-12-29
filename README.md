@@ -35,6 +35,12 @@ bat (1)
 dotupg
 ```
 
+### Interactively set the location and time zone
+
+```
+$ set-location
+```
+
 ### Change to the source directory
 
 > [!IMPORTANT]

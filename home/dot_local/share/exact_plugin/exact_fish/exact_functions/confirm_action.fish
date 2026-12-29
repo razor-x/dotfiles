@@ -10,7 +10,8 @@ function confirm_action \
         set --function default_result 1
     end
 
-    read --prompt-str "$message $prompt " --nchars 1 confirm
+    read --function --prompt-str "$message $prompt " --nchars 1 confirm
+    or return 1
     echo
 
     switch "$confirm"
@@ -18,7 +19,7 @@ function confirm_action \
             return "$default_result"
         case Y y
             return 0
-        case N n
+        case '*'
             return 1
     end
 end
