@@ -9,13 +9,13 @@ output * bg ~/.local/share/wallpapers/default.png fill
 set $mod Mod4
 
 # Apps
-bindsym $mod+Return exec kitty
-bindsym $mod+r exec fuzzel
-bindsym $mod+c exec flameshot gui
+bindsym $mod+Return exec uwsm app -t service -- kitty
+bindsym $mod+r exec uwsm app -t service -- fuzzel
+bindsym $mod+c exec uwsm app -t service -- flameshot gui
 
 # Session
 bindsym $mod+F5 reload
-bindsym $mod+Ctrl+Shift+q exit
+bindsym $mod+Ctrl+Shift+q exec uwsm stop
 
 # Focus windows
 bindsym $mod+h focus left

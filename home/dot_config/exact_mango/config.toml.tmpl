@@ -9,15 +9,15 @@ is_named_scratchpad = 1
 
 [bind.default]
 # Apps
-"Super+Return" = "spawn,kitty"
-"Super+r" = "spawn,fuzzel"
-"Super+c" = "spawn,flameshot gui"
-"Super+v" = "toggle_named_scratchpad,^wiremix$,none,kitty --app-id wiremix --title Wiremix wiremix"
+"Super+Return" = "spawn,uwsm app -t service -- kitty"
+"Super+r" = "spawn,uwsm app -t service -- fuzzel"
+"Super+c" = "spawn,uwsm app -t service -- flameshot gui"
+"Super+v" = "toggle_named_scratchpad,^wiremix$,none,uwsm app -t service -- kitty --app-id wiremix --title Wiremix wiremix"
 
 # Session
-"Super+grave" = "spawn,loginctl lock-session"
+"Super+grave" = "spawn,loginctl lock-session $XDG_SESSION_ID"
 "Super+F5" = "reload_config"
-"Super+Ctrl+Shift+q" = "quit"
+"Super+Ctrl+Shift+q" = "spawn,uwsm stop"
 
 # Focus windows
 "Super+h" = "focusdir,left"

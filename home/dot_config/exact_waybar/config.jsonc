@@ -13,6 +13,6 @@
   },
   "wireplumber": {
     "format-muted": "Muted",
-    "on-click": "mmsg dispatch 'toggle_named_scratchpad,^wiremix$,none,kitty --app-id wiremix --title Wiremix wiremix'"
+    "on-click": "mmsg dispatch 'toggle_named_scratchpad,^wiremix$,none,uwsm app -t service -- kitty --app-id wiremix --title Wiremix wiremix'"
   }
 }

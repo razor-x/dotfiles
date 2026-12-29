@@ -60,7 +60,7 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 ## Mango
 
-- [ ] Retire `env-exec` and its man page once UWSM covers its remaining uses.
+- [ ] Retire `env-exec` and its man page only after the X11 setup stops using it.
       Verify that apps launched from Mango and Fuzzel with `uwsm app -t service`
       pick up `environment.d` changes after `systemctl --user daemon-reload`
       without restarting Mango, and that new windows still get focus.
