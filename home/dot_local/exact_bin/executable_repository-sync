@@ -8,7 +8,8 @@ function sync_repo --inherit-variable _flag_https \
     mkdir --parents (path dirname "$repo")
     or return "$status"
 
-    if not git -C "$repo" rev-parse --git-dir >/dev/null 2>&1
+    set --function root (git -C "$repo" rev-parse --show-toplevel 2>/dev/null)
+    if test -z "$root"; or not test "$repo" -ef "$root"
         git -c url.https://github.com/.insteadOf=git@github.com: \
             clone "$origin" "$repo"
         or return "$status"
