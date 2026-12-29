@@ -1,17 +1,26 @@
 #!/usr/bin/env fish
 
-argparse --max-args 0 https -- $argv
+argparse --max-args 0 -- $argv
 or exit 1
 
-function sync_repo --inherit-variable _flag_https \
-    --argument-names repo origin base
+set --global github_ssh_status
+function github_ssh_available
+    if not set --query github_ssh_status[1]
+        ssh -T -o BatchMode=yes -o ConnectTimeout=5 git@github.com &>/dev/null
+        set --global github_ssh_status $status
+    end
+    test "$github_ssh_status" -eq 1
+end
+
+function sync_repo --argument-names repo origin base
     mkdir --parents (path dirname "$repo")
     or return "$status"
 
     set --function root (git -C "$repo" rev-parse --show-toplevel 2>/dev/null)
     if test -z "$root"; or not test "$repo" -ef "$root"
-        git -c url.https://github.com/.insteadOf=git@github.com: \
-            clone "$origin" "$repo"
+        set --function clone_url (string replace --regex -- \
+            '^git@github[.]com:' https://github.com/ "$origin")
+        git clone "$clone_url" "$repo"
         or return "$status"
     end
 
@@ -23,9 +32,13 @@ function sync_repo --inherit-variable _flag_https \
         set --append remotes "$remote"
 
         set --function url "$argv[2]"
-        if set --query _flag_https
-            set url (string replace --regex -- \
-                '^git@github[.]com:' https://github.com/ "$url")
+        if string match --quiet --regex \
+                '^git@github[.]com:(?<slug>.+)$' -- "$url"
+            and not git -C "$repo" config get --local \
+                --value='^(git@github[.]com:|ssh://git@github[.]com/)' \
+                "remote.$remote.url" >/dev/null
+            and not github_ssh_available
+            set url "https://github.com/$slug"
         end
         git -C "$repo" config --local --replace-all "remote.$remote.url" "$url"
         or return "$status"

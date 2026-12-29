@@ -88,6 +88,9 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
   - Neovim: `nvimrc.sh` strips the prefixes for standalone installs,
     while `tests/subs.lua` and `picker.lua` hardcode prefixed source paths under `home/dot_config/exact_nvim/`.
   - Evaluate replacing the custom sync logic in `pi-sync-dotfiles` with a scoped `chezmoi apply`.
+    Verify that sync removes stale extension files without deleting dependency files.
+    In an isolated test, the current cleanup deleted `node_modules/demo/index.d.ts`,
+    but the copy step skipped `node_modules` and never restored it.
     Copying skills verbatim preserves the unwanted prefixes.
     Nono blocks chezmoi's default state database, but applying `AGENTS.md`, local extensions,
     and local skills to a temporary destination worked with `--config /dev/null --config-format yaml`,

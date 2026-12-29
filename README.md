@@ -107,23 +107,21 @@ gh auth login --insecure-storage --git-protocol ssh --scopes workflow
 > you can use an authorized device that is already logged into GitHub
 > to upload the public key.
 
-From the trusted device, copy over the public key to the new machine
+On the trusted device, copy the public key from the new machine and add it to GitHub.
 
 ```console
-scp new-host:.ssh/id_ed25519.pub
+scp new-host:.ssh/id_ed25519.pub .
 gh ssh-key add id_ed25519.pub
 rm id_ed25519.pub
 ```
 
-### Update the remote to SSH
+### Switch repository remotes to SSH
 
-GitHub will not allow cloning a public repo over SSH unless the SSH key is attached to an account.
-Now that the new public key is added to GitHub, update the origin to use SSH
+After adding the public key to GitHub, run this on the new machine.
+If GitHub accepts the key, `repository-sync` switches the managed repositories to SSH.
 
 ```console
-cd ~/config/dotfiles &&
-  git remote set-url origin git@github.com:razor-x/dotfiles.git &&
-  git fetch
+repository-sync
 ```
 
 ### Import GPG key
