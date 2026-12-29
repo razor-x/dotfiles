@@ -23,8 +23,8 @@ so a package can belong to both sets.
 Move a package to `legacy-*` only after verifying its replacement or deciding
 its functionality is no longer needed.
 
-- [ ] Desktop: check whether Mango can hide the idle cursor like `unclutter`.
-      Then review the rest of `window-manager` and `xorg`.
+- [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
+- [ ] Desktop: review the remaining packages in `window-manager` and `xorg`.
 - [ ] GUI applications: review the `graphical` group.
 - [ ] Fonts: compare with Noto and FiraCode Nerd Font.
 - [ ] Terminal and development: review `core`, `tools`, `terminal`, `neovim`,
