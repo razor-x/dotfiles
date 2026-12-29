@@ -1,4 +1,4 @@
-# Bad actors
+# Remove files and directories that tools create outside XDG paths.
 .bash_history
 .bash_logout
 .cargo
