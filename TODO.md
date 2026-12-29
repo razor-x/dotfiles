@@ -60,6 +60,10 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 ## Mango
 
+- [ ] Retire `env-exec` and its man page once UWSM covers its remaining uses.
+      Verify that apps launched from Mango and Fuzzel with `uwsm app -t service`
+      pick up `environment.d` changes after `systemctl --user daemon-reload`
+      without restarting Mango, and that new windows still get focus.
 - [ ] Define an array of wallpaper mappings in chezmoi YAML.
       Each entry maps a host, monitor, and orientation to one or more directories.
       Allow monitors to share directories, as on Frigg.

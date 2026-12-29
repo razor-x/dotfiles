@@ -31,12 +31,12 @@ set --local units_to_disable \
 
 if type --query systemctl
     if set --query units_to_enable[1]
-        systemctl --user enable $units_to_enable
+        systemctl --user --no-reload enable $units_to_enable
         or return 1
     end
 
     for unit in $units_to_disable
-        set --local output (systemctl --user disable "$unit" 2>&1)
+        set --local output (systemctl --user --no-reload disable "$unit" 2>&1)
         or begin
             set --local state (systemctl --user is-enabled "$unit")
             if test "$state" = not-found
@@ -46,6 +46,9 @@ if type --query systemctl
             return 1
         end
     end
+
+    systemctl --user daemon-reload
+    or return 1
 else
     echo 'Cannot set up systemd user units: systemctl not found.' >&2
     return 1
