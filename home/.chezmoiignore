@@ -62,6 +62,12 @@
 
 # Optional GUI dependencies
 
+{{- if not (lookPath "fuzzel") }}
+
+.config/fuzzel
+.config/fuzzel/**
+{{- end }}
+
 {{- if not (lookPath "imv") }}
 
 .config/imv

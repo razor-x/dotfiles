@@ -1,12 +1,18 @@
 [global]
 cursor_hide_timeout = 5
 numlock_on = 1
+scratchpad_cross_monitor = 1
+
+[[rule.window_rule]]
+app_id = "^wiremix$"
+is_named_scratchpad = 1
 
 [bind.default]
 # Apps
 "Super+Return" = "spawn,kitty"
 "Super+r" = "spawn,fuzzel"
 "Super+c" = "spawn,flameshot gui"
+"Super+v" = "toggle_named_scratchpad,^wiremix$,none,kitty --app-id wiremix --title Wiremix wiremix"
 
 # Session
 "Super+grave" = "spawn,loginctl lock-session"
