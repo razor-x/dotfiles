@@ -1,26 +1,18 @@
 # TODO
 
-devel - github stars
+## Shell and development
 
-tui.fish
-
-broot
-man dotfiles
-
-add descriptions to neovim binds
-ensure all shadows neovim binds get alt bind, e.g., i_CTRL-K
-
-neovim bind ideas
-
-ctrl-enter -> open action menu
-<Leader><Leader> as a "ctrl-shift" kind of overload for less common actions
+- [ ] `devel` - GitHub stars
+- [ ] `tui.fish`
+- [ ] `broot`
+- [ ] `man dotfiles`
 
 ## GPG
 
 - [ ] Give each host its own GPG signing subkey, as with SSH keys.
-  Keep the primary secret key offline and install only the host's own secret subkey.
-  Verify that GitHub recognizes commits signed on each host and that a lost
-  host's subkey can be revoked without replacing the others.
+      Keep the primary secret key offline and install only the host's own secret subkey.
+      Verify that GitHub recognizes commits signed on each host and that a lost
+      host's subkey can be revoked without replacing the others.
 
 ## Arch package migration
 
@@ -64,20 +56,20 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 ## Desktop secrets
 
 - [ ] Replace GNOME Keyring's Secret Service with `pass` and `pass-secret-service-bin`
-  to store each secret in a separate encrypted file and reuse `gpg-agent`.
-  Verify that Helium can store and retrieve credentials before switching.
+      to store each secret in a separate encrypted file and reuse `gpg-agent`.
+      Verify that Helium can store and retrieve credentials before switching.
 
 ## Mango
 
 - [ ] Rotate wallpapers automatically during the session.
 - [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
 - [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
-  with a timestamped filename.
-  Show the filename in a notification on success and report capture failures.
+      with a timestamped filename.
+      Show the filename in a notification on success and report capture failures.
 - [ ] Bind the media and hardware keys for volume, playback, and brightness.
 - [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
-  Each shortcut should launch the app or toggle its existing window.
-  Keep it above tiled windows, filling the work area and visible across tags.
+      Each shortcut should launch the app or toggle its existing window.
+      Keep it above tiled windows, filling the work area and visible across tags.
   - `Super+E` - Discord
   - `Super+D` - Slack
   - `Super+I` - Gmail
@@ -86,9 +78,9 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 ## Chezmoi source paths
 
 - [ ] Find a way to remove stale files without making Pi and Neovim tooling translate `exact_` paths.
-  Chezmoi only removes unmanaged entries directly inside an `exact_` directory.
-  In a test, `exact_local/src/` retained a deleted `continue.ts`,
-  but `exact_local/exact_src/` removed it.
+      Chezmoi only removes unmanaged entries directly inside an `exact_` directory.
+      In a test, `exact_local/src/` retained a deleted `continue.ts`,
+      but `exact_local/exact_src/` removed it.
   - Pi: renaming `src/` and `src/lib/` would break relative TypeScript imports because chezmoi strips the prefixes on install.
     Compare two ways to clean up even temporary files deployed during development and never committed:
     - Template `home/.chezmoiremove` to list installed `src/**/*.ts` files missing from the source tree.
@@ -107,29 +99,54 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 ## Pi instructions
 
 - [ ] If template exclusions become hard to maintain, add a chezmoi option
-  to omit machine-specific conventions when rendering shared instructions.
-  Keep them enabled by default.
+      to omit machine-specific conventions when rendering shared instructions.
+      Keep them enabled by default.
 
 ## Pi skills
 
 - [ ] Verify that Pi and its plugins still discover and load all 17 local skills after the `exact_` renames.
-  In isolation, both `chezmoi apply` and the updated `pi-sync-dotfiles` preserved the installed paths.
-  Check for plugins that read source directories directly or expect directory names to match skill names.
-  Test `/skill:` completion and invocation after a fresh start and a live reload.
+      In isolation, both `chezmoi apply` and the updated `pi-sync-dotfiles` preserved the installed paths.
+      Check for plugins that read source directories directly or expect directory names to match skill names.
+      Test `/skill:` completion and invocation after a fresh start and a live reload.
 - [ ] `/skill:pr-split` - Compare reference skills for splitting a branch into reviewable PRs and verifying each one.
 - [ ] `/skill:pr-finish` - Clean up the working tree, validate changes, and prepare commits and a PR.
 - [ ] `/skill:repo-propagate` - Find and apply equivalent changes across repos.
 
-## open leaders
+## Neovim
 
-Current namespaces:
+### Keybindings
 
-- `<leader>c` - editor state and history
-- `<leader>d` - development
-- `<leader>f` - files and finding
-- `<leader>g` - Git and GitHub
-- `<leader>r` / `<leader>R` - Harpoon
-- `<leader>t` - reference and tooling
+#### Tasks
+
+- [ ] Add descriptions to keybindings.
+- [ ] Provide an alternative for each shadowed mapping, e.g., `i_CTRL-K`.
+- [ ] Map `<C-h>` to `<BS>` in the picker and FZF.
+- [ ] Remap Alt bindings in Snacks explorer and check other plugins for Alt bindings.
+      Reserve Alt for Kitty.
+
+#### Ideas
+
+- `<C-Enter>` - Open an action menu.
+- `<leader><leader>` - Use a second leader press like Ctrl+Shift for less common actions.
+
+#### Leader namespaces
+
+| Prefix                    | Namespace                |
+| ------------------------- | ------------------------ |
+| `<leader>c`               | Editor state and history |
+| `<leader>d`               | Development              |
+| `<leader>f`               | Files and finding        |
+| `<leader>g`               | Git and GitHub           |
+| `<leader>r` / `<leader>R` | Harpoon                  |
+| `<leader>t`               | Reference and tooling    |
+
+#### Open leader keys
+
+| Group     | Available keys after `<leader>` |
+| --------- | ------------------------------- |
+| Lowercase | `m` `v`                         |
+| Uppercase | `B` `C` `G` `M` `T` `V` `X`     |
+| Digits    | `0-9`                           |
 
 Open punctuation slots on the main keyboard (including shifted punctuation,
 not shifted digits such as `@`):
@@ -150,156 +167,146 @@ Already occupied: `<leader>:` (command-line history), `<leader>/` and
 `<leader><leader>;` is an alias for `<leader>:`, but `<leader>;` itself is open.
 The local leader is `'`; that does not occupy `<leader>'`.
 
-Currently open lowercase top-level leader keys:
+`<leader>O` is a trial alias for `<leader>o`.
+Keep both until the uppercase mapping proves comfortable.
 
-- `<leader>m`
-- `<leader>v`
+#### Ctrl mappings
 
-Open uppercase slots:
+| Key     | Decision | Action                                                                                               |
+| ------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| `<C-y>` | Keep     | Scroll up one line                                                                                   |
+| `<C-b>` | Remapped | Scroll down one line via `<C-e>`                                                                     |
+| `<C-e>` | Remapped | Mark actions                                                                                         |
+| `<C-f>` | Remapped | Fold actions                                                                                         |
+| `<C-g>` | Remapped | Toggle folds in Normal mode, picker actions in Insert mode, toggle Flash search in Command-line mode |
+| `<C-r>` | Remapped | Set a mark                                                                                           |
 
-- `B C G M T V X`
+#### Remapping ideas
 
-Digits `0-9` are also open.
+| Key       | Notes                                                                             |
+| --------- | --------------------------------------------------------------------------------- |
+| `Z`       | I almost always use something other than Backspace to delete text in Normal mode. |
+| `H` / `L` | Top and bottom of the screen rarely justify two home row keys.                    |
+| `C` / `D` | Convenient shortcuts for `c$` and `d$`.                                           |
+| `-`       | I rarely jump to the first nonblank character on the previous line.               |
+| `\|`      | Exact-column motion is mainly useful in macros and fixed-width text.              |
+| `:`       | Replace with register contents.                                                   |
+| `~`       | Toggling one character's case is less useful than the `g~` operator.              |
+| `X`       | Use for exchange since `dh` already deletes backward.                             |
+| `s`       | Use for Flash since `cl` covers the default.                                      |
+| `S`       | Restore the default mapping.                                                      |
+| `m` / `M` | Remap to move.                                                                    |
 
-`<leader>O` is a trial alias for `<leader>o`; keep both until the uppercase mapping proves comfortable.
+### Feature ideas
 
-neovim keys to consider remapping
+- [ ] Unicode name and glyph completion.
+- [ ] Rainbow coloring for nested delimiters.
+- [ ] Consider `quicker.nvim` for editing quickfix entries.
+      I prefer the native quickfix UI.
+- [ ] Run `rg` across the project and show matches in quickfix.
+- [ ] Find and replace across a project, all open files, or a directory.
 
-> will not remap
+### Migration
 
-`<C-y>` - precise upward viewport scrolling
+#### Active work
 
-> did remap
-
-`<C-b>` - precise downward viewport scrolling via `<C-e>`
-
-`<C-e>` - mark actions
-
-`<C-f>` - fold actions
-
-`<C-g>` - toggle folds in Normal mode; picker actions in Insert mode; toggle Flash search in Command-line mode
-
-`<C-r>` - set mark
-
-> rest
-
-Z - backspace in normal mode - almost always use something else to delete stuff in normal mode
-
-H & L - top / bottom of screen - rarely useful, prime home row keys
-
-C & D - change/delete to end of line are redundant with `c$`/`d$`, but convenient
-
-`-` - previous line at first nonblank is rarely useful
-
-| - exact-column motion is mainly useful in macros and fixed-width text
-
-: - will remap to register-replace
-~ - single-character case toggle is less useful than the `g~` operator
-X - exchange operator; default delete backward is redundant with `dh`
-
-s - Flash; default `s` is redundant with `cl`; restore default `S`
-m & M - will remap to "move"
-
-- Unicode name/glyph completion.
-- Rainbow/nested-delimiter coloring.
-- quicker.nvim maybe, really i just want the edit feature but the ui is not as nice as native
-
-neovim stuff
-
-- crtl-h needs to be <BS> in picker / fzf
-- plugin to run rg on project and show hits in quickfix
-- project wide find/replace (or on all open files, or folder).
-- nvim cannot have any alt binds. snacks explorer has them by default but they need to be remapped. will need to check any plugins for alt binds and remap
-
-## Neovim migration TODO
-
-### Active work
-
-#### Formatting and linting
+##### Formatting and linting
 
 - [ ] Add project-aware formatter/linter detection.
   - The idea is to inject via chezmoi repo data what auto formatters to enable into nvim data dir
   - Only autoformat if in a .git repo in the allow list
   - Always autoformat using normal detection if not in a git repo
 
-#### Navigation parity
+##### Navigation parity
 
 - [ ] Audit `vim-unimpaired` behavior against `mini.bracketed`, `mini.move`, and custom toggles.
+
   - Check argument, buffer, file, tag, quickfix, location, conflict, and jump navigation.
   - Check blank-line insertion and line-moving operations.
   - Check option toggles.
   - Restore only operations still used.
 
 - [ ] Restore quickfix/location-list toggles.
+
   - Old behavior: `<Leader>xx` toggled quickfix; `<Leader>xl` toggled location list.
   - New pickers inspect lists but do not toggle native list windows.
   - Implement directly with built-in `copen`/`cclose` and `lopen`/`lclose` if still wanted.
 
-#### Editor behavior
+##### Editor behavior
 
 - [ ] Make trailing-whitespace handling follow EditorConfig.
+
   - Verify native EditorConfig support for `trim_trailing_whitespace`.
   - Do not restore unconditional trim-on-save.
   - Keep `mini.trailspace` for visualization/manual trimming.
 
 - [ ] Restore project-local spellfiles.
+
   - Detect `.spellfile.utf-8.add` beside the current file.
   - Restore `:Mklocalspell`.
   - Preserve the old `$VIM_LANG` override for `spelllang` if it is still used.
   - Keep spell disabled in terminal buffers.
 
 - [ ] Verify Markdown frontmatter highlighting.
+
   - Test YAML frontmatter with Tree-sitter Markdown.
   - Add a minimal override only if highlighting is broken.
 
 - [ ] Restore Unicode name/glyph completion.
+
   - Support finding a character by Unicode name and inserting the glyph.
   - Preserve the old name/glyph display toggle if it remains useful.
 
-#### Marks and symbols
+##### Marks and symbols
 
 - [x] Use Snacks for the marks picker and `guttermarks.nvim` for sign-column visualization, navigation, current-line toggles, and deletion.
 
 - [ ] Decide whether a persistent symbol sidebar is needed.
+
   - First evaluate Snacks LSP symbols.
   - Check whether ctags-based symbols are still needed when no LSP is active.
   - If a sidebar is genuinely useful, evaluate Aerial as the Tagbar replacement.
   - Do not add another plugin solely for duplicate symbol search.
 
-#### Visual structure
+##### Visual structure
 
 - [ ] Add rainbow delimiters.
+
   - Evaluate `rainbow-delimiters.nvim`.
   - Preserve a global/buffer toggle consistent with existing `yo...`/`\o...` conventions.
 
 - [ ] Validate the Tree-sitter folding workflow.
+
   - Test fold accuracy, performance, persistence, and fold text.
   - [x] Restore fold mappings and add `nvim-origami` for fold UX.
   - Keep native Tree-sitter folds unless a concrete gap justifies `nvim-ufo`.
 
-#### Language support
+##### Language support
 
 - [ ] Restore Clojure workflows not covered by `clojure_lsp`.
+
   - Restore Fireplace and Salve for REPL/project integration.
   - Restore structural sexp editing and its regular-people mappings.
   - Verify whether clojure-lsp already covers formatting and diagnostics.
   - Restore cljfmt, Eastwood, or async omni only where LSP does not replace them.
 
 - [ ] Restore modern Haskell tooling.
+
   - Prefer Tree-sitter and Haskell Language Server over the old hdevtools/neco-ghc setup.
   - Add formatting or test integration only if needed.
 
 - [ ] Restore VimTeX.
 
 - [ ] Restore Hugo template and MJML filetype detection.
+
   - Detect Hugo templates in HTML and Markdown files.
   - Treat `*.mjml` as HTML unless dedicated MJML support is added.
 
-### Decide later
+#### Decide later
 
 - [ ] Consider adding Snacks LSP pickers under `<Leader>` for definitions,
-  declarations, references, implementations, type definitions,
-  incoming calls, and outgoing calls.
+      declarations, references, implementations, type definitions,
+      incoming calls, and outgoing calls.
 - [ ] Decide whether an in-editor test runner is still useful.
   - Old workflow used `vim-test`, Neoterm, and `<Leader>r...` mappings.
   - Choose a modern runner only after identifying the tests that should run inside Neovim.
@@ -322,12 +329,12 @@ neovim stuff
 - [ ] Decide whether a unified documentation lookup should replace `investigate.vim`.
   - Existing LSP, help, and man-page pickers cover parts of the workflow but not one combined lookup command.
 - [ ] Decide whether to remap `mini.ai`'s `an`/`in` and `al`/`il` to `aN`/`iN` and `aL`/`iL`,
-  and disable `g[`/`g]` to preserve native Neovim mappings.
+      and disable `g[`/`g]` to preserve native Neovim mappings.
 - [ ] Decide whether to keep both `gs` and `ys` for `mini.surround` in Normal mode.
 - [ ] Decide whether to bind `<Leader>xs` to `:AutoSession search` to select and restore a session.
 - [ ] Disable `mini.completion`'s default `<A-Space>` mapping for fallback completion.
 - [ ] Decide whether `<C-j>` should insert a pair-aware newline with `mini.pairs`
-  when there is no completion item or snippet tabstop to advance to.
+      when there is no completion item or snippet tabstop to advance to.
 - [ ] Finish configuring `mini.completion` and review insert-mode fuzzy completion parity.
   - Old FZF mappings completed lines, paths, and dictionary words.
   - The new config has native path completion but no explicit fuzzy line or dictionary completion.
@@ -339,7 +346,7 @@ neovim stuff
   - Main Git status, diff, log, commit, stage, and unstage workflows are covered.
   - Check whether Git-aware move, remove, edit, and blame commands still matter.
 
-### Intentionally omitted / no action
+#### Intentionally omitted / no action
 
 - [x] Vim-repeat: rely on modern plugin repeat support.
 - [x] Airline tabline: intentionally omitted.
