@@ -4,7 +4,7 @@ if status is-interactive
     # https://wiki.archlinux.org/title/GnuPG#Configure_pinentry_to_use_the_correct_TTY
     set --export GPG_TTY (tty)
     if type --query gpg-connect-agent
-        gpg-connect-agent updatestartuptty /bye >/dev/null
+        gpg-connect-agent --quiet updatestartuptty /bye >/dev/null
     end
 
     # Use simple fish prompt in Linux virtual console.
