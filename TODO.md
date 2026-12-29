@@ -45,14 +45,6 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 - [ ] Decide what closing the lid should do with and without an external monitor.
 - [ ] Configure suspend and verify that the session stays locked after resume.
 
-## GUI configuration and systemd user units
-
-- [ ] Update `AGENTS.md` to reflect that we check each GUI application separately.
-- [ ] Decide how to manage optional systemd user units when applications are installed or removed.
-      Review how `home/.chezmoiignore`, `home/.chezmoidata/systemd.yaml`,
-      and `home/.chezmoiscripts/run_onchange_after_units.fish.tmpl` decide which unit files to install and which units to enable.
-      Use a host with Mango but no Waybar as a test case.
-
 ## Desktop secrets
 
 - [ ] Replace GNOME Keyring's Secret Service with `pass` and `pass-secret-service-bin`

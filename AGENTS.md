@@ -18,10 +18,9 @@ managed home directory.
 - Preserve existing chezmoi source attributes such as `dot_`, `exact_`,
   `executable_`, and `symlink_`.
 - Treat `*.tmpl` files as Go templates rendered by chezmoi.
-- Gate GUI configuration as a group in `home/.chezmoiignore`.
-  On GUI hosts, assume applications are installed.
-  Keep executable checks out of application configs and check dependencies
-  at runtime in scripts.
+- Check each GUI application separately with `lookPath` in `home/.chezmoiignore`.
+  When only an integration is optional, check its executable in the template
+  that configures it.
 - In `home/.chezmoiscripts/`, assume tools are required unless explicitly optional.
   Fail if a required tool is missing and skip missing optional tools.
   At the top level of Fish scripts, group commands that need a tool inside
@@ -30,12 +29,16 @@ managed home directory.
   and `return 1`.
   Use early returns for script-wide preconditions.
   Fish functions can also return early when a tool is missing.
-  Reserve chezmoi's `lookPath` for optional tools whose installation should
-  trigger a `run_onchange` script on the next apply.
+  In scripts, reserve `lookPath` for optional tools whose installation or
+  removal should trigger `run_onchange` on the next apply.
 - When removing a managed source outside an `exact_` directory, add its target
   path to `home/.chezmoiremove`.
-- When retiring an enabled systemd user unit, move its name from `enable` to
-  `disable` in `home/.chezmoidata/systemd.yaml`.
+- Install systemd user units and drop-ins unconditionally.
+  In `home/.chezmoidata/systemd.yaml`, list required units under `enable` and
+  map each `optional` unit to the executables it needs.
+  On apply, enable an optional unit if all its executables are present and
+  disable it otherwise.
+  When retiring a unit, move its name from `enable` or `optional` to `disable`.
   Keep it there so machines that skip updates still disable the unit.
 - Regenerate `bootstrap.sh` with `just generate`.
 

@@ -1,14 +1,14 @@
 ---
 systemd:
-  # Move retired units from enable to disable instead of deleting them.
+  # Move retired units from enable or optional to disable.
   enable:
     - atuin.service
     - gh-auth.timer
     - podman.socket
     - ssh-agent.service
-  gui:
-    - lxqt-policykit-agent.service
-    - swaybg.service
-    - swayidle.service
-    - waybar.service
+  optional:
+    lxqt-policykit-agent.service: [mango, lxqt-policykit-agent]
+    swaybg.service: [mango, swaybg]
+    swayidle.service: [mango, swayidle, swaylock]
+    waybar.service: [mango, waybar]
   disable: []

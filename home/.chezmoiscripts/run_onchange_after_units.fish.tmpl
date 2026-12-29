@@ -9,16 +9,25 @@
 #     {{- $hash = printf "%s%s%s" $hash . (include . | sha256sum) | sha256sum -}}
 #   {{- end -}}
 # {{- end -}}
+# {{- $enable := .systemd.enable -}}
+# {{- $disable := .systemd.disable -}}
+# {{- range $unit, $commands := .systemd.optional -}}
+#   {{- $available := true -}}
+#   {{- range $commands -}}
+#     {{- $available = and $available (lookPath .) -}}
+#   {{- end -}}
+#   {{- if $available -}}
+#     {{- $enable = append $enable $unit -}}
+#   {{- else -}}
+#     {{- $disable = append $disable $unit -}}
+#   {{- end -}}
+# {{- end -}}
 # hash: {{ $hash }}
 
 set --local units_to_enable \
-    {{ range .systemd.enable }} '{{ template "fish-quote" . }}' {{ end }}
-# {{ if lookPath "mango" }}
-set --append units_to_enable \
-    {{ range .systemd.gui }} '{{ template "fish-quote" . }}' {{ end }}
-# {{ end }}
+    {{ range $enable }} '{{ template "fish-quote" . }}' {{ end }}
 set --local units_to_disable \
-    {{ range .systemd.disable }} '{{ template "fish-quote" . }}' {{ end }}
+    {{ range $disable }} '{{ template "fish-quote" . }}' {{ end }}
 
 if type --query systemctl
     if set --query units_to_enable[1]
@@ -26,9 +35,16 @@ if type --query systemctl
         or return 1
     end
 
-    if set --query units_to_disable[1]
-        systemctl --user disable $units_to_disable
-        or return 1
+    for unit in $units_to_disable
+        set --local output (systemctl --user disable "$unit" 2>&1)
+        or begin
+            set --local state (systemctl --user is-enabled "$unit")
+            if test "$state" = not-found
+                continue
+            end
+            printf '%s\n' $output >&2
+            return 1
+        end
     end
 else
     echo 'Cannot set up systemd user units: systemctl not found.' >&2

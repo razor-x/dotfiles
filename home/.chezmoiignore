@@ -72,16 +72,16 @@
 
 .config/mango
 .config/mango/**
-.config/waybar
-.config/waybar/**
-.config/systemd/user/lxqt-policykit-agent.service
-.config/systemd/user/swaybg.service
-.config/systemd/user/swayidle.service
-.config/systemd/user/waybar.service.d
 {{- end }}
 
 {{- if not (lookPath "sway") }}
 
 .config/sway
 .config/sway/**
+{{- end }}
+
+{{- if not (lookPath "waybar") }}
+
+.config/waybar
+.config/waybar/**
 {{- end }}
