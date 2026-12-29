@@ -6,6 +6,10 @@
 - [ ] `tui.fish`
 - [ ] `broot`
 - [ ] `man dotfiles`
+- [ ] Add `or return 1` guards to Fish scripts in `home/.chezmoiscripts/`
+      so chezmoi retries failed setup steps on the next apply.
+      In the Neovim script, stop if the lockfile backup fails.
+      Restore `.lazy-lock.json` before reporting a failed `Lazy! sync`.
 
 ## GPG
 
