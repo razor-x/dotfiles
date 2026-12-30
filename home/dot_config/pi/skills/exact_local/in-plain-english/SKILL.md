@@ -1,17 +1,16 @@
 ---
 name: in-plain-english
-description: Rewrite the last reply in natural language without losing technical detail.
+description: Explain the last reply briefly in plain English.
 disable-model-invocation: true
 ---
 
 Explain your last reply as you would to a knowledgeable colleague who hasn't seen the work.
-Rewrite it rather than summarizing it.
+Lead with the answer or the decision you need from the user.
+Say what happens and why it matters in a few sentences.
+If there are choices, give each one a short bullet with its consequence.
 
-Start with the answer to the original question.
-Name who or what does each thing, and explain how one step leads to the next.
-Replace vague labels and jargon with concrete descriptions.
-Keep precise technical terms, explaining them in context when needed.
-
-Check the rewrite against the original for missing details or changes in meaning.
-Preserve exact identifiers, commands, conditions, tradeoffs, and uncertainty.
+Keep only details that change the answer, the user's decision, or what they do next.
+Preserve any uncertainty that affects the answer.
+Use exact technical terms when the user needs them, and explain them in context.
+Stop once the user has enough to understand or act.
 Return only the rewritten reply.
