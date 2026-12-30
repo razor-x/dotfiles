@@ -14,7 +14,8 @@
 ## GPG
 
 - [ ] Give each host its own GPG signing subkey, as with SSH keys.
-      Keep the primary secret key offline and install only the host's own secret subkey.
+      Keep the primary secret key offline and install only the host's own signing subkey
+      and the encryption subkey it needs for `pass`.
       Update the bootstrap instructions to transfer the subkey without writing
       the exported key to a temporary file on either machine.
       Verify that GitHub recognizes commits signed on each host and that a lost
@@ -52,11 +53,37 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 - [ ] Decide what closing the lid should do with and without an external monitor.
 - [ ] Configure suspend and verify that the session stays locked after resume.
 
+## Sandbox credentials
+
+- [ ] Revisit credential access in nono now that the more urgent filesystem
+      restrictions are in place.
+      Audit which long-lived credentials Pi can extract from the environment,
+      files, agent sockets, and Secret Service, not just which it can use.
+- [ ] Let Pi perform authorized operations without exposing long-lived credentials.
+      Check nono's credential injection and network proxy support first.
+      Prefer agent sockets for signing and short-lived, scoped tokens for APIs.
+      For tools that need `pass`, evaluate running the tool outside the sandbox
+      behind a restricted interface or having a proxy authenticate approved requests.
+      Verify that Pi can complete each task without retrieving the underlying secret.
+
 ## Desktop secrets
 
 - [ ] Replace GNOME Keyring's Secret Service with `pass` and `pass-secret-service-bin`
       to store each secret in a separate encrypted file and reuse `gpg-agent`.
       Verify that Helium can store and retrieve credentials before switching.
+- [ ] Have `load_private_keys.fish` prompt once for the passphrase shared by the
+      separate GPG signing and encryption subkeys.
+      Use `gpg-preset-passphrase` to cache it for both subkeys in `gpg-agent`.
+      Store the SSH key passphrase in `pass` and supply it to `ssh-add` via `SSH_ASKPASS`.
+      Verify that signing, SSH authentication, and Secret Service access work
+      without another prompt while the keys are cached.
+- [ ] Once the new Secret Service works, grant direct access only to nono profiles
+      trusted to read the credentials it returns.
+      Keep Pi on the restricted interfaces above.
+      Check Firefox, Chrome, and GitHub CLI for settings that bypass the keyring.
+      Remove those settings where supported, including `--insecure-storage` from
+      the `gh auth login` instructions in `README.md`.
+      Verify that `gh` stores its token in the keyring rather than in plaintext.
 
 ## Mango
 
