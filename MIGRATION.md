@@ -5,7 +5,7 @@
 Mango is the primary compositor and Sway is the fallback.
 Keep packages, PAM, and system services in `../archrc/`.
 Keep application settings, keybindings, and systemd user services here.
-The X11 setup in `../archrc-rxrc/` and `../dotfiles-rxrc/` still runs on other hosts.
+Keep the X11 setup working on hosts that haven't migrated yet.
 
 For work without a live desktop, start with [Mango shortcuts](#shortcuts) or
 [terminal and development](#terminal-and-development).
@@ -27,27 +27,36 @@ Set View > Scale Display > Never in virt-manager to avoid blurry text.
       Remove it from `../archrc/config/21-virtualization.sh` only after the test passes.
       Expect one upright cursor aligned with the click target.
 
-## Arch package migration
+## Arch packages and services
 
-Review the remaining packages in `../archrc-rxrc/archutil.yml` in batches.
-Agree on each batch before editing either repo.
-Declare direct requirements in `../archrc/config/` and track retained packages
-in `next-*`, including those installed through dependencies.
-Move a package to `legacy-*` only after verifying its replacement or deciding
-its functionality is no longer needed.
+Agree on each package batch before editing either repo.
+Declare direct requirements in `../archrc/config/` and leave the X11 package sets unchanged.
+Retire a package only after verifying its replacement or deciding it is no longer needed.
 
-The old install command selects `main user gui`, not `next`.
-Share categories between sets rather than moving packages out of the original sets.
-Compare each of the nine original sets against `97dadb2:archutil.yml` in `../archrc-rxrc/`.
-Check all package name counts against the pre-edit file, including both `mesa` entries.
-Only `next` membership should change.
-
-### Deferred decisions
+### Packages
 
 - [ ] Decide whether to install Calibre, GIMP, and Inkscape.
 - [ ] Review `google-chrome`, `mcomix`, and `viewnior` after the replacement
       tests in [GUI applications](#gui-applications).
 - [ ] Review the remaining system packages during [physical hardware](#physical-hardware) setup.
+
+### System services
+
+- [ ] Decide whether to enable `fstrim.timer` for periodic TRIM.
+      Verify that the target storage supports discard.
+- [ ] Decide whether to keep `Storage=none` in `coredump.conf` to prevent
+      persistent storage of core dumps.
+
+### Networking
+
+- [ ] Test Wi-Fi on first boot and after suspend.
+      Verify that iwd reconnects and systemd-networkd obtains an address and DNS servers.
+      The old setup let iwd configure the network itself.
+- [ ] Decide whether to keep `DNSOverTLS=opportunistic` and `DNSSEC=off` in systemd-resolved.
+      Check that DNS still works after resume without restarting the resolver.
+- [ ] Decide which hosts need Tailscale.
+      Install `tailscale` and enable `tailscaled.service` on those hosts.
+      Verify split DNS through the systemd-resolved stub with both tailnet and public names.
 
 ## Application configuration
 
@@ -65,6 +74,8 @@ in `home/.chezmoidata/systemd.yaml`.
       Test a fresh checkout and a push against a local LFS remote.
 - [ ] Verify rootless Podman, Compose, and Docker clients on a new host.
       Check subordinate UID and GID ranges and access to the existing user `podman.socket`.
+      Decide whether unqualified image names should still resolve to `docker.io`
+      or whether to require fully qualified names.
 
 ### Desktop
 
@@ -79,6 +90,11 @@ in `home/.chezmoidata/systemd.yaml`.
       Keep the package excluded from aconfmgr and Paru updates.
 - [ ] Choose desktop fonts and Fontconfig fallbacks that also work before the
       manual Windows font install.
+- [ ] Decide whether to keep `~/.config/user-dirs.dirs` pointing downloads to
+      `~/downloads` and all other XDG user directories to `$HOME`.
+      Check the browser and file picker on a fresh login.
+- [ ] Choose a GTK theme, icons, font, and font rendering settings.
+      Check that GTK applications follow Darkman in both light and dark mode.
 - [ ] Review Fuzzel's appearance and keyboard navigation.
       Launch a `Terminal=true` desktop entry with `Super+R` and verify that
       `home/dot_config/exact_fuzzel/fuzzel.ini` runs it in Kitty through UWSM.
@@ -95,8 +111,9 @@ in `home/.chezmoidata/systemd.yaml`.
 ### GUI applications
 
 - [ ] Decide which installer owns `~/.config/mimeapps.list` before changing defaults.
-      `../dotfiles-rxrc/manifest.js` installs `../dotfiles-rxrc/config/mimeapps.list`.
-      Preserve the Firefox HTTP and HTTPS handlers and avoid competing writes.
+      The X11 installer writes `firefox.desktop` for both `x-scheme-handler/http`
+      and `x-scheme-handler/https`.
+      Preserve both handlers and avoid competing writes.
 - [ ] Decide whether Transmission downloads should continue after logout.
       Compare the old `transmission-gtk --minimized` user unit with the system
       `transmission-daemon.service` from `transmission-cli`.
@@ -111,6 +128,9 @@ in `home/.chezmoidata/systemd.yaml`.
       Test CBZ and CBR files before retiring `mcomix`.
 - [ ] Test Swayimg as a standalone viewer, including navigation and opening images
       from the file manager, before retiring `viewnior`.
+      `home/dot_config/exact_yazi/yazi.toml.tmpl` uses imv to open folders.
+      Test opening a folder in Swayimg and copying an image or its path to the
+      Wayland clipboard before retiring the imv bindings that use `xclip`.
 - [ ] Review mpv's playback settings and hardware decoding.
       Make mpv the default video player once MIME ownership is settled.
 - [ ] Test VLC as a backup player and check which codecs and output plugins it needs.
@@ -146,20 +166,22 @@ Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
       Mount the root, home, and EFI filesystems as needed and use the installed
       user's checkpoints rather than root's data directory.
       Local checkpoints cover configuration mistakes, not disk failure.
-- [ ] Before retiring `../archrc-private/`, verify that no legacy installs still
-      need it via `../archrc-rxrc/manifest.js` and `package.json`.
-      Keep WireGuard configuration private and separate from boot provisioning.
 
 ## Manual setup
 
 - [ ] Document how to install private SSH aliases manually on each host.
 - [ ] Document how to install the WireGuard configuration and keys manually on the laptop.
+      Keep them private and separate from boot provisioning.
 
 ## Physical hardware
 
 Configure each physical host when it is available for testing.
 Keep drivers and system power settings in `../archrc/` and Mango settings and keybindings here.
 
+- [ ] Enable the GUI for each graphical host in `../archrc/config/00-env.sh`
+      before applying the configuration.
+      Only `minto` and `anny` currently set `has_gui=true`.
+      Otherwise `config/50-gui.sh` disables `greetd` and skips the desktop packages.
 - [ ] Review `efibootmgr` when setting up UEFI and systemd-boot.
       `../archrc/provision.sh` currently uses `bootctl install`.
 - [ ] Configure LVM and LUKS in `../archrc/` for physical hosts.
@@ -172,12 +194,24 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 - [ ] Evaluate `tlp` on a laptop after checking suspend and peripheral behavior
       on battery and AC power.
 - [ ] Set up monitor profiles for the built-in display and external monitors.
+      Place the portrait monitor to the left of the primary display on Freyja
+      and to the right on Frigg.
+      Both use clockwise rotation.
 - [ ] Check which inputs and outputs PipeWire and WirePlumber select at login
       and after reconnecting a headset.
+- [ ] Check Escape, Caps Lock, Ctrl, Alt, and Super on each keyboard under Wayland.
+      The MateBook has a hardware database rule, but other hosts used XKB remaps.
+      Avoid remapping keys twice.
+- [ ] Test ZSA Oryx web flashing and live training as a regular user.
+      Check whether the keyboard still needs custom udev rules or `plugdev` membership.
 - [ ] Test both brightness keys and `Super+F4` to disable and re-enable the touchpad.
+      Decide whether to keep Gungnir's clickfinger behavior with tap-to-click
+      and horizontal scrolling disabled.
 - [ ] Verify that each mouse wheel tilt switches exactly one tab with and without
       the mouse's onboard shortcuts enabled.
 - [ ] Decide what closing the lid should do with and without an external monitor.
+- [ ] Decide whether the power button should still suspend the system and whether
+      Gungnir should suspend automatically at 5% charge or less while discharging.
 - [ ] Configure suspend and verify that the session stays locked after resume.
 
 ### CPU and graphics (last)
@@ -185,8 +219,6 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 - [ ] Select `intel-ucode` or `amd-ucode` for each physical CPU and verify early loading.
       Leave microcode updates to the host in VMs.
 - [ ] Check whether to declare `mesa` explicitly rather than relying on GUI dependencies.
-      Preserve both legacy declarations in the `bumblebee` and `vmware` categories or
-      their migrated equivalents.
 - [ ] Choose `intel-media-driver` or `libva-intel-driver` by Intel GPU generation.
       Verify hardware video decoding on the target device.
 - [ ] Check GPU support before selecting `nvidia-open` and `nvidia-utils`.
@@ -201,8 +233,6 @@ Use `uwsm app -t service --` for application launches.
       `environment.d` changes without restarting Mango or existing services.
       Check that `home/.chezmoiscripts/run_onchange_after_units.fish.tmpl` runs
       `systemctl --user daemon-reload` once per change.
-- [ ] Retire `env-exec` and its man page only after `../awesome-copycats/rc.lua.template`
-      stops calling it on X11.
 
 ### Shortcuts
 
@@ -225,7 +255,10 @@ Use `uwsm app -t service --` for application launches.
 
 - [ ] Define an array of wallpaper mappings in chezmoi YAML.
       Each entry maps a host, monitor, and orientation to one or more directories.
-      Allow monitors to share directories, as on Frigg.
+      On Frigg, both monitors share `~/wallpaper/frigg/`.
+      Freyja uses `~/wallpaper/freyja/` for landscape and `~/wallpaper/freyja/vert/`
+      for portrait.
+      Gungnir and Mjolnir use `~/wallpaper/gungnir/`.
       Silently skip missing directories and search the remaining ones.
       Fall back to `default.png` if no mapping matches or no usable images are found.
 - [ ] Bind `Super+B` to select a random wallpaper and `Super+Shift+B` to open
@@ -244,12 +277,25 @@ Use `uwsm app -t service --` for application launches.
 ### Web app scratchpads
 
 - [ ] Recreate Awesome's dropdowns as named scratchpads using `helium-browser --app`.
-      Use the URLs in `../awesome-copycats/rc.lua.template` and the Wiremix rule
-      as a reference for Mango's named scratchpads.
+      Use the Wiremix rule as a reference for Mango's named scratchpads.
       Check each app's actual Wayland app ID or title before writing its rule.
       Each shortcut should launch the app or toggle its existing window.
       Keep it above tiled windows, filling the work area and visible across tags.
-  - `Super+E` - Discord
-  - `Super+D` - Slack
-  - `Super+I` - Gmail
-  - `Super+S` - YouTube Music
+  - `Super+E` - [Discord](https://discord.com/app)
+  - `Super+D` - Slack (use the workspace URL)
+  - `Super+I` - [Gmail](https://mail.google.com)
+  - `Super+S` - [YouTube Music](https://music.youtube.com)
+
+## Final cutover
+
+- [ ] Stop cloning `config/archrc-rxrc` through `home/.chezmoidata/repository.yaml`
+      once it is no longer needed for day-to-day work.
+- [ ] Decide whether to keep publishing a separate Codespaces configuration to
+      `razor-x/codespaces-dotfiles`.
+      If so, move the publishing workflow before archiving the old dotfiles repo.
+- [ ] Retire `env-exec` and its man page only after no Awesome session uses it
+      to launch Kitty or Neovide.
+- [ ] After the last X11 host migrates, review the Aura helpers and the
+      `xsecurelock.conf` exception in `home/.chezmoiignore` for removal.
+- [ ] Before retiring `../archrc-private/`, verify that no legacy installer still
+      depends on it for boot, network, Samba, or nginx configuration.
