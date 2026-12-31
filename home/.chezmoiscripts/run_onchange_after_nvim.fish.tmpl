@@ -16,12 +16,24 @@ if type --query nvim
     # https://github.com/folke/lazy.nvim/pull/2127
     # https://github.com/folke/lazy.nvim/issues/1279
     set --function tmp (mktemp --suffix '.json' 'lazy-lock.XXXXXX')
+    or return 1
     set --local lockfile '{{ $lockfile | includeTemplate "fish-quote" }}'
     cp "$lockfile" "$tmp"
+    or begin
+        rm --force "$tmp"
+        return 1
+    end
+
     nvim --headless '+Lazy! sync' +qall
+    set --local sync_status $status
     mv "$tmp" "$lockfile"
+    or return 1
+    if test "$sync_status" -ne 0
+        return "$sync_status"
+    end
 
     nvim --headless '+Lazy! restore' +qall
+    or return 1
     DOTFILES_NVIM_DOC_DIR='{{ $dir | includeTemplate "fish-quote" }}' \
         nvim --headless '+lua assert(vim.uv.chdir(vim.env.DOTFILES_NVIM_DOC_DIR)); vim.cmd.helptags(".")' +qall
 else

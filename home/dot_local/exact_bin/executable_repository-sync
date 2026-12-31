@@ -116,10 +116,13 @@ function sync_gita --argument-names manifest
     end
 
     set --function repos (json_field "$manifest" '.repos[]')
+    or return "$status"
     set --function group_names
     set --function group_paths
     for i in (seq (count $paths))
-        for group in (json_field "$repos[$i]" '(.groups // [])[]')
+        set --function repo_groups (json_field "$repos[$i]" '(.groups // [])[]')
+        or return "$status"
+        for group in $repo_groups
             owns_group "$group" $prefixes; or continue
             set --function name_index (contains --index -- "$paths[$i]" $registered_paths)
             if not set --query name_index[1]
@@ -145,20 +148,26 @@ function sync_manifest --argument-names file
     or return "$status"
 
     set --function root (json_field "$manifest" '.repoRoot')
+    or return "$status"
     if not string match --quiet -- '/*' "$root"
         set root "$HOME/$root"
     end
 
+    set --function repos (json_field "$manifest" '.repos[]')
+    or return "$status"
     set --function paths
-    for entry in (json_field "$manifest" '.repos[]')
+    for entry in $repos
         set --function relative (json_field "$entry" '.path // empty')
+        or return "$status"
         set --function origin (json_field "$entry" '.url // empty')
+        or return "$status"
         if test -z "$relative"; or test -z "$origin"; or string match --quiet -- '/*' "$relative"; or contains -- .. (string split / -- "$relative")
             printf 'repository-sync: invalid repo path or URL in %s\n' "$file" >&2
             return 1
         end
         set --function repo (path normalize -- "$root/$relative")
         set --function base (json_field "$entry" '.base // "origin"')
+        or return "$status"
         set --function remotes (json_field "$entry" '(.remotes // [])[] | .name, .url'); or return "$status"
         sync_repo "$repo" "$origin" "$base" $remotes
         or return "$status"

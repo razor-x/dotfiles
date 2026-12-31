@@ -11,8 +11,10 @@ set --local XDG_CONFIG_HOME "$HOME/.config"
 if type --query kitty; and type --query kitten
     set --local kitten_config_path "$XDG_CONFIG_HOME/kitty"
     mkdir --parents "$kitten_config_path"
+    or return 1
     set --local theme '{{ includeTemplate "theme" (merge (dict "app" "kitty") .) | includeTemplate "fish-quote" }}'
     kitten themes --dump "$theme" >"$kitten_config_path"/current-theme.conf
+    or return 1
     kitten themes --reload-in=all "$theme"
 else
     echo 'Cannot update Kitty theme: kitty or kitten not found.' >&2
