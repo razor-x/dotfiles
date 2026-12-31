@@ -68,10 +68,14 @@ in `home/.chezmoidata/systemd.yaml`.
 
 ### Desktop
 
+- [ ] Build `ttf-ms-win11` once and keep the package in `$XDG_DATA_HOME/archrc/packages/`
+      on the source host.
+      No private package repository is needed.
+- [ ] Decide where the destination host gets a trusted checksum or signing key.
 - [ ] Add `just install-ttf-ms-win11 <hostname>` in `../archrc/`.
-      Fetch the prebuilt package over SSH from `$XDG_DATA_HOME/archrc/packages/`
-      on the specified host, verify its checksum, and install or update it locally.
-      Document this required step for graphical hosts after SSH setup, not during provisioning.
+      Run it on the destination to fetch the package over SSH from the specified host,
+      verify it, and install or update it locally.
+      Document this required step for graphical hosts after SSH setup, not during bootstrap.
       Keep the package excluded from aconfmgr and Paru updates.
 - [ ] Choose desktop fonts and Fontconfig fallbacks that also work before the
       manual Windows font install.
@@ -115,7 +119,9 @@ in `home/.chezmoidata/systemd.yaml`.
 
 ## Arch boot configuration and recovery
 
-Keep hostname rules and shared boot templates in `../archrc/`.
+Keep hostname rules and the shared loader template in `../archrc/`.
+Generated boot files need neither host tags nor a private repository.
+`provision.sh` generates `fstab` from the mounted target filesystems.
 `config/20-system.sh` currently expects files named for the running host.
 On `gungnir`, `just check-config` stops because `config/files/etc/fstab.gungnir` is missing.
 Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
@@ -123,13 +129,14 @@ Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
 
 - [ ] Have `bootstrap.sh` copy the provisioned `fstab` to `current/fstab` and
       generate `current/arch.conf` from the shared template and root UUID.
-      Migrate existing hosts before removing their boot files from Git.
+      Verify each existing host's local copies before removing its boot files from Git.
 - [ ] Configure aconfmgr to deploy `/etc/fstab` and `/boot/loader/entries/arch.conf`
       exclusively from `current/` on every `just apply`.
       Fail if either file is missing instead of regenerating it or using a checkpoint.
       Leave `checkpoints/` untouched.
 - [ ] Add `just checkpoint-boot` to copy both files from `current/` into
-      `checkpoints/<timestamp>/` after manually verifying a successful boot.
+      `checkpoints/<timestamp>/`.
+      Run it manually after verifying a successful boot.
       Keep older checkpoints until explicitly deleted.
 - [ ] Add `just boot-checkpoints` to list available timestamps.
 - [ ] Add `just rollback-boot [timestamp]` to restore the selected checkpoint
@@ -142,6 +149,11 @@ Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
 - [ ] Before retiring `../archrc-private/`, verify that no legacy installs still
       need it via `../archrc-rxrc/manifest.js` and `package.json`.
       Keep WireGuard configuration private and separate from boot provisioning.
+
+## Manual setup
+
+- [ ] Document how to install private SSH aliases manually on each host.
+- [ ] Document how to install the WireGuard configuration and keys manually on the laptop.
 
 ## Physical hardware
 
