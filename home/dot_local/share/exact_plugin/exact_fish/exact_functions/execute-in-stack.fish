@@ -5,10 +5,10 @@ function execute-in-stack \
     set --function cmd (commandline | string collect)
 
     if set --query KITTY_PID; and type --query kitty; and test -n "$cmd"
-        commandline --replace ''
-
         kitty @ goto-layout stack
         or return "$status"
+
+        commandline --replace ''
         fish --interactive --command "$cmd"
         set --function result $status
         kitty @ last-used-layout

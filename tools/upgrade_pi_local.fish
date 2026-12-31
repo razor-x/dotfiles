@@ -18,15 +18,6 @@ or exit
 set --local pi_version (jq --exit-status --raw-output '.[0].version' "$pi_info")
 or exit
 
-curl \
-    --fail \
-    --silent \
-    --show-error \
-    --location \
-    "https://raw.githubusercontent.com/earendil-works/pi/v$pi_version/tsconfig.base.json" \
-    --output tsconfig.base.json
-or exit
-
 set --local typescript_version (curl \
     --fail \
     --silent \
@@ -74,6 +65,15 @@ jq --exit-status \
       | .devDependencies["typescript"] = $typescript_version
     ' \
     package.json >"$package_json"
+or exit
+
+curl \
+    --fail \
+    --silent \
+    --show-error \
+    --location \
+    "https://raw.githubusercontent.com/earendil-works/pi/v$pi_version/tsconfig.base.json" \
+    --output tsconfig.base.json
 or exit
 
 mv "$package_json" package.json

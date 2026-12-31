@@ -19,6 +19,5 @@ function zellij_scrollback \
     less -r +G --chop-long-lines "$zellij_scrollback"
     set --function result $status
     echo "$zellij_scrollback"
-    or return "$status"
     return "$result"
 end
