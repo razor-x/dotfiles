@@ -1,13 +1,48 @@
 # TODO
 
+## Wayland desktop
+
+Mango is the primary compositor and Sway is the fallback.
+Keep packages, PAM, and system services in `../archrc/`.
+Keep application settings, keybindings, and systemd user services here.
+The X11 setup in `../archrc-rxrc/` and `../dotfiles-rxrc/` still runs on other hosts.
+
+For work without a live desktop, start with [Mango shortcuts](#shortcuts) or
+[terminal and development](#terminal-and-development).
+
+### VM display
+
+Open `anny` with `just vm anny` in `../archrc/` using the same user's libvirt session.
+Keep VirGL acceleration enabled.
+Set View > Scale Display > Never in virt-manager to avoid blurry text.
+
+- [ ] Enable guest auto-resize in virt-manager and check whether the resolution follows
+      the window size.
+      Run `wlr-randr | rg 'current|preferred'` inside the guest before and after resizing.
+      The SPICE agent channel was connected, but wlroots support is unverified.
+- [ ] Once the host's `virglrenderer` includes
+      [the cursor fix](https://gitlab.freedesktop.org/virgl/virglrenderer/-/merge_requests/1611),
+      test a fresh guest session without `WLR_NO_HARDWARE_CURSORS`.
+      The workaround fixes the inverted cursor but leaves two cursors.
+      Remove it from `../archrc/config/21-virtualization.sh` only after the test passes.
+      Expect one upright cursor aligned with the click target.
+
 ## Shell and development
 
-- [ ] `devel` - GitHub stars
-- [ ] `tui.fish`
-- [ ] `broot`
-- [ ] `man dotfiles`
 - [ ] Find tools under `home/` that `just check-config` doesn't cover yet.
-      Add their native configuration checks where available.
+      Add their native configuration checks to `tools/check_configs.fish` where available.
+- [ ] Check the first chezmoi apply with no existing `environment.d` files.
+      In an isolated render, `home/.chezmoitemplates/user_env_hash` returned an
+      empty value and the systemd environment generator rejected `USER_ENV_HASH`.
+      Verify the first and second applies before changing the hash logic.
+
+### Needs clarification
+
+- [ ] Clarify what `devel` should do with GitHub stars.
+- [ ] Identify which `tui.fish` changes are still wanted beyond Paru support.
+- [ ] Clarify what remains for `broot` beyond the existing `br` function and
+      `run_onchange_after_broot.fish.tmpl`.
+- [ ] Identify what `man dotfiles` should cover beyond the section generated from `README.md`.
 
 ## GPG
 
@@ -21,80 +56,86 @@
 
 ## Arch package migration
 
-Review `../archrc-rxrc/archutil.yml` in batches against `../archrc/config/`.
-Preserve the package membership of each original install set.
-Track retained packages in `next-*`.
-The old install command selects `main user gui`, not `next`,
-so a package can belong to both sets.
+Review the remaining packages in `../archrc-rxrc/archutil.yml` in batches.
+Agree on each batch before editing either repo.
+Declare direct requirements in `../archrc/config/` and track retained packages
+in `next-*`, including those installed through dependencies.
 Move a package to `legacy-*` only after verifying its replacement or deciding
 its functionality is no longer needed.
 
-- [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
-- [x] Enable Num Lock by default in Mango and on `tty1` through `tty6`.
-- [x] Replace Redshift with Gammastep and start its tray indicator with Mango.
-- [ ] Verify that the Gammastep indicator appears in Waybar and that GeoClue
-      and Wayland color adjustment work in a live session.
-- [x] Replace `xbindkeys`, `xautomation`, and `acpilight` with Mango bindings,
-      `wtype`, and `brightnessctl`.
-- [x] Review the `graphical` group.
+The old install command selects `main user gui`, not `next`.
+Share categories between sets rather than moving packages out of the original sets.
+Compare each of the nine original sets against `97dadb2:archutil.yml` in `../archrc-rxrc/`.
+Check all package name counts against the pre-edit file, including both `mesa` entries.
+Only `next` membership should change.
+
+### Deferred decisions
+
 - [ ] Decide whether to install Calibre, GIMP, and Inkscape.
-- [x] Select the desktop fonts and keep `ttf-ms-win11` as a manual install.
-- [ ] Add `just install-ttf-ms-win11 <hostname>` in `../archrc/`.
-      Fetch the package over SSH from `$XDG_DATA_HOME/archrc/packages/` on the
-      specified host and install or update it locally.
-      Document this required step for graphical hosts after setting up SSH access.
-- [x] Terminal and development: review `tools`, `terminal`, `neovim`, `devel`,
-      and `development`.
-- [x] Keep `lvm2`, add `cryptsetup`, and retire `smbclient` and `sshfs`.
-- [x] Install `bluez` and `bluez-utils` and enable `bluetooth.service` when a
-      Bluetooth controller is detected.
-- [ ] System and hardware: review power, firmware, graphics, and host-specific packages.
-- [x] Keep TeX Live and Biber, enable CUPS socket activation, and retire KindleGen.
-- [x] Use browser PDF export and retire `cups-pdf` and `hplip`.
-- [x] Retire Nginx, Samba, and Mathematica.
-- [x] Keep `python-yaml` through `podman-compose` and `util-linux` through `base`.
+- [ ] Review `google-chrome`, `mcomix`, and `viewnior` after the replacement
+      tests in [GUI applications](#gui-applications).
+- [ ] Review the remaining system packages during [physical hardware](#physical-hardware) setup.
 
 ## Application configuration
 
-Review each application's defaults separately from package selection.
-As each batch adds applications, list any setup still worth reviewing here.
+Use `home/.chezmoiignore` to gate each GUI application's config independently.
+Install user unit definitions and drop-ins unconditionally and manage enablement
+in `home/.chezmoidata/systemd.yaml`.
 
 ### Terminal and development
 
-- [ ] Make the Fish package abbreviations and fuzzy install and remove commands
-      work with Paru on new hosts and Aura on legacy hosts.
+- [ ] Support Paru on new hosts without breaking Aura on legacy hosts.
+      Check the abbreviations in `tui.fish` and the commands and previews in
+      `arch_package_fzf_install.fish` and `arch_package_fzf_remove.fish`.
+      Test each helper independently, including cancellation without a transaction.
 - [ ] Manage Git LFS filters in the global Git configuration.
       Test a fresh checkout and a push against a local LFS remote.
-- [ ] Verify rootless Podman and Docker compatibility on a new host.
+- [ ] Verify rootless Podman, Compose, and Docker clients on a new host.
+      Check subordinate UID and GID ranges and access to the existing user `podman.socket`.
 
 ### Desktop
 
-- [ ] Choose the default desktop fonts and configure Fontconfig fallbacks.
-- [ ] Review Fuzzel's appearance, keyboard navigation, and terminal launches.
+- [ ] Add `just install-ttf-ms-win11 <hostname>` in `../archrc/`.
+      Fetch the prebuilt package over SSH from `$XDG_DATA_HOME/archrc/packages/`
+      on the specified host, verify its checksum, and install or update it locally.
+      Document this required step for graphical hosts after SSH setup, not during provisioning.
+      Keep the package excluded from aconfmgr and Paru updates.
+- [ ] Choose desktop fonts and Fontconfig fallbacks that also work before the
+      manual Windows font install.
+- [ ] Review Fuzzel's appearance and keyboard navigation.
+      Launch a `Terminal=true` desktop entry with `Super+R` and verify that
+      `home/dot_config/exact_fuzzel/fuzzel.ini` runs it in Kitty through UWSM.
 - [ ] Review Mako's notification styling, timeouts, and actions.
 - [ ] Review Waybar's modules, styling, and behavior on multiple monitors.
-- [ ] Check Mango's XDG portal routing for Darkman, GTK, and wlroots.
-      Test automatic theme changes, file selection, and screen sharing.
-- [ ] Test Flameshot under Wayland, including region selection and clipboard copies.
+- [ ] Configure Mango's XDG portal routing: Darkman for Settings, GTK for file
+      selection, and wlroots for screenshots and screen sharing.
+      Verify the reported color scheme after `darkman toggle`, open a file picker,
+      and share a screen from a browser.
+- [ ] Test `Super+C` in Mango after configuring the portals.
+      Select a region in Flameshot and paste the image into another application.
 - [ ] Check whether Foot needs any configuration as a fallback terminal.
 
-### Applications
+### GUI applications
 
+- [ ] Decide which installer owns `~/.config/mimeapps.list` before changing defaults.
+      `../dotfiles-rxrc/manifest.js` installs `../dotfiles-rxrc/config/mimeapps.list`.
+      Preserve the Firefox HTTP and HTTPS handlers and avoid competing writes.
 - [ ] Decide whether Transmission downloads should continue after logout.
       Compare the old `transmission-gtk --minimized` user unit with the system
       `transmission-daemon.service` from `transmission-cli`.
       Review download directories, file ownership, magnet links, and `.torrent` files.
 - [ ] Review KeePassXC database access, auto-lock, and browser integration.
 - [ ] Review Firefox and Firefox Developer Edition profiles and browser defaults.
-- [ ] Review Helium's profile and verify its web app scratchpads before retiring `google-chrome`.
+- [ ] Review Helium's profile and test the [web app scratchpads](#web-app-scratchpads)
+      before retiring `google-chrome`.
 - [ ] Check Neovide's font, scaling, and launch from Yazi.
 - [ ] Review Foliate's reading preferences and EPUB association.
 - [ ] Review Zathura's theme, clipboard behavior, and document associations.
       Test CBZ and CBR files before retiring `mcomix`.
-- [ ] Review Swayimg's navigation and image associations before retiring `viewnior`.
+- [ ] Test Swayimg as a standalone viewer, including navigation and opening images
+      from the file manager, before retiring `viewnior`.
 - [ ] Review mpv's playback settings and hardware decoding.
-      Make mpv the default video player.
-      Preserve the browser defaults in `../dotfiles-rxrc/config/mimeapps.list`.
+      Make mpv the default video player once MIME ownership is settled.
 - [ ] Test VLC as a backup player and check which codecs and output plugins it needs.
 - [ ] Install Insync when configuring Google Drive synchronization.
       Review folder selection and whether to start it as a systemd user service.
@@ -102,6 +143,8 @@ As each batch adds applications, list any setup still worth reviewing here.
 ## Arch boot configuration and recovery
 
 Keep hostname rules and shared boot templates in `../archrc/`.
+`config/20-system.sh` currently expects files named for the running host.
+On `gungnir`, `just check-config` stops because `config/files/etc/fstab.gungnir` is missing.
 Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
 (default `~/.local/share/archrc/`), alongside `packages/`.
 
@@ -122,16 +165,27 @@ Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
 - [ ] Document and test offline recovery from the Arch ISO with `arch-chroot`.
       Mount the root, home, and EFI filesystems as needed and use the installed
       user's checkpoints rather than root's data directory.
+      Local checkpoints cover configuration mistakes, not disk failure.
+- [ ] Before retiring `../archrc-private/`, verify that no legacy installs still
+      need it via `../archrc-rxrc/manifest.js` and `package.json`.
+      Keep WireGuard configuration private and separate from boot provisioning.
 
 ## Physical hardware
 
 Configure each physical host when it is available for testing.
 Keep drivers and system power settings in `../archrc/` and Mango settings and keybindings here.
 
+- [ ] Review `efibootmgr` when setting up UEFI and systemd-boot.
+      `../archrc/provision.sh` currently uses `bootctl install`.
 - [ ] Configure LVM and LUKS in `../archrc/` for physical hosts.
+      The packages are selected, but the current loader template assumes an unencrypted root.
       Verify early boot unlocking and Num Lock at the passphrase prompt.
 - [ ] Test driverless printing with CUPS when a printer is available.
-- [ ] Configure the GPU drivers for each host.
+- [ ] Verify that a detected Bluetooth controller enables `bluetooth.service` and
+      that `bluetoothctl` can pair and reconnect a device.
+- [ ] Check whether the audio devices on Gungnir and Freyja still need `sof-firmware`.
+- [ ] Evaluate `tlp` on a laptop after checking suspend and peripheral behavior
+      on battery and AC power.
 - [ ] Set up monitor profiles for the built-in display and external monitors.
 - [ ] Check which inputs and outputs PipeWire and WirePlumber select at login
       and after reconnecting a headset.
@@ -140,6 +194,18 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
       the mouse's onboard shortcuts enabled.
 - [ ] Decide what closing the lid should do with and without an external monitor.
 - [ ] Configure suspend and verify that the session stays locked after resume.
+
+### CPU and graphics (last)
+
+- [ ] Select `intel-ucode` or `amd-ucode` for each physical CPU and verify early loading.
+      Leave microcode updates to the host in VMs.
+- [ ] Check whether to declare `mesa` explicitly rather than relying on GUI dependencies.
+      Preserve both legacy declarations in the `bumblebee` and `vmware` categories or
+      their migrated equivalents.
+- [ ] Choose `intel-media-driver` or `libva-intel-driver` by Intel GPU generation.
+      Verify hardware video decoding on the target device.
+- [ ] Check GPU support before selecting `nvidia-open` and `nvidia-utils`.
+      Verify Mango startup and external outputs on the target host.
 
 ## Sandbox credentials
 
@@ -175,36 +241,59 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 ## Mango
 
-- [ ] Retire `env-exec` and its man page only after the X11 setup stops using it.
-      Verify that apps launched from Mango and Fuzzel with `uwsm app -t service`
-      pick up `environment.d` changes after `systemctl --user daemon-reload`
-      without restarting Mango, and that new windows still get focus.
+Edit `home/dot_config/exact_mango/config.toml.tmpl` for Mango bindings.
+Use `uwsm app -t service --` for application launches.
+
+- [ ] Verify that new apps launched through UWSM from Mango and Fuzzel pick up
+      `environment.d` changes without restarting Mango or existing services.
+      Check that `home/.chezmoiscripts/run_onchange_after_units.fish.tmpl` runs
+      `systemctl --user daemon-reload` once per change.
+- [ ] Retire `env-exec` and its man page only after `../awesome-copycats/rc.lua.template`
+      stops calling it on X11.
+
+### Shortcuts
+
+- [ ] Bind the hardware volume, mute, and playback keys.
+      Verify volume changes in Waybar and playback controls with an active player.
+- [ ] Bind `Super+T` to `darkman toggle` and check that the Settings portal follows it.
+      Decide how automatic changes should interact with the Fish `theme` command.
+      Keep Darkman and Gammastep on GeoClue's static location from `set-location`.
+- [ ] Bind `Super+Shift+T` to toggle Gammastep via `SIGUSR1`.
+      Signal only the main process of `gammastep-indicator.service` because it
+      starts Gammastep and relays the signal to it.
+      Leave `gammastep.service` disabled to avoid two instances.
+      Verify that a single press toggles the tray state once.
+- [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
+- [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
+      with a timestamped filename.
+      Show the filename in a notification on success and report capture failures.
+
+### Wallpapers
+
 - [ ] Define an array of wallpaper mappings in chezmoi YAML.
       Each entry maps a host, monitor, and orientation to one or more directories.
       Allow monitors to share directories, as on Frigg.
       Silently skip missing directories and search the remaining ones.
       Fall back to `default.png` if no mapping matches or no usable images are found.
-- [x] Choose Swayimg's thumbnail gallery as the wallpaper picker.
-- [ ] Bind `Super+B` to select a random wallpaper and `Super+Shift+B` to open the picker.
+- [ ] Bind `Super+B` to select a random wallpaper and `Super+Shift+B` to open
+      Swayimg's thumbnail gallery.
       In the gallery, use HJKL to navigate, Enter to select, and Escape to cancel.
       Both shortcuts search the directories for the focused monitor's current orientation
       and change only that monitor.
-- [ ] Remember the last selection separately for each monitor and orientation.
+- [ ] Use `swaybg` to display the last selection for each monitor and orientation.
       Restore it at login and when a monitor reconnects or rotates.
       Fall back to `default.png` if there is no saved selection or it cannot be restored.
       Do not rotate wallpapers automatically.
 - [ ] Have Swaylock show each monitor's current wallpaper when the screen locks.
       Use the same selection as swaybg for that monitor and orientation.
       Fall back to `default.png` if the image is unavailable.
-- [ ] Bind `Super+T` to toggle light and dark mode with `darkman toggle`.
-- [ ] Bind `Super+Shift+T` to toggle Gammastep's color temperature adjustment with `SIGUSR1`.
-- [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
-- [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
-      with a timestamped filename.
-      Show the filename in a notification on success and report capture failures.
-- [x] Bind the brightness keys, `Super+F4` for the touchpad, and mouse wheel tilt for tabs.
-- [ ] Bind the media keys for volume and playback.
-- [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
+
+### Web app scratchpads
+
+- [ ] Recreate Awesome's dropdowns as named scratchpads using `helium-browser --app`.
+      Use the URLs in `../awesome-copycats/rc.lua.template` and the Wiremix rule
+      as a reference for Mango's named scratchpads.
+      Check each app's actual Wayland app ID or title before writing its rule.
       Each shortcut should launch the app or toggle its existing window.
       Keep it above tiled windows, filling the work area and visible across tags.
   - `Super+E` - Discord
