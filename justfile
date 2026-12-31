@@ -1,4 +1,5 @@
 ncu_version := "23.1.1"
+pi_extensions := "home/dot_config/pi/extensions/exact_local"
 
 default: apply
 
@@ -68,10 +69,10 @@ upgrade-pi-extensions:
     npm update
 
 format-pi:
-    npm --prefix home/dot_config/pi/extensions/exact_local run format
+    npm --prefix {{ pi_extensions }} run format
 
 check-pi:
-    npm --prefix home/dot_config/pi/extensions/exact_local run check
+    npm --prefix {{ pi_extensions }} run check
 
 format-nvim:
     stylua home/dot_config/exact_nvim
@@ -107,7 +108,9 @@ format:
       $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
       home/dot_local/exact_bin
 
-check:
+check: check-static check-config test
+
+check-static:
     MISE_OVERRIDE_CONFIG_FILENAMES=_mise.toml mise --cd home/dot_config/exact_mise fmt --check
     just --fmt --check
     cljfmt check $(git ls-files '*.clj')
@@ -128,8 +131,15 @@ check:
     shellcheck \
       $(shfmt --find home/dot_local/exact_bin) \
       $(git ls-files 'home/dot_local/exact_bin/*.sh.tmpl')
+    npm --prefix {{ pi_extensions }} run typecheck
+    npm --prefix {{ pi_extensions }} run lint
+
+check-config:
+    ./tools/check_configs.fish
+
+test:
     fd --type f --extension lua . home/dot_config/exact_nvim/tests \
       --exec nvim --clean --headless -l {}
-    npm --prefix home/dot_config/pi/extensions/exact_local run check
+    npm --prefix {{ pi_extensions }} run test
     fd --type f --glob 'test*.py' \
       --exec python -m unittest discover --start-directory {//} --pattern {/} --verbose

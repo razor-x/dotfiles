@@ -66,6 +66,10 @@ managed home directory.
    kind of change; follow that convention and location. `tools/` is not a
    catch-all test directory, and existing ad hoc tests do not establish a
    convention for unrelated components.
+1. When adding a tool, add its native configuration check to `just check-config`
+   if the tool provides one.
+   Validate the rendered configuration from this checkout and report skips
+   for optional tools that aren't installed.
 1. While working in Pi, Neovim, or `tools`, use the matching focused recipes:
    `just format-pi` / `check-pi`, `format-nvim` / `check-nvim`, or
    `format-tools` / `check-tools`.

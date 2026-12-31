@@ -6,6 +6,8 @@
 - [ ] `tui.fish`
 - [ ] `broot`
 - [ ] `man dotfiles`
+- [ ] Find tools under `home/` that `just check-config` doesn't cover yet.
+      Add their native configuration checks where available.
 
 ## GPG
 
