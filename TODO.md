@@ -31,20 +31,28 @@ its functionality is no longer needed.
 
 - [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
 - [x] Enable Num Lock by default in Mango and on `tty1` through `tty6`.
-- [ ] Desktop: verify Gammastep before retiring Redshift and its GTK dependencies.
+- [x] Replace Redshift with Gammastep and start its tray indicator with Mango.
+- [ ] Verify that the Gammastep indicator appears in Waybar and that GeoClue
+      and Wayland color adjustment work in a live session.
 - [x] Replace `xbindkeys`, `xautomation`, and `acpilight` with Mango bindings,
       `wtype`, and `brightnessctl`.
 - [x] Review the `graphical` group.
 - [ ] Decide whether to install Calibre, GIMP, and Inkscape.
-- [ ] Fonts: compare `fonts` and `fonts-manual` with Noto and FiraCode Nerd Font.
+- [x] Select the desktop fonts and keep `ttf-ms-win11` as a manual install.
+- [ ] Add `just install-ttf-ms-win11 <hostname>` in `../archrc/`.
+      Fetch the package over SSH from `$XDG_DATA_HOME/archrc/packages/` on the
+      specified host and install or update it locally.
+      Document this required step for graphical hosts after setting up SSH access.
 - [x] Terminal and development: review `tools`, `terminal`, `neovim`, `devel`,
       and `development`.
-- [ ] System and hardware: review power, Bluetooth, storage, firmware,
-      graphics, and host-specific packages.
+- [x] Keep `lvm2`, add `cryptsetup`, and retire `smbclient` and `sshfs`.
+- [x] Install `bluez` and `bluez-utils` and enable `bluetooth.service` when a
+      Bluetooth controller is detected.
+- [ ] System and hardware: review power, firmware, graphics, and host-specific packages.
 - [x] Keep TeX Live and Biber, enable CUPS socket activation, and retire KindleGen.
-- [ ] Test driverless printing with CUPS and decide whether to install `hplip` or `cups-pdf`.
+- [x] Use browser PDF export and retire `cups-pdf` and `hplip`.
 - [x] Retire Nginx, Samba, and Mathematica.
-- [ ] Review `python-yaml` for Archutil and `python-xdg` for the Gammastep indicator.
+- [x] Keep `python-yaml` through `podman-compose` and `util-linux` through `base`.
 
 ## Application configuration
 
@@ -61,6 +69,7 @@ As each batch adds applications, list any setup still worth reviewing here.
 
 ### Desktop
 
+- [ ] Choose the default desktop fonts and configure Fontconfig fallbacks.
 - [ ] Review Fuzzel's appearance, keyboard navigation, and terminal launches.
 - [ ] Review Mako's notification styling, timeouts, and actions.
 - [ ] Review Waybar's modules, styling, and behavior on multiple monitors.
@@ -90,11 +99,38 @@ As each batch adds applications, list any setup still worth reviewing here.
 - [ ] Install Insync when configuring Google Drive synchronization.
       Review folder selection and whether to start it as a systemd user service.
 
+## Arch boot configuration and recovery
+
+Keep hostname rules and shared boot templates in `../archrc/`.
+Store each host's boot files outside Git under `$XDG_DATA_HOME/archrc/`
+(default `~/.local/share/archrc/`), alongside `packages/`.
+
+- [ ] Have `bootstrap.sh` copy the provisioned `fstab` to `current/fstab` and
+      generate `current/arch.conf` from the shared template and root UUID.
+      Migrate existing hosts before removing their boot files from Git.
+- [ ] Configure aconfmgr to deploy `/etc/fstab` and `/boot/loader/entries/arch.conf`
+      exclusively from `current/` on every `just apply`.
+      Fail if either file is missing instead of regenerating it or using a checkpoint.
+      Leave `checkpoints/` untouched.
+- [ ] Add `just checkpoint-boot` to copy both files from `current/` into
+      `checkpoints/<timestamp>/` after manually verifying a successful boot.
+      Keep older checkpoints until explicitly deleted.
+- [ ] Add `just boot-checkpoints` to list available timestamps.
+- [ ] Add `just rollback-boot [timestamp]` to restore the selected checkpoint
+      to both `current/` and the installed system without a full `just apply`.
+      Default to the latest checkpoint.
+- [ ] Document and test offline recovery from the Arch ISO with `arch-chroot`.
+      Mount the root, home, and EFI filesystems as needed and use the installed
+      user's checkpoints rather than root's data directory.
+
 ## Physical hardware
 
 Configure each physical host when it is available for testing.
 Keep drivers and system power settings in `../archrc/` and Mango settings and keybindings here.
 
+- [ ] Configure LVM and LUKS in `../archrc/` for physical hosts.
+      Verify early boot unlocking and Num Lock at the passphrase prompt.
+- [ ] Test driverless printing with CUPS when a printer is available.
 - [ ] Configure the GPU drivers for each host.
 - [ ] Set up monitor profiles for the built-in display and external monitors.
 - [ ] Check which inputs and outputs PipeWire and WirePlumber select at login
