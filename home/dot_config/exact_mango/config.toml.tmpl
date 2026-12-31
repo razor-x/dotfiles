@@ -65,7 +65,17 @@ is_named_scratchpad = 1
 "Super+Ctrl+o" = "tagmon,next"
 "Super+Ctrl+Shift+o" = "tagmon,prev"
 
+"XF86MonBrightnessDown" = "spawn,brightnessctl --class=backlight set 10%-"
+"XF86MonBrightnessUp" = "spawn,brightnessctl --class=backlight set +10%"
+
+[bind.default.norepeat]
+"Super+F4" = "toggle_trackpad_enable"
+
 # Mouse
 [mousebind.default]
 "Super+btn_left" = "moveresize,curmove"
 "Super+btn_right" = "moveresize,curresize"
+
+[axisbind.default]
+"none+left" = "spawn,wtype -M ctrl -M shift -k Tab"
+"none+right" = "spawn,wtype -M ctrl -k Tab"

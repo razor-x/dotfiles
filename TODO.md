@@ -19,7 +19,8 @@
 
 ## Arch package migration
 
-Review `../archrc-rxrc/archutil.yml` one package at a time against `../archrc/config/`.
+Review `../archrc-rxrc/archutil.yml` in batches against `../archrc/config/`.
+Preserve the package membership of each original install set.
 Track retained packages in `next-*`.
 The old install command selects `main user gui`, not `next`,
 so a package can belong to both sets.
@@ -28,7 +29,9 @@ its functionality is no longer needed.
 
 - [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
 - [x] Enable Num Lock by default in Mango and on `tty1` through `tty6`.
-- [ ] Desktop: review the remaining packages in `window-manager` and `xorg`.
+- [ ] Desktop: verify Gammastep before retiring Redshift and its GTK dependencies.
+- [ ] Verify the laptop and mouse bindings on hardware before retiring
+      `xbindkeys` and `xautomation`.
 - [ ] GUI applications: review the `graphical` group.
 - [ ] Fonts: compare with Noto and FiraCode Nerd Font.
 - [ ] Terminal and development: review `core`, `tools`, `terminal`, `neovim`,
@@ -45,7 +48,9 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 - [ ] Configure the GPU drivers for each host.
 - [ ] Set up monitor profiles for the built-in display and external monitors.
-- [ ] Configure backlight control and test the brightness keys.
+- [ ] Test both brightness keys and `Super+F4` to disable and re-enable the touchpad.
+- [ ] Verify that each mouse wheel tilt switches exactly one tab with and without
+      the mouse's onboard shortcuts enabled.
 - [ ] Decide what closing the lid should do with and without an external monitor.
 - [ ] Configure suspend and verify that the session stays locked after resume.
 
@@ -110,7 +115,8 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 - [ ] Bind `Print` to save a full-screen PNG to `~/drive/screenshots/<hostname>/`
       with a timestamped filename.
       Show the filename in a notification on success and report capture failures.
-- [ ] Bind the media and hardware keys for volume, playback, and brightness.
+- [x] Bind the brightness keys, `Super+F4` for the touchpad, and mouse wheel tilt for tabs.
+- [ ] Bind the media keys for volume and playback.
 - [ ] Recreate Awesome's dropdowns as named scratchpads using Helium's `--app` mode.
       Each shortcut should launch the app or toggle its existing window.
       Keep it above tiled windows, filling the work area and visible across tags.
