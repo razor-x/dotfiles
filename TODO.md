@@ -36,13 +36,15 @@ its functionality is no longer needed.
       `wtype`, and `brightnessctl`.
 - [x] Review the `graphical` group.
 - [ ] Decide whether to install Calibre, GIMP, and Inkscape.
-- [ ] Fonts: compare with Noto and FiraCode Nerd Font.
-- [ ] Terminal and development: review `core`, `tools`, `terminal`, `neovim`,
-      `devel`, and `development`.
+- [ ] Fonts: compare `fonts` and `fonts-manual` with Noto and FiraCode Nerd Font.
+- [x] Terminal and development: review `tools`, `terminal`, `neovim`, `devel`,
+      and `development`.
 - [ ] System and hardware: review power, Bluetooth, storage, firmware,
       graphics, and host-specific packages.
-- [ ] Printing and documents: review CUPS, HPLIP, TeX, and KindleGen.
-- [ ] Other: review `servers`, `build`, and `archutil`.
+- [x] Keep TeX Live and Biber, enable CUPS socket activation, and retire KindleGen.
+- [ ] Test driverless printing with CUPS and decide whether to install `hplip` or `cups-pdf`.
+- [x] Retire Nginx, Samba, and Mathematica.
+- [ ] Review `python-yaml` for Archutil and `python-xdg` for the Gammastep indicator.
 
 ## Application configuration
 
