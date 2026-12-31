@@ -44,14 +44,49 @@ its functionality is no longer needed.
 - [ ] Printing and documents: review CUPS, HPLIP, TeX, and KindleGen.
 - [ ] Other: review `servers`, `build`, and `archutil`.
 
-## GUI applications
+## Application configuration
 
-- [ ] Make mpv the default video player and keep VLC as a backup.
+Review each application's defaults separately from package selection.
+As each batch adds applications, list any setup still worth reviewing here.
+
+### Terminal and development
+
+- [ ] Make the Fish package abbreviations and fuzzy install and remove commands
+      work with Paru on new hosts and Aura on legacy hosts.
+- [ ] Manage Git LFS filters in the global Git configuration.
+      Test a fresh checkout and a push against a local LFS remote.
+- [ ] Verify rootless Podman and Docker compatibility on a new host.
+
+### Desktop
+
+- [ ] Review Fuzzel's appearance, keyboard navigation, and terminal launches.
+- [ ] Review Mako's notification styling, timeouts, and actions.
+- [ ] Review Waybar's modules, styling, and behavior on multiple monitors.
+- [ ] Check Mango's XDG portal routing for Darkman, GTK, and wlroots.
+      Test automatic theme changes, file selection, and screen sharing.
+- [ ] Test Flameshot under Wayland, including region selection and clipboard copies.
+- [ ] Check whether Foot needs any configuration as a fallback terminal.
+
+### Applications
+
+- [ ] Decide whether Transmission downloads should continue after logout.
+      Compare the old `transmission-gtk --minimized` user unit with the system
+      `transmission-daemon.service` from `transmission-cli`.
+      Review download directories, file ownership, magnet links, and `.torrent` files.
+- [ ] Review KeePassXC database access, auto-lock, and browser integration.
+- [ ] Review Firefox and Firefox Developer Edition profiles and browser defaults.
+- [ ] Review Helium's profile and verify its web app scratchpads before retiring `google-chrome`.
+- [ ] Check Neovide's font, scaling, and launch from Yazi.
+- [ ] Review Foliate's reading preferences and EPUB association.
+- [ ] Review Zathura's theme, clipboard behavior, and document associations.
+      Test CBZ and CBR files before retiring `mcomix`.
+- [ ] Review Swayimg's navigation and image associations before retiring `viewnior`.
+- [ ] Review mpv's playback settings and hardware decoding.
+      Make mpv the default video player.
       Preserve the browser defaults in `../dotfiles-rxrc/config/mimeapps.list`.
-- [ ] Verify Helium's web app scratchpads before retiring `google-chrome`.
-- [ ] Test CBZ and CBR files in Zathura before retiring `mcomix`.
-- [ ] Test Swayimg as a standalone image viewer before retiring `viewnior`.
+- [ ] Test VLC as a backup player and check which codecs and output plugins it needs.
 - [ ] Install Insync when configuring Google Drive synchronization.
+      Review folder selection and whether to start it as a systemd user service.
 
 ## Physical hardware
 
@@ -60,6 +95,8 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
 
 - [ ] Configure the GPU drivers for each host.
 - [ ] Set up monitor profiles for the built-in display and external monitors.
+- [ ] Check which inputs and outputs PipeWire and WirePlumber select at login
+      and after reconnecting a headset.
 - [ ] Test both brightness keys and `Super+F4` to disable and re-enable the touchpad.
 - [ ] Verify that each mouse wheel tilt switches exactly one tab with and without
       the mouse's onboard shortcuts enabled.
