@@ -7,7 +7,7 @@
 
 {{- $name := index $theme .app | default (index $default .app) -}}
 
-{{- if eq $name "catppuccin" -}}
+{{- if and (kindIs "string" $name) (eq $name "catppuccin") -}}
   {{ includeTemplate "catppuccin" . }}
 {{- else if eq .app "atuin" -}}
   themes/{{ $name }}
@@ -22,7 +22,11 @@
 {{- else if eq .app "gitui" -}}
   themes/${{ $name }}
 {{- else if eq .app "kitty" -}}
-  {{ $name }}
+  {{- if kindIs "map" $name -}}
+    {{ index $name (includeTemplate "color-scheme" .) }}
+  {{- else -}}
+    {{ $name }}
+  {{- end -}}
 {{- else if eq .app "mise" -}}
   {{ $name }}
 {{- else if eq .app "neovim" -}}

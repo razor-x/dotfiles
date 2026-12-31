@@ -6,4 +6,5 @@ return {
   root_dir = vim.fs.dirname(source_dir),
   config_dir = vim.fs.joinpath(source_dir, "dot_config", "exact_nvim"),
   colorscheme = "{{ $colorscheme }}",
+  background = "{{ includeTemplate "color-scheme" . }}",
 }
