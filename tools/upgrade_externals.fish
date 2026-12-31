@@ -163,7 +163,9 @@ while read --local --delimiter \t externals target old_url old_sha256
         "$new_url"
     or exit
 
-    set --function checksum (string split ' ' -- (sha256sum "$download"))[1]
+    set --function digest (sha256sum "$download")
+    or exit
+    set --function checksum (string split ' ' -- "$digest")[1]
     or exit
 
     update_external "$externals" "$target" "$old_url" "$new_url" "$old_sha256" "$checksum"

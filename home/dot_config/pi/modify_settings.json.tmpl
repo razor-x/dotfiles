@@ -10,15 +10,18 @@ set theme '{{ includeTemplate "theme" (merge (dict "app" "pi") .) | includeTempl
 set packages '{{ $packages | toJson | includeTemplate "fish-quote" }}'
 
 set input (mktemp)
+or exit
 
 function cleanup --on-event fish_exit
     rm --force "$input"
 end
 
 cat >"$input"
+or exit
 
 if not test -s "$input"
     printf '{}\n' >"$input"
+    or exit
 end
 
 jq --argjson settings "$settings" --arg theme "$theme" --argjson packages "$packages" '

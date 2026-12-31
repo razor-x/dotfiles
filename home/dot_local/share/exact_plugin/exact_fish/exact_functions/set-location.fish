@@ -38,7 +38,7 @@ function set-location \
 
     fzf --prompt='City: ' --no-multi --delimiter=\t --with-nth=1,2 <"$cities" \
         | read --function --delimiter \t city timezone lat lon altitude
-    or return
+    string match --quiet --invert 0 $pipestatus; and return 1
     confirm_action "Set location to $city and time zone to $timezone?" y
     or return
 

@@ -49,7 +49,9 @@ function sync_repo --argument-names repo origin base
     end
 
     for remote in $remotes
-        git -C "$repo" config --local --unset-all "remote.$remote.gh-resolved" >/dev/null 2>&1
+        git -C "$repo" config --local --unset-all "remote.$remote.gh-resolved"
+        set --function unset_status $status
+        contains -- "$unset_status" 0 5; or return "$unset_status"
     end
 
     if string match --quiet -- '*/*' "$base"

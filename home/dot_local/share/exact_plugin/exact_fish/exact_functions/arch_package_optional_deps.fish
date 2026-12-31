@@ -12,4 +12,6 @@ function arch_package_optional_deps \
         }
       }
     '
+    or return "$status"
+    return "$pipestatus[1]"
 end

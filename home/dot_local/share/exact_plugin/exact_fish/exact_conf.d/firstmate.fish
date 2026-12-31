@@ -1,3 +1,5 @@
 if status is-interactive
-    mise exec -- firstmate init fish | source
+    set --local init "$(mise exec -- firstmate init fish)"
+    or return "$status"
+    printf %s "$init" | source
 end

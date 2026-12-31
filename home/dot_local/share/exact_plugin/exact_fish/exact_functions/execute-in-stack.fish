@@ -8,8 +8,12 @@ function execute-in-stack \
         commandline --replace ''
 
         kitty @ goto-layout stack
+        or return "$status"
         fish --interactive --command "$cmd"
+        set --function result $status
         kitty @ last-used-layout
+        or return "$status"
+        return "$result"
     else
         commandline --function execute
     end

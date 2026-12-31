@@ -7,14 +7,15 @@ set --local pi_info (mktemp)
 or exit
 set --local package_json (mktemp package.json.XXXXXX)
 or exit
-trap "rm --force $pi_info $package_json" EXIT
+trap (string join ' ' 'rm --force' \
+    (string escape -- "$pi_info" "$package_json")) EXIT
 
 npm view --json \
     @earendil-works/pi-coding-agent@latest \
     dependencies devDependencies engines version >"$pi_info"
 or exit
 
-set --local pi_version (jq --raw-output '.[0].version' "$pi_info")
+set --local pi_version (jq --exit-status --raw-output '.[0].version' "$pi_info")
 or exit
 
 curl \
@@ -32,22 +33,27 @@ set --local typescript_version (curl \
     --show-error \
     --location \
     "https://raw.githubusercontent.com/earendil-works/pi/v$pi_version/package.json" \
-    | jq --raw-output '.devDependencies.typescript')
+    | jq --exit-status --raw-output '.devDependencies.typescript')
+string match --quiet --invert 0 $pipestatus; and exit 1
+set --local node_types_version (jq --exit-status --raw-output \
+    '.[0].devDependencies["@types/node"]' "$pi_info")
 or exit
-set --local node_types_version (jq --raw-output '.[0].devDependencies["@types/node"]' "$pi_info")
+set --local typebox_version (jq --exit-status --raw-output \
+    '.[0].dependencies["typebox"]' "$pi_info")
 or exit
-set --local typebox_version (jq --raw-output '.[0].dependencies["typebox"]' "$pi_info")
+set --local agent_core_version (jq --exit-status --raw-output \
+    '.[0].dependencies["@earendil-works/pi-agent-core"]' "$pi_info")
 or exit
-set --local agent_core_version (jq --raw-output '.[0].dependencies["@earendil-works/pi-agent-core"]' "$pi_info")
+set --local ai_version (jq --exit-status --raw-output \
+    '.[0].dependencies["@earendil-works/pi-ai"]' "$pi_info")
 or exit
-set --local ai_version (jq --raw-output '.[0].dependencies["@earendil-works/pi-ai"]' "$pi_info")
+set --local tui_version (jq --exit-status --raw-output \
+    '.[0].dependencies["@earendil-works/pi-tui"]' "$pi_info")
 or exit
-set --local tui_version (jq --raw-output '.[0].dependencies["@earendil-works/pi-tui"]' "$pi_info")
-or exit
-set --local engines (jq --compact-output '.[0].engines' "$pi_info")
+set --local engines (jq --exit-status --compact-output '.[0].engines' "$pi_info")
 or exit
 
-jq \
+jq --exit-status \
     --arg pi_version "$pi_version" \
     --arg agent_core_version "$agent_core_version" \
     --arg ai_version "$ai_version" \
