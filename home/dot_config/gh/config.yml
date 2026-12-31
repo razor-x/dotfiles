@@ -1,0 +1,46 @@
+version: 1
+git_protocol: ssh
+aliases:
+  m: pr merge --merge --delete-branch
+  ma: pr merge --merge --delete-branch --auto
+  ms: pr merge --squash --delete-branch
+  msa: pr merge --squash --delete-branch --auto
+  mr: pr merge --rebase --delete-branch
+  mra: pr merge --rebase --delete-branch --auto
+  c: '!git push --quiet && gh pr create --fill "$@"'
+  cd: '!git push --quiet && gh pr create --fill --draft "$@"'
+  v: pr view
+  x: pr view --web
+  r: pr ready
+  s: pr checks
+  w: pr checks --watch
+  err: run view --log-failed
+  diff: pr diff
+  close: '!gh pr close "$(git branch --show-current)" "$@"'
+  dash: '!gh-dash "$@"'
+  d: '!gh-dash "$@"'
+  clone: repo clone
+  ver: workflow run version.yml --raw-field version="$1"
+  remote: |-
+    !f() {
+        if [ "$1" = add ] && [ "$#" -eq 3 ]; then
+            case "$3" in
+                *://*|git@*:*|/*) url="$3" ;;
+                */*) url=$(gh repo view "$3" --json sshUrl --jq .sshUrl) || return ;;
+                *) url="$3" ;;
+            esac
+            git remote add "$2" "$url" || return
+        else
+            git remote "$@" || return
+        fi
+
+        if git config --get remote.upstream.url >/dev/null; then
+            default=upstream
+        elif git config --get remote.origin.url >/dev/null; then
+            default=origin
+        else
+            return
+        fi
+
+        gh repo set-default "$default"
+    }; f "$@"
