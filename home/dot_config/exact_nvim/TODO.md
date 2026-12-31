@@ -1,8 +1,8 @@
-## Neovim TODO
+# Neovim TODO
 
-### Keybindings
+## Keybindings
 
-#### Tasks
+### Tasks
 
 - [ ] Add descriptions to keybindings.
 - [ ] Provide an alternative for each shadowed mapping, e.g., `i_CTRL-K`.

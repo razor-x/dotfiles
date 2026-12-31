@@ -37,7 +37,7 @@ dotupg
 
 ### Interactively set the location and time zone
 
-```
+```text
 $ set-location
 ```
 
