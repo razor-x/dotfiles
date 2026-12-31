@@ -91,6 +91,12 @@
 .config/sway/**
 {{- end }}
 
+{{- if not (lookPath "swaylock") }}
+
+.config/swaylock
+.config/swaylock/**
+{{- end }}
+
 {{- if not (lookPath "waybar") }}
 
 .config/waybar
