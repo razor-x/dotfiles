@@ -9,6 +9,7 @@ systemd:
     - podman.socket
     - ssh-agent.service
   optional:
+    gammastep-indicator.service: [mango, waybar, gammastep-indicator]
     lxqt-policykit-agent.service: [mango, lxqt-policykit-agent]
     swaybg.service: [mango, swaybg]
     swayidle.service: [mango, swayidle, swaylock]
