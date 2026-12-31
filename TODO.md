@@ -32,9 +32,10 @@ its functionality is no longer needed.
 - [x] Configure Mango to hide the idle cursor after five seconds like `unclutter`.
 - [x] Enable Num Lock by default in Mango and on `tty1` through `tty6`.
 - [ ] Desktop: verify Gammastep before retiring Redshift and its GTK dependencies.
-- [ ] Verify the laptop and mouse bindings on hardware before retiring
-      `xbindkeys` and `xautomation`.
-- [ ] GUI applications: review the `graphical` group.
+- [x] Replace `xbindkeys`, `xautomation`, and `acpilight` with Mango bindings,
+      `wtype`, and `brightnessctl`.
+- [x] Review the `graphical` group.
+- [ ] Decide whether to install Calibre, GIMP, and Inkscape.
 - [ ] Fonts: compare with Noto and FiraCode Nerd Font.
 - [ ] Terminal and development: review `core`, `tools`, `terminal`, `neovim`,
       `devel`, and `development`.
@@ -42,6 +43,15 @@ its functionality is no longer needed.
       graphics, and host-specific packages.
 - [ ] Printing and documents: review CUPS, HPLIP, TeX, and KindleGen.
 - [ ] Other: review `servers`, `build`, and `archutil`.
+
+## GUI applications
+
+- [ ] Make mpv the default video player and keep VLC as a backup.
+      Preserve the browser defaults in `../dotfiles-rxrc/config/mimeapps.list`.
+- [ ] Verify Helium's web app scratchpads before retiring `google-chrome`.
+- [ ] Test CBZ and CBR files in Zathura before retiring `mcomix`.
+- [ ] Test Swayimg as a standalone image viewer before retiring `viewnior`.
+- [ ] Install Insync when configuring Google Drive synchronization.
 
 ## Physical hardware
 
