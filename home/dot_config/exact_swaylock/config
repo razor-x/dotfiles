@@ -1,0 +1,1 @@
+image=:${XDG_DATA_HOME:-$HOME/.local/share}/wallpapers/default.png
