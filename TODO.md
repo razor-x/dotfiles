@@ -101,6 +101,9 @@ Keep drivers and system power settings in `../archrc/` and Mango settings and ke
       Restore it at login and when a monitor reconnects or rotates.
       Fall back to `default.png` if there is no saved selection or it cannot be restored.
       Do not rotate wallpapers automatically.
+- [ ] Have Swaylock show each monitor's current wallpaper when the screen locks.
+      Use the same selection as swaybg for that monitor and orientation.
+      Fall back to `default.png` if the image is unavailable.
 - [ ] Bind `Super+T` to toggle light and dark mode with `darkman toggle`.
 - [ ] Bind `Super+Shift+T` to toggle Gammastep's color temperature adjustment with `SIGUSR1`.
 - [ ] Bind `Super+Shift+Space` to cycle layouts in reverse.
