@@ -102,3 +102,9 @@
 .config/waybar
 .config/waybar/**
 {{- end }}
+
+{{- if not (lookPath "zathura") }}
+
+.config/zathura
+.config/zathura/**
+{{- end }}
