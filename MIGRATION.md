@@ -67,7 +67,7 @@ in `home/.chezmoidata/systemd.yaml`.
 ### Terminal and development
 
 - [ ] Support Paru on new hosts without breaking Aura on legacy hosts.
-      Check the abbreviations in `tui.fish` and the commands and previews in
+      Check the abbreviations in `smol.fish` and the commands and previews in
       `arch_package_fzf_install.fish` and `arch_package_fzf_remove.fish`.
       Test each helper independently, including cancellation without a transaction.
 - [ ] Manage Git LFS filters in the global Git configuration.

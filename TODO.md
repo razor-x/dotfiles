@@ -12,7 +12,7 @@
 ### Needs clarification
 
 - [ ] Clarify what `devel` should do with GitHub stars.
-- [ ] Identify which `tui.fish` changes are still wanted beyond Paru support.
+- [ ] Identify which `smol.fish` changes are still wanted beyond Paru support.
 - [ ] Clarify what remains for `broot` beyond the existing `br` function and
       `run_onchange_after_broot.fish.tmpl`.
 - [ ] Identify what `man dotfiles` should cover beyond the section generated from `README.md`.
