@@ -88,8 +88,9 @@ if status is-interactive
     abbr rec t-rec
 
     abbr m mise
+    abbr mm mise run --multi
     abbr j just
-    abbr jj z
+    abbr jj just --choose
 
     abbr h xh
 
