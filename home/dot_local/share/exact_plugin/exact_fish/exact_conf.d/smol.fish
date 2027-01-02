@@ -13,6 +13,7 @@ if status is-interactive
     if set --query VISUAL
         abbr e "$VISUAL"
     end
+    alias ee git_fzf_edit
 
     # list
     alias l 'eza -l'
