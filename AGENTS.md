@@ -92,8 +92,10 @@ managed home directory.
   standalone path in `init.lua`, where the generated `dotfiles` module may be
   absent.
 - Define Lua module helpers as `M` methods after the module's primary
-  declarations and before its return; use deferred callbacks when a table
-  declared earlier needs to call them.
+  declarations and before its return.
+  Follow the stepdown rule: put callers before their helpers and list helpers
+  at the same level in the order they are first called.
+  Use deferred callbacks when a table declared earlier needs to call them.
 - Update `doc/dotfiles.txt` with user-facing mapping changes. Treat
   `.lazy-lock.json` as pinned input and change it only for an explicit plugin
   upgrade.

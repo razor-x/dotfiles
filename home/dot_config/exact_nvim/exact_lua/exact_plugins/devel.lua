@@ -457,6 +457,11 @@ M.spec = {
     opts = {
       set_default_keymaps = false,
     },
+    config = function(_, opts)
+      local pi = require("pi-nvim")
+      pi.setup(opts)
+      require("config.pi").setup(pi)
+    end,
   },
   {
     "folke/trouble.nvim",
