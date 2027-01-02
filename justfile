@@ -1,3 +1,5 @@
+local_bin := "home/dot_local/exact_bin"
+local_libexec := "home/dot_local/exact_libexec"
 ncu_version := "23.1.1"
 pi_extensions := "home/dot_config/pi/extensions/exact_local"
 
@@ -11,6 +13,9 @@ apply:
 
 update:
     chezmoi update --apply --init
+
+repository-sync:
+    "$HOME/.local/libexec/repository-sync"
 
 watch:
     watchexec --watch $(chezmoi source-path) -- chezmoi apply --init --force --source {{ justfile_directory() }}
@@ -98,15 +103,15 @@ format:
     fish_indent --write \
       $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
       $(rg --files-with-matches --multiline \
-        '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
+        '\A#![^\n]*\bfish\b' {{ local_bin }} {{ local_libexec }})
     stylua $(git ls-files '*.lua')
     tombi format $(git ls-files '*.toml' ':!:**/modify_*' ':!:home/dot_config/exact_mise/**')
     rumdl check --fix $(git ls-files '*.md' ':!:**/skills/**')
     ruff format $(git ls-files '*.py' '*.pyi' '*.ipynb')
     ruff check --fix $(git ls-files '*.py' '*.pyi' '*.ipynb')
     shfmt --write \
-      $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
-      home/dot_local/exact_bin
+      $(git ls-files '*.sh') {{ local_libexec }}/*.sh.tmpl \
+      {{ local_bin }} {{ local_libexec }}
 
 check: check-static check-config test
 
@@ -118,7 +123,7 @@ check-static:
     fish_indent --check \
       $(git ls-files '*.fish' 'home/.chezmoiscripts/*.fish.tmpl') \
       $(rg --files-with-matches --multiline \
-        '\A#![^\n]*\bfish\b' home/dot_local/exact_bin)
+        '\A#![^\n]*\bfish\b' {{ local_bin }} {{ local_libexec }})
     stylua --check $(git ls-files '*.lua')
     tombi format --check $(git ls-files '*.toml' ':!:**/modify_*' ':!:home/dot_config/exact_mise/**')
     rumdl check $(git ls-files '*.md' ':!:**/skills/**')
@@ -126,11 +131,10 @@ check-static:
       $(git ls-files '*.md' ':!:**/skills/**')
     ruff format --check $(git ls-files '*.py' '*.pyi' '*.ipynb')
     shfmt --diff \
-      $(git ls-files '*.sh' 'home/dot_local/exact_bin/*.sh.tmpl') \
-      home/dot_local/exact_bin
-    shellcheck \
-      $(shfmt --find home/dot_local/exact_bin) \
-      $(git ls-files 'home/dot_local/exact_bin/*.sh.tmpl')
+      $(git ls-files '*.sh') {{ local_libexec }}/*.sh.tmpl \
+      {{ local_bin }} {{ local_libexec }}
+    shellcheck $(shfmt --find {{ local_bin }} {{ local_libexec }}) \
+      {{ local_libexec }}/*.sh.tmpl
     npm --prefix {{ pi_extensions }} run typecheck
     npm --prefix {{ pi_extensions }} run lint
 

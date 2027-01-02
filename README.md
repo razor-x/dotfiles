@@ -117,11 +117,10 @@ rm id_ed25519.pub
 
 ### Switch repository remotes to SSH
 
-After adding the public key to GitHub, run this on the new machine.
-If GitHub accepts the key, `repository-sync` switches the managed repositories to SSH.
+After adding the public key to GitHub, switches the managed repositories to SSH
 
 ```console
-repository-sync
+just repository-sync
 ```
 
 ### Import GPG key
