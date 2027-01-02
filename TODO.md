@@ -8,6 +8,7 @@
       In an isolated render, `home/.chezmoitemplates/user_env_hash` returned an
       empty value and the systemd environment generator rejected `USER_ENV_HASH`.
       Verify the first and second applies before changing the hash logic.
+- [ ] Replace aura with paru.
 
 ### Needs clarification
 
