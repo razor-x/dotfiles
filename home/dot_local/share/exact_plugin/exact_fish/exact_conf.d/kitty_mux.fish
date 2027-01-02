@@ -6,7 +6,7 @@ if status is-interactive;
 
     # @fish-lsp-disable-next-line 4004
     function __kitty_mux_start --on-event fish_preexec --argument-names commandline
-        set --function mux_commands ssh tmux zellij
+        set --function mux_commands ssh tmux zellij mx zellij_fzf_session
         set --function command_prefixes command exec
 
         set --function tokens (commandline --tokens-expanded --input "$commandline")

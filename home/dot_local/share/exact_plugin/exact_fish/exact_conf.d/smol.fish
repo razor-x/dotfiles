@@ -39,7 +39,7 @@ if status is-interactive
     abbr cc copy_file_to_clipboard
 
     # MultipleX
-    abbr mx zellij
+    alias mx zellij_fzf_session
 
     # tldr
     abbr t tldr
