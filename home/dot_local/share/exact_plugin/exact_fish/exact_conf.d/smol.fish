@@ -69,6 +69,7 @@ if status is-interactive
     abbr gs 'git switch-or-create'
     abbr gsk 'git stack'
     abbr w wt
+    abbr ww 'wt switch'
     abbr ws 'wt switch-or-create'
 
     # Colorize help text using bat.
