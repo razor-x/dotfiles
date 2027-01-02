@@ -104,6 +104,8 @@ if status is-interactive
     abbr jq jaq
 
     abbr pi pi-nono
+    abbr p pi-nono
+    abbr pp pi-nono --continue
 
     abbr dotfiles cd "(chezmoi source-path)"
     alias dotupg 'chezmoi update --apply --init'
