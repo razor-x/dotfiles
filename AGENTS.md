@@ -58,6 +58,8 @@ managed home directory.
 1. Prefer direct file writes. Use temporary-file staging and atomic replacement
    only when partial writes or concurrent access pose a concrete, significant
    risk, not as boilerplate for small, regenerable configuration files.
+1. Write fallbacks in priority order, with the default last.
+   Use the first applicable value and assign it once.
 1. Use full `--long` CLI flags whenever the command supports them.
 1. Manually wrap fish and shell commands at 80 columns in scripts and the justfile.
 1. Keep ad hoc verification scripts and tests in a temporary directory outside

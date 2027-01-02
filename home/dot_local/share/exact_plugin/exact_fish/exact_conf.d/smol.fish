@@ -94,6 +94,7 @@ if status is-interactive
     abbr jj just --choose
 
     abbr h xh
+    alias hh xh_fzf_session
 
     abbr gfup git fetch --no-tags --no-prune-tags upstream
     abbr gfmk git -c fetch.prune=false -c fetch.pruneTags=false fetch --no-tags makenew
