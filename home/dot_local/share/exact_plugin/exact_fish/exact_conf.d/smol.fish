@@ -45,6 +45,7 @@ if status is-interactive
 
     # tldr
     abbr t tldr
+    alias tt tldr_fzf_search
 
     # monitor
     abbr mon zenith
