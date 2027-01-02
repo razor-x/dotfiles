@@ -33,8 +33,6 @@ if status is-interactive
 
     # find
     abbr f fd
-    # TODO: make abbv work like this
-    # abbr ff fd ... -X bat
 
     # Cat
     abbr c bat -pP
