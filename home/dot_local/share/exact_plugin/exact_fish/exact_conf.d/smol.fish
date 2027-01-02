@@ -1,60 +1,57 @@
 if status is-interactive
-    # Ag
-    abbr a rg
-    abbr aa batgrep
-
-    # dir
-    # abbr d d
-
-    # edit
-    if set --query EDITOR
-        abbr e "$EDITOR"
-    end
-    if set --query VISUAL
-        abbr e "$VISUAL"
-    end
-    alias ee git_fzf_edit
-
-    # list
+    # Navigation and listing
+    alias d yazi_change_cwd
     alias l 'eza -l'
     alias ll 'eza -1'
     alias la 'eza -la'
     alias ls eza
     alias lsp list_paginate
 
-    # eXtract
-    abbr x ouch d
-
-    # view
-    abbr v bat
-    # TODO: Abbr or alias once format can handle read from file to stdout
-    # abbr vv format foo.ext | bat
-    abbr vv prettybat
-
-    # find
+    # Search
     abbr f fd
 
-    # Cat
-    abbr c bat -pP
+    abbr a rg # Ag
+    abbr aa batgrep
+
+    # Editing
+    if set --query VISUAL
+        abbr e "$VISUAL"
+    else if set --query EDITOR
+        abbr e "$EDITOR"
+    end
+    alias ee git_fzf_edit
+
+    # Viewing and copying
+    abbr c bat -pP # Cat
     abbr cc copy_file_to_clipboard
 
-    # MultipleX
-    alias mx zellij_fzf_session
-
-    # tldr
-    abbr t tldr
-    alias tt tldr_fzf_search
-
-    # monitor
-    abbr mon zenith
-
-    abbr dl xh -d
+    abbr v bat
+    abbr vv prettybat
+    abbr md glow --tui
     abbr dif delta
 
+    # File operations
+    abbr x ouch d # eXtract
+
+    abbr chmodx chmod u+x
+    abbr rmf rm -rf
+
+    # Help
+    abbr t tldr
+    alias tt tldr_fzf_search
+    abbr --add --position anywhere -- --help '--help | bat -plhelp'
+
+    # Git
     abbr gg gitui
+    abbr gcd 'cd (git root)'
+    abbr gs 'git switch-or-create'
+    abbr gsk 'git stack'
+    abbr --erase gsd
+    alias gsd git_find_replace
     abbr gd! git discard
     abbr gdpr 'git diff (git merge-base main HEAD)'
     abbr grm! git rm -rf
+
     abbr gk git stash
     abbr gkk git stash show --patch
     abbr gka git stash apply
@@ -62,68 +59,68 @@ if status is-interactive
     abbr gkl git stash list
     abbr gkd git stash drop
     abbr gkc! git stash clear
-    abbr --erase gsd
-    alias gsd git_find_replace
-    abbr gcd 'cd (git root)'
-    abbr gs 'git switch-or-create'
-    abbr gsk 'git stack'
+
+    abbr gfup git fetch --no-tags --no-prune-tags upstream
+    abbr gfmk git -c fetch.prune=false -c fetch.pruneTags=false \
+        fetch --no-tags makenew
+
+    # Worktrees
     abbr w wt
     abbr ww 'wt switch'
     abbr ws 'wt switch-or-create'
 
-    # Colorize help text using bat.
-    # https://github.com/sharkdp/bat#highlighting---help-messages
-    abbr --add --position anywhere -- --help '--help | bat -plhelp'
+    # Development
+    abbr m mise
+    abbr mm mise run --multi
+    abbr j just
+    abbr jj just --choose
+    alias srv serve
 
-    abbr rmf rm -rf
-
-    alias d yazi_change_cwd
-
+    # Package managers
     abbr np npm
     abbr nr npm run
     abbr pn pnpm
     abbr pnr pnpm run
 
-    abbr md glow --tui
-
-    abbr rec t-rec
-
-    abbr m mise
-    abbr mm mise run --multi
-    abbr j just
-    abbr jj just --choose
-
+    # HTTP and data
     abbr h xh
     alias hh xh_fzf_session
+    abbr dl xh -d
+    abbr jq jaq
 
-    abbr gfup git fetch --no-tags --no-prune-tags upstream
-    abbr gfmk git -c fetch.prune=false -c fetch.pruneTags=false fetch --no-tags makenew
+    # Agents
+    abbr pi pi-nono
+    abbr p pi-nono
+    abbr pp pi-nono --continue
+    abbr fm firstmate
+    abbr fms firstmate station
 
+    # Terminal
+    alias mx zellij_fzf_session # MultipleX
+
+    abbr mon zenith
+    abbr rec t-rec
+
+    # Date and time
+    alias now 'date +"%Y-%m-%dT%H:%M:%S.%3N%:z"'
+    alias nowutc 'date --utc +"%Y-%m-%dT%H:%M:%S.%3N%:z"'
+    alias nowz 'date --utc +"%Y-%m-%dT%H:%M:%S.%3NZ"'
+    alias today 'date --iso-8601=date'
+
+    # Dotfiles
+    abbr dotfiles cd "(chezmoi source-path)"
+    alias dotupg 'chezmoi update --apply --init'
     if set --query ACONFMGR_CONFIG
         abbr archrc cd "$ACONFMGR_CONFIG/.."
     end
 
-    abbr jq jaq
-
-    abbr pi pi-nono
-    abbr p pi-nono
-    abbr pp pi-nono --continue
-
-    abbr dotfiles cd "(chezmoi source-path)"
-    alias dotupg 'chezmoi update --apply --init'
-
-    alias now='date +"%Y-%m-%dT%H:%M:%S.%3N%:z"'
-    alias nowutc='date --utc +"%Y-%m-%dT%H:%M:%S.%3N%:z"'
-    alias nowz='date --utc +"%Y-%m-%dT%H:%M:%S.%3NZ"'
-    alias today='date --iso-8601=date'
-
+    # Themes
     if type --query kitty; and type --query kitten
-        alias theme_kitty='kitten themes --reload-in=all'
+        alias theme_kitty 'kitten themes --reload-in=all'
     end
-    alias theme_fish='fish_config theme choose'
+    alias theme_fish 'fish_config theme choose'
 
-    # TODO: Port more abbr and functions.
-    # https://github.com/ohmyzsh/ohmyzsh/blob/master/plugins/archlinux/archlinux.plugin.zsh
+    # Arch Linux
     if type --query aura
         abbr pacman aura
         alias pacin arch_package_fzf_install
@@ -139,16 +136,4 @@ if status is-interactive
     end
 
     abbr unfaillock faillock --user "$USER" --reset
-
-    abbr chmodx chmod u+x
-
-    alias srv serve
-
-    abbr fm firstmate
-    abbr fms firstmate station
-
-    # Set fifc editor.
-    if set --query VISUAL; and test -n "$VISUAL"
-        set --export fifc_editor $VISUAL
-    end
 end
