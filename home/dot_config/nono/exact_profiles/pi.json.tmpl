@@ -29,6 +29,7 @@
   },
   "filesystem": {
     "read": [{{ $profileSource | toJson }}],
+    "read_file": ["$HOME/.local/libexec/pi-sync-dotfiles"],
     "allow": [
       "$XDG_CONFIG_HOME/pi",
       "$XDG_CONFIG_HOME/mcp",

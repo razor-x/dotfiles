@@ -1,3 +1,5 @@
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent'
 import { Type } from 'typebox'
 
@@ -63,7 +65,8 @@ export default function reloadRuntime(pi: ExtensionAPI): void {
     description: 'Sync Pi dotfiles and reload the runtime',
     parameters: Type.Object({}),
     async execute(_toolCallId, _params, signal) {
-      const result = await pi.exec('pi-sync-dotfiles', [], { signal })
+      const sync = join(homedir(), '.local/libexec/pi-sync-dotfiles')
+      const result = await pi.exec(sync, [], { signal })
       if (result.code !== 0) {
         throw new Error(result.stderr || result.stdout)
       }
